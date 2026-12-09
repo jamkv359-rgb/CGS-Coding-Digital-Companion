@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing HTML classes with JavaScript · JavaScript · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js9-4" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>JavaScript</summary><ol>
+<li><a href="js9-1.html" data-p="js9-1"><span class="nav-num">9</span>Intro to JavaScript</a></li>
+<li><a href="js9-2.html" data-p="js9-2"><span class="nav-num">10</span>If statements</a></li>
+<li><a href="js9-3.html" data-p="js9-3"><span class="nav-num">11</span>Using JavaScript to change HTML and CSS</a></li>
+<li><a href="js9-4.html" data-p="js9-4" class="current" aria-current="page"><span class="nav-num">12</span>Changing HTML classes with JavaScript</a></li>
+<li><a href="js9-5.html" data-p="js9-5"><span class="nav-num">13</span>Comments, console and random numbers</a></li>
+<li><a href="js9-6.html" data-p="js9-6"><span class="nav-num">P1</span>Project 1: Cookie Clicker</a></li>
+<li><a href="js9-7.html" data-p="js9-7"><span class="nav-num">Rev</span>Exam revision: Higher or Lower</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript</div>
+    <span class="ch-num">Chapter <b>12</b></span>
+    <h1>Changing HTML classes with JavaScript</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-classes-instead-of-one-line-at-a-time">Classes instead of one line at a time</a></li><li><a href="#s-the-classlist-functions">The classList functions</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-classes-instead-of-one-line-at-a-time"><summary><h2>Classes instead of one line at a time</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Previously we changed the CSS one line at a time:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function changeButton() {
+    mainButton.style.color = &quot;red&quot;;
+    mainButton.style.fontFamily = &quot;fantasy&quot;;
+}</code></pre></div>
+<p>Instead, we can make a CSS class with all the styles, and <strong>add the class</strong> to the HTML element using JavaScript:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.special {
+    color: red;
+    font-family: fantasy;
+}</code></pre></div>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function changeButton() {
+    mainButton.classList.add(&quot;special&quot;);
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-the-classlist-functions"><summary><h2>The classList functions</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let pic = document.querySelector(&quot;.pic&quot;);
+
+pic.classList.add(&quot;my-class&quot;);      // add a class
+pic.classList.remove(&quot;my-class&quot;);   // remove a class
+pic.classList.toggle(&quot;my-class&quot;);   // add it if it&#x27;s not there, remove it if it is
+
+if (pic.classList.contains(&quot;my-class&quot;)) {
+    // runs only if pic has the class
+}</code></pre></div>
+<div class="task" id="js9-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: toggle a class</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In HTML, make a div with the class <code>box</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In CSS, set the height, width and background colour for a <code>.box</code> class, and for a <code>.special-box</code> class with different values.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>In JavaScript, make it so that clicking the div toggles (swaps on and off) the <code>special-box</code> class.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.box {
+    height: 100px;
+    width: 200px;
+    background-color: lightblue;
+}
+.special-box {
+    height: 150px;
+    width: 300px;
+    background-color: orange;
+}
+&lt;/style&gt;
+&lt;div class=&quot;box&quot;&gt; Click &lt;/div&gt;
+
+&lt;script&gt;
+let box = document.querySelector(&quot;.box&quot;);
+
+function changeBox() {
+    box.classList.toggle(&quot;special-box&quot;);
+}
+
+box.onclick = changeBox;
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="q q-match" id="js9-4-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each line to what it does.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left"><code>el.classList.add("big")</code></span><select class="blank" id="js9-4-q1-b0" data-answer="[&quot;adds the class&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="adds the class">adds the class</option><option value="adds the class if it&#x27;s missing, or removes it if it&#x27;s there">adds the class if it&#x27;s missing, or removes it if it&#x27;s there</option><option value="checks whether the element has the class (true or false)">checks whether the element has the class (true or false)</option><option value="removes the class">removes the class</option></select></div>
+<div class="match-row"><span class="match-left"><code>el.classList.remove("big")</code></span><select class="blank" id="js9-4-q1-b1" data-answer="[&quot;removes the class&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="adds the class">adds the class</option><option value="adds the class if it&#x27;s missing, or removes it if it&#x27;s there">adds the class if it&#x27;s missing, or removes it if it&#x27;s there</option><option value="checks whether the element has the class (true or false)">checks whether the element has the class (true or false)</option><option value="removes the class">removes the class</option></select></div>
+<div class="match-row"><span class="match-left"><code>el.classList.toggle("big")</code></span><select class="blank" id="js9-4-q1-b2" data-answer="[&quot;adds the class if it&#x27;s missing, or removes it if it&#x27;s there&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="adds the class">adds the class</option><option value="adds the class if it&#x27;s missing, or removes it if it&#x27;s there">adds the class if it&#x27;s missing, or removes it if it&#x27;s there</option><option value="checks whether the element has the class (true or false)">checks whether the element has the class (true or false)</option><option value="removes the class">removes the class</option></select></div>
+<div class="match-row"><span class="match-left"><code>el.classList.contains("big")</code></span><select class="blank" id="js9-4-q1-b3" data-answer="[&quot;checks whether the element has the class (true or false)&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="adds the class">adds the class</option><option value="adds the class if it&#x27;s missing, or removes it if it&#x27;s there">adds the class if it&#x27;s missing, or removes it if it&#x27;s there</option><option value="checks whether the element has the class (true or false)">checks whether the element has the class (true or false)</option><option value="removes the class">removes the class</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-short" id="js9-4-q2" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Short answer</span></div>
+<div class="q-prompt"><p>Why might you add a CSS class with JavaScript, instead of changing each style with <code>.style</code>?</p></div>
+<textarea class="short-input" id="js9-4-q2-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;one line&quot;, &quot;styles kept in CSS&quot;, &quot;easy to remove/toggle&quot;]"><div class="model-title">Model answer</div><p>All the style changes can be written once in CSS, as a class, and then added or removed with one line of JavaScript. This is shorter and neater, keeps the styling in the CSS file, and makes it easy to switch the styles back off (e.g. with <code>remove</code> or <code>toggle</code>).</p><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js9-4-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 7: Don't click on me!</span><span class="task-count" data-total="22"></span></div><div class="task-body"><p>Make a website with an image that changes as you click on it, and something that keeps track of how many times it has been clicked: a number (the "anger level") and a meter that fills up.</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/js9/k107-i001.png" alt="Example: &quot;Don&#x27;t click on me please!&quot;, with an anger level of 0, an empty meter and a photo of a smiling man giving a thumbs up" loading="lazy"><figcaption>Example: "Don't click on me please!", with an anger level of 0, an empty meter and a photo of a smiling man giving a thumbs up</figcaption></figure></div>
+<p><strong>Part 1: basic HTML and CSS</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a heading.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add some text to show the number of clicks.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Make an empty div with a border (the meter, for later).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Add an image.</span></label><p><strong>Part 2: the click count and image change</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Write JavaScript to update the number of clicks and change the image. You need a number variable to keep track of the score, and to update it on the screen.</span></label><p><strong>Part 3: make the meter fill up</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>A progress bar is two divs: an <strong>outer</strong> div with a border (the space that can be filled), and an <strong>inner</strong> div with a colour.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Make it fill up by setting the inner div's width, e.g. (with a <code>level</code> variable equal to the number of clicks):</span></label><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>meterRed.style.width = level + &#x27;%&#x27;;</code></pre></div>
+<p><strong>Self-assessment (27 marks)</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>The site is fun and interesting. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Fonts and colours fit the overall style of the site. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>HTML/CSS classes have meaningful names in kebab-case. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>JavaScript variables and functions have meaningful names in camelCase. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span>A variable points JavaScript to the image in the HTML. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="13"><span>A variable keeps track of the number of clicks. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="14"><span>A function is defined. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="15"><span>The function is assigned to the image's <code>onclick</code> property. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="16"><span>If statements make at least 4 different changes depending on the number of clicks. (4)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="17"><span>At least 3 different properties change, e.g. background colour, image source, heading text. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="18"><span>Whenever the image changes, its <code>alt</code> changes too. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="19"><span>The number of clicks is shown to the user. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="20"><span>A meter increases with the number of clicks. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="21"><span>Everything resets after a certain number of clicks. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="22"><span>Extension: use <code>setInterval()</code> to make the meter go down over time. (2)</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js9-3.html"><small>Previous</small><span>11. Using JavaScript to change HTML and CSS</span></a><a class="pn next" href="js9-5.html"><small>Next</small><span>13. Comments, console and random numbers</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

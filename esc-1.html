@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lights, camera, action! · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-1" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1" class="current" aria-current="page"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.1</b></span>
+    <h1>Lights, camera, action!</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-adding-the-house">Part 1: adding the house</a></li><li><a href="#s-part-2-lighting-a-room">Part 2: lighting a room</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Our next project is a set of <strong>escape rooms</strong>: puzzles for a player to solve to get through a house. In this tutorial you add a premade house, set up the player and add lighting.</p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/esc/k009-i001.jpg" alt="A dimly lit first-person view of a room with wallpaper, a door and tables" loading="lazy"><figcaption>A dimly lit first-person view of a room with wallpaper, a door and tables</figcaption></figure></div></div><details class="sec" id="s-part-1-adding-the-house"><summary><h2>Part 1: adding the house</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Create a new project called <strong>Escape Room</strong> (3D Universal).</p>
+<ul><li>Download <a href="https://drive.google.com/file/d/1vJbeRRek6SdHGIUTRZF54tpW86QHzlFR/view?usp=sharing" target="_blank" rel="noopener">this folder</a>, which has a house and player made for you.</li><li><strong>Remove the Main Camera</strong> that's already in the scene (the player has its own camera).</li><li>Unzip the folder, and drag all the files into your Assets window.</li><li>Drag the <strong>Player</strong> and <strong>House</strong> into the Hierarchy.</li><li>The player's camera script needs a <strong>Player layer</strong>: click the Player, open the <strong>Layer</strong> dropdown (next to Tag) and click <strong>Add Layer...</strong>. Type <em>Player</em> into an empty slot. Click the Player again and set its Layer to <strong>Player</strong>. (If asked whether to change the child objects too, choose <strong>No</strong>.)</li></ul>
+<p>These are the controls. You can change them in the <strong>FPCamera</strong> script on the Player.</p>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Control</th></tr></thead><tbody><tr><td>Look around</td><td>Click in the game to hide the mouse cursor, then move the mouse. Press Escape to get the cursor back.</td></tr><tr><td>Jump</td><td>Space</td></tr><tr><td>Run</td><td>Left Shift</td></tr><tr><td>Crouch</td><td>Left Ctrl</td></tr><tr><td>Slide</td><td>F</td></tr></tbody></table></div>
+<p>Test out the camera!</p>
+</div></details>
+<details class="sec" id="s-part-2-lighting-a-room"><summary><h2>Part 2: lighting a room</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Next, add lighting to some rooms. First, <strong>delete the Directional Light</strong> in the Hierarchy: we want custom lighting instead.</p>
+<p><strong>Point light</strong>: shines in all directions from a point.</p>
+<ul><li>In the Hierarchy, click <strong>Light &rarr; Point Light</strong>, and move it into <strong>Room 1</strong> of the house. Rename it e.g. <em>R1Point</em>.</li><li>Customise it: <strong>Range</strong> (how far the light reaches), <strong>Color</strong>, and <strong>Intensity</strong> (how strong it is).</li></ul>
+<p><strong>Spotlight</strong>: shines a cone of light at a spot.</p>
+<ul><li>Click <strong>Light &rarr; Spotlight</strong>, move it into Room 1, and rename it e.g. <em>R1Spot</em>.</li><li>Customise its <strong>Range</strong>, <strong>Spot Angle</strong> (the angle of the cone, in degrees), <strong>Color</strong> and <strong>Intensity</strong>.</li></ul>
+<p>Add lights of your choice to the first three rooms: lights on particular sections, or general ceiling lighting.</p>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/esc/k009-i011.png" alt="The house from above with no roof, showing the rooms lit by coloured lights" loading="lazy"><figcaption>The house from above with no roof, showing the rooms lit by coloured lights</figcaption></figure></div>
+<ul><li>You can move the player's starting position, or open a door to look around by setting e.g. <strong>R1Door</strong>'s Y rotation to 90.</li><li>The house has a <strong>Ceiling</strong> object you can't see or select. To see or select it, find it in the Hierarchy and click its <strong>eye</strong> (visible) or <strong>hand</strong> (selectable) icon.</li></ul>
+<div class="q q-match" id="esc-1-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each light setting to what it changes.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left">Range</span><select class="blank" id="esc-1-q1-b0" data-answer="[&quot;how far the light reaches&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how far the light reaches">how far the light reaches</option><option value="how strong the light is">how strong the light is</option><option value="how wide a spotlight&#x27;s cone is">how wide a spotlight&#x27;s cone is</option><option value="the colour of the light">the colour of the light</option></select></div>
+<div class="match-row"><span class="match-left">Intensity</span><select class="blank" id="esc-1-q1-b1" data-answer="[&quot;how strong the light is&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how far the light reaches">how far the light reaches</option><option value="how strong the light is">how strong the light is</option><option value="how wide a spotlight&#x27;s cone is">how wide a spotlight&#x27;s cone is</option><option value="the colour of the light">the colour of the light</option></select></div>
+<div class="match-row"><span class="match-left">Spot Angle</span><select class="blank" id="esc-1-q1-b2" data-answer="[&quot;how wide a spotlight&#x27;s cone is&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how far the light reaches">how far the light reaches</option><option value="how strong the light is">how strong the light is</option><option value="how wide a spotlight&#x27;s cone is">how wide a spotlight&#x27;s cone is</option><option value="the colour of the light">the colour of the light</option></select></div>
+<div class="match-row"><span class="match-left">Color</span><select class="blank" id="esc-1-q1-b3" data-answer="[&quot;the colour of the light&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how far the light reaches">how far the light reaches</option><option value="how strong the light is">how strong the light is</option><option value="how wide a spotlight&#x27;s cone is">how wide a spotlight&#x27;s cone is</option><option value="the colour of the light">the colour of the light</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="esc-1-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which type of light shines a cone of light at one spot?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="esc-1-q2" value="0"><span>Point light</span></label>
+<label class="opt"><input type="radio" name="esc-1-q2" value="1"><span>Spotlight</span></label>
+<label class="opt"><input type="radio" name="esc-1-q2" value="2"><span>Directional light</span></label>
+<label class="opt"><input type="radio" name="esc-1-q2" value="3"><span>Area light</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="esc-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.1: Room decoration</span><span class="task-count" data-total="1"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/esc/k001-i001.png" alt="A server room decorated with desks, glowing screens and server racks" loading="lazy"><figcaption>A server room decorated with desks, glowing screens and server racks</figcaption></figure></div>
+<p><strong>Part 1: using assets.</strong> Decorate each room in the house (they can have different themes) and finish the lighting. Download the assets from the <a href="https://drive.google.com/drive/folders/1e8bhaZioJ0Btu7P_LZfTIYq_6vwI70-b?usp=sharing" target="_blank" rel="noopener">main assets folder</a> (right-click a folder and download it) and drag them into the Project window:</p>
+<ul><li><a href="https://drive.google.com/file/d/1CbT-t7UWhNf6ApQNxWblZ7QJUAGOi_9_/view?usp=sharing" target="_blank" rel="noopener">Apartment</a>, <a href="https://drive.google.com/file/d/130zSErPR0laMBQK26Sw6s8i4QVMwPFUk/view?usp=sharing" target="_blank" rel="noopener">Server Room</a>, <a href="https://drive.google.com/file/d/1c4PkJW3NOlnZlQiLLsMZC6sw8t4LgpIy/view?usp=sharing" target="_blank" rel="noopener">Low Poly</a>, <a href="https://drive.google.com/file/d/1-w3n-0mE0oa9r6oHMO-qNjywMoqsQ-Sw/view?usp=sharing" target="_blank" rel="noopener">Medieval</a>, <a href="https://drive.google.com/file/d/12uFJSKJMBiFa2ZvufTwoej0OuXnkBmii/view?usp=sharing" target="_blank" rel="noopener">Smaller (in pieces)</a></li></ul><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Decorate each room, and complete the lighting.</span></label><p><strong>Part 2: decorating tips</strong></p>
+<ul><li>Images can be used as materials: drag the image into the Project section, create a new Material, and drag the image into the box next to <strong>Albedo</strong> (Base Map). Change <strong>Tiling</strong> X and Y to repeat it. The walls are different sizes, so you may need several materials with different tiling to make it look consistent.</li><li>If you swap any doors, add a <strong>Mesh Collider</strong> to the new door and test it with the camera.</li></ul></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="rpg-2.html"><small>Previous · RPG Game</small><span>2.2. Basic spellcasting</span></a><a class="pn next" href="esc-2.html"><small>Next</small><span>3.2. Opening doors</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

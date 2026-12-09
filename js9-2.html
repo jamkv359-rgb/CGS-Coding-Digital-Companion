@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If statements · JavaScript · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js9-2" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>JavaScript</summary><ol>
+<li><a href="js9-1.html" data-p="js9-1"><span class="nav-num">9</span>Intro to JavaScript</a></li>
+<li><a href="js9-2.html" data-p="js9-2" class="current" aria-current="page"><span class="nav-num">10</span>If statements</a></li>
+<li><a href="js9-3.html" data-p="js9-3"><span class="nav-num">11</span>Using JavaScript to change HTML and CSS</a></li>
+<li><a href="js9-4.html" data-p="js9-4"><span class="nav-num">12</span>Changing HTML classes with JavaScript</a></li>
+<li><a href="js9-5.html" data-p="js9-5"><span class="nav-num">13</span>Comments, console and random numbers</a></li>
+<li><a href="js9-6.html" data-p="js9-6"><span class="nav-num">P1</span>Project 1: Cookie Clicker</a></li>
+<li><a href="js9-7.html" data-p="js9-7"><span class="nav-num">Rev</span>Exam revision: Higher or Lower</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript</div>
+    <span class="ch-num">Chapter <b>10</b></span>
+    <h1>If statements</h1>
+    <div class="ch-progress" data-total="4"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (6 sections)</summary><ol><li><a href="#s-do-now-true-or-false">Do now: true or false?</a></li><li><a href="#s-boolean-values">Boolean values</a></li><li><a href="#s-the-if-statement">The if statement</a></li><li><a href="#s-comparing-things">Comparing things</a></li><li><a href="#s-else-and-else-if">else and else if</a></li><li><a href="#s-worksheet-2-if-statements">Worksheet 2: if statements</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-do-now-true-or-false"><summary><h2>Do now: true or false?</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>If <code>x = 10</code>, <code>y = 7</code> and <code>letter = 'k'</code>, write down true or false for each statement.</p>
+<div class="q q-tf" id="js9-2-q1" data-type="tf">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">True or false</span></div>
+<div class="q-prompt"></div>
+<div class="tf-list">
+<div class="tf-row"><span class="tf-stmt">x &gt; 2</span><span class="tf-btns" data-answer="true" id="js9-2-q1-s0"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt">y = 25</span><span class="tf-btns" data-answer="false" id="js9-2-q1-s1"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt">y ≤ x</span><span class="tf-btns" data-answer="true" id="js9-2-q1-s2"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt">letter = 'm'</span><span class="tf-btns" data-answer="false" id="js9-2-q1-s3"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt">x = 10 and y = 6</span><span class="tf-btns" data-answer="false" id="js9-2-q1-s4"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt">x = 10 or y = 6</span><span class="tf-btns" data-answer="true" id="js9-2-q1-s5"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt">x = 10 or y = 7</span><span class="tf-btns" data-answer="true" id="js9-2-q1-s6"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>In JavaScript these are <code>x &gt; 2</code>, <code>y === 25</code>, <code>y &lt;= x</code>, <code>letter === 'm'</code>, <code>x === 10 &amp;&amp; y === 6</code>, <code>x === 10 || y === 6</code> and <code>x === 10 || y === 7</code>. (<code>letter === k</code>, without quotes, depends on what the variable <code>k</code> holds!)</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<p>Today you will learn to use Boolean (<code>true</code> and <code>false</code>) values, and to write if statements with <code>===</code>, <code>&gt;</code>, <code>&lt;</code>, and (<code>&amp;&amp;</code>), or (<code>||</code>) and not (<code>!</code>), using <code>if</code>, <code>else</code> and <code>else if</code>.</p>
+</div></details>
+<details class="sec" id="s-boolean-values"><summary><h2>Boolean values</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><strong>Booleans</strong> are a data type, like strings (text) and numbers. There are only two Boolean values: <code>true</code> and <code>false</code>.</p>
+<aside class="callout callout-warn"><div class="callout-title">true is not "true"</div><p><code>true</code> and <code>false</code> are not the same as <code>"true"</code> and <code>"false"</code>, which are strings.</p></aside>
+<p>We often keep track of information in variables:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 0;
+let gameFinished = false;</code></pre></div>
+</div></details>
+<details class="sec" id="s-the-if-statement"><summary><h2>The if statement</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>An if statement runs some code <strong>only if</strong> a condition is true:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (score &lt; 10) {
+    // write some code here
+}</code></pre></div>
+<p>The <strong>condition</strong> to check goes in the brackets <code>( )</code>. The code that runs if the condition is true goes in the curly braces <code>{ }</code>. <code>//</code> starts a <strong>comment</strong>: that line is a note, not code.</p>
+</div></details>
+<details class="sec" id="s-comparing-things"><summary><h2>Comparing things</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Just like in maths, we can compare things with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> and <code>&lt;=</code>. To test if things are equal, or not equal:</p>
+<ul><li><code>===</code> equal to</li><li><code>!==</code> not equal to</li></ul>
+<aside class="callout callout-key"><div class="callout-title">= vs ===</div><p><code>x = 5;</code> <strong>assigns</strong> (sets) the value of x. <code>x === 5</code> <strong>tests if</strong> x is 5.</p></aside>
+<p>We can test several conditions at once:</p>
+<ul><li><code>&amp;&amp;</code> means <strong>and</strong>: both must be true.</li><li><code>||</code> means <strong>or</strong>: it is true if either is true.</li><li><code>!</code> means <strong>not</strong>.</li></ul>
+</div></details>
+<details class="sec" id="s-else-and-else-if"><summary><h2>else and else if</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Use <code>else</code> to do something when the if statement's condition is false:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (age &gt;= 16) {
+    ableToDrive = true;
+} else {
+    ableToDrive = false;
+}</code></pre></div>
+<p>To test more than two cases, use <code>else if</code>:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let level = &quot;forest&quot;;
+let difficulty;
+
+if (level === &quot;snow field&quot;) {
+    difficulty = &quot;hard&quot;;
+} else if (level === &quot;forest&quot;) {
+    difficulty = &quot;medium&quot;;
+} else {
+    difficulty = &quot;easy&quot;;
+}
+console.log(difficulty);</code></pre></div>
+<div class="q q-mcq" id="js9-2-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which condition checks that <code>x</code> is equal to 10 <strong>and</strong> <code>y</code> is equal to 6?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="js9-2-q2" value="0"><span><code>x = 10 &amp;&amp; y = 6</code></span></label>
+<label class="opt"><input type="radio" name="js9-2-q2" value="1"><span><code>x === 10 &amp;&amp; y === 6</code></span></label>
+<label class="opt"><input type="radio" name="js9-2-q2" value="2"><span><code>x === 10 || y === 6</code></span></label>
+<label class="opt"><input type="radio" name="js9-2-q2" value="3"><span><code>x == 10 and y == 6</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="js9-2-q3" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>What does this print?</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let temp = 25;
+if (temp &gt; 30) {
+    console.log(&quot;hot&quot;);
+} else if (temp &gt; 20) {
+    console.log(&quot;warm&quot;);
+} else {
+    console.log(&quot;cold&quot;);
+}</code></pre></div>
+<p>It prints <input class="blank" type="text" id="js9-2-q3-b0" data-answer="[&quot;warm&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-tf" id="js9-2-q4" data-type="tf">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">True or false</span></div>
+<div class="q-prompt"></div>
+<div class="tf-list">
+<div class="tf-row"><span class="tf-stmt"><code>true</code> and <code>"true"</code> are the same thing in JavaScript.</span><span class="tf-btns" data-answer="false" id="js9-2-q4-s0"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt"><code>!==</code> means "not equal to".</span><span class="tf-btns" data-answer="true" id="js9-2-q4-s1"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+<div class="tf-row"><span class="tf-stmt"><code>||</code> is true if either condition is true.</span><span class="tf-btns" data-answer="true" id="js9-2-q4-s2"><button type="button" class="tf-btn" data-v="true">True</button><button type="button" class="tf-btn" data-v="false">False</button></span></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+<details class="sec" id="s-worksheet-2-if-statements"><summary><h2>Worksheet 2: if statements</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Write each of these in your script.js file, one under the other (don't delete them as you go).</p>
+<div class="task" id="js9-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Worksheet 2: if statements</span><span class="task-count" data-total="5"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>1.</strong> Define a variable called <code>studentName</code> with your name in it. Write an if statement so that if the name is "Ethan", it prints "Hello Ethan"; otherwise it prints "Hello non-Ethan".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>2.</strong> Define two number variables called <code>num1</code> and <code>num2</code>. Write an if/else statement so the larger number is printed to the console.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>3.</strong> Define a variable called <code>result</code> with a value of 0. If <code>num1</code> and <code>num2</code> are equal, add them together; if they are not equal, calculate <strong>double</strong> their sum. Store the answer in <code>result</code> and print it.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>4.</strong> Define a variable called <code>health</code>, set to a number between 0 and 100. Subtract 10 points from it. Then, if health is below 0, print "Game over, play again?". Change the starting value of <code>health</code> to test both results.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>5.</strong> Define a number variable with a name of your choice. Print the Boolean <code>true</code> if it is within 10 of 100 (inclusive), otherwise print <code>false</code>.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>This is one possible solution. Press <strong>Try it</strong> and change the values to test it.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>// 1
+let studentName = &quot;Ethan&quot;;
+if (studentName === &quot;Ethan&quot;) {
+    console.log(&quot;Hello Ethan&quot;);
+} else {
+    console.log(&quot;Hello non-Ethan&quot;);
+}
+
+// 2
+let num1 = 4;
+let num2 = 9;
+if (num1 &gt; num2) {
+    console.log(num1);
+} else {
+    console.log(num2);
+}
+
+// 3
+let result = 0;
+if (num1 === num2) {
+    result = num1 + num2;
+} else {
+    result = (num1 + num2) * 2;
+}
+console.log(result);
+
+// 4
+let health = 5;
+health = health - 10;
+if (health &lt; 0) {
+    console.log(&quot;Game over, play again?&quot;);
+}
+
+// 5
+let myNumber = 93;
+if (myNumber &gt;= 90 &amp;&amp; myNumber &lt;= 110) {
+    console.log(true);
+} else {
+    console.log(false);
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js9-1.html"><small>Previous</small><span>9. Intro to JavaScript</span></a><a class="pn next" href="js9-3.html"><small>Next</small><span>11. Using JavaScript to change HTML and CSS</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

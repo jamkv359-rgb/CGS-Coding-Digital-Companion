@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enemy combat · Scythe &amp; Shield · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="sns-5" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Scythe &amp; Shield</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Scythe &amp; Shield</summary><ol>
+<li><a href="sns-1.html" data-p="sns-1"><span class="nav-num">1</span>Player movement and animations</a></li>
+<li><a href="sns-2.html" data-p="sns-2"><span class="nav-num">2</span>Inventory and item collection</a></li>
+<li><a href="sns-3.html" data-p="sns-3"><span class="nav-num">3</span>NPCs and questing</a></li>
+<li><a href="sns-4.html" data-p="sns-4"><span class="nav-num">4</span>Growing plants</a></li>
+<li><a href="sns-5.html" data-p="sns-5" class="current" aria-current="page"><span class="nav-num">5</span>Enemy combat</a></li>
+<li><a href="sns-6.html" data-p="sns-6"><span class="nav-num">6</span>Award-winning animals</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Scythe &amp; Shield</div>
+    <span class="ch-num">Chapter <b>5</b></span>
+    <h1>Enemy combat</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-slime-animations">Slime animations</a></li><li><a href="#s-slime-health-and-movement">Slime health and movement</a></li><li><a href="#s-slime-combat">Slime combat</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1umJzP6evS_BZZPu4li883WMycx4QGhKZ/view?usp=sharing" target="_blank" rel="noopener">Video: Enemy combat</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/sns/k151-i001.gif" alt="The player attacking a blue slime" loading="lazy"><figcaption>The player attacking a blue slime</figcaption></figure></div></div><details class="sec" id="s-slime-animations"><summary><h2>Slime animations</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Download the <a href="https://drive.google.com/file/d/1X9i-9ayVnuwQK7yKbn7HxDgh1Y7K7HJd/view?usp=sharing" target="_blank" rel="noopener">slime assets</a> into a new folder. Set up and slice the <strong>idle</strong>, <strong>hit</strong> and <strong>die</strong> sheets for your slime (e.g. slime_idle2). Use <strong>Grid By Cell Count</strong>, so you only type how many rows and columns there are.</li><li>Create a 2D sprite for the slime with a <strong>BoxCollider2D</strong>, a <strong>Rigidbody2D</strong> (Gravity 0, Freeze Rotation) and an <strong>Animator</strong>. Put it in the top right of the map.</li><li>Create the animations <strong>SlimeIdle</strong>, <strong>SlimeHit</strong> and <strong>SlimeEnd</strong>. For SlimeHit, add an extra keyframe after the two images so you can see it better, and untick <strong>Loop Time</strong>.</li><li>In the Animator, set up transitions like this:</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:340px"><img src="img/sns/k151-i005.png" alt="The slime Animator: Any State to SlimeHit and SlimeEnd, and SlimeHit back to SlimeIdle" loading="lazy"><figcaption>The slime Animator: Any State to SlimeHit and SlimeEnd, and SlimeHit back to SlimeIdle</figcaption></figure></div>
+<ul><li>into <strong>SlimeHit</strong> and <strong>SlimeEnd</strong>: untick Has Exit Time, Transition Duration 0, with <strong>Trigger</strong> parameters <strong>hit</strong> and <strong>end</strong> as conditions;</li><li>into <strong>SlimeIdle</strong>: Has Exit Time ticked, Exit Time 1, Transition Duration 0.</li></ul>
+</div></details>
+<details class="sec" id="s-slime-health-and-movement"><summary><h2>Slime health and movement</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The <strong>SlimeHealth</strong> script is a changed version of PlayerMovement: the slime moves one way until a timer runs out, then turns around.</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>SlimeHealth.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class SlimeHealth : MonoBehaviour
+{
+    public int health = 10;
+    Rigidbody2D rb;
+    SpriteRenderer sprite;
+    float horizontalInput = 1f;
+    public float moveSpeed = 0.3f;
+    public float timerLength = 5f;
+    float timer = 5f;
+
+    void Start()
+    {
+        rb = GetComponent&lt;Rigidbody2D&gt;();
+        sprite = GetComponent&lt;SpriteRenderer&gt;();
+    }
+
+    void Update()
+    {
+        timer -= Time.deltaTime;
+        if (timer &lt; 0)
+        {
+            timer = timerLength;
+            horizontalInput *= -1f;        // reverse direction
+            sprite.flipX = !sprite.flipX;  // ! (not) swaps true and false
+        }
+
+        rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, 0f);
+    }
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-slime-combat"><summary><h2>Slime combat</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a script <strong>PlayerAttack</strong> to the Player. When Space is pressed, it plays the attack animation, finds every enemy collider within range, plays the slime's hit animation and lowers its health, or ends the slime if its health has run out.</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>PlayerAttack.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class PlayerAttack : MonoBehaviour
+{
+    Animator playerAnimator;
+    public LayerMask collisionLayer;
+    public float detectionRadius = 1.0f;
+
+    void Start()
+    {
+        playerAnimator = GetComponent&lt;Animator&gt;();
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            playerAnimator.SetTrigger(&quot;attacking&quot;);
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius, collisionLayer);
+            foreach (Collider2D collider in colliders)
+            {
+                SlimeHealth slimeHealth = collider.GetComponent&lt;SlimeHealth&gt;();
+                Animator slimeAnimator = collider.GetComponent&lt;Animator&gt;();
+
+                if (slimeHealth.health &lt;= 0)
+                {
+                    if (!slimeAnimator.GetCurrentAnimatorStateInfo(0).IsName(&quot;SlimeEnd&quot;))
+                    {
+                        slimeAnimator.SetTrigger(&quot;end&quot;);
+                        Destroy(collider.gameObject, 1f);
+                    }
+                }
+                else
+                {
+                    if (!slimeAnimator.GetCurrentAnimatorStateInfo(0).IsName(&quot;SlimeHit&quot;))
+                    {
+                        slimeHealth.health -= 2;
+                        slimeAnimator.SetTrigger(&quot;hit&quot;);
+                    }
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>LayerMask</code></td><td>a set of Unity layers (we'll put the slime on an <strong>Enemy</strong> layer)</td></tr><tr><td><code>SetTrigger("name")</code></td><td>fires a Trigger parameter in the Animator</td></tr><tr><td><code>Physics2D.OverlapCircleAll(centre, radius, layers)</code></td><td>a list of every collider inside a circle</td></tr><tr><td><code>foreach (Collider2D collider in colliders)</code></td><td>a loop that goes through every item in the list, like JavaScript's for...of</td></tr><tr><td><code>GetCurrentAnimatorStateInfo(0).IsName("SlimeEnd")</code></td><td>checks which animation is playing now</td></tr></tbody></table></div>
+<p>Back in Unity, create a new layer <strong>Enemy</strong>, put the slime on it, set <strong>Collision Layer</strong> to Enemy in PlayerAttack, and test!</p>
+<div class="q q-mcq" id="sns-5-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What does <code>Physics2D.OverlapCircleAll(transform.position, detectionRadius, collisionLayer)</code> return?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="sns-5-q1" value="0"><span>the closest slime</span></label>
+<label class="opt"><input type="radio" name="sns-5-q1" value="1"><span>every collider on the chosen layer within the circle around the player</span></label>
+<label class="opt"><input type="radio" name="sns-5-q1" value="2"><span><code>true</code> if anything is touching the player</span></label>
+<label class="opt"><input type="radio" name="sns-5-q1" value="3"><span>the number of slimes in the game</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="sns-5-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>foreach (Collider2D collider in colliders)</code> is like JavaScript's <select class="blank" id="sns-5-q2-b0" data-answer="[&quot;for...of&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="for...in">for...in</option><option value="for...of">for...of</option><option value="while">while</option></select> loop.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="sns-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 5: advanced combat</span><span class="task-count" data-total="6"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/sns/k145-i001.png" alt="The player surrounded by three slimes" loading="lazy"><figcaption>The player surrounded by three slimes</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add two more slimes, with different <code>timerLength</code> and <code>moveSpeed</code> values.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Set up a quest with a <strong>new NPC</strong> to defeat the slimes (dialogue, ManageQuests, and code so the quest starts, runs and ends correctly).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>Optional:</strong> show in the inventory how many slimes have been defeated.</span></label><p>With extra time:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>a health bar that follows each enemy;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>player health, and damage when a slime touches the player;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>more attacks or defences, with animations.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="sns-4.html"><small>Previous</small><span>4. Growing plants</span></a><a class="pn next" href="sns-6.html"><small>Next</small><span>6. Award-winning animals</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

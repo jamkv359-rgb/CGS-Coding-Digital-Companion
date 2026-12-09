@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 2: Pokemon-style battle · JavaScript &amp; the Web · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsw-5" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript &amp; the Web</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript &amp; the Web</summary><ol>
+<li><a href="jsw-1.html" data-p="jsw-1"><span class="nav-num">9</span>Reading HTML and CSS</a></li>
+<li><a href="jsw-2.html" data-p="jsw-2"><span class="nav-num">10</span>Using JavaScript with HTML and CSS</a></li>
+<li><a href="jsw-3.html" data-p="jsw-3"><span class="nav-num">12</span>Timers in JavaScript</a></li>
+<li><a href="jsw-4.html" data-p="jsw-4"><span class="nav-num">W</span>Web game exercises</a></li>
+<li><a href="jsw-5.html" data-p="jsw-5" class="current" aria-current="page"><span class="nav-num">P2</span>Project 2: Pokemon-style battle</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript &amp; the Web</div>
+    <span class="ch-num">Chapter <b>P2</b></span>
+    <h1>Project 2: Pokemon-style battle</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-overview">Overview</a></li><li><a href="#s-steps">Steps</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Make a site that lets you fight a Pokemon-style battle. You can choose any theme you like: it doesn't have to be Pokemon.</p>
+<div class="fig-single"><figure class="fig"><img src="img/jsw/k189-p01_0.png" alt="The battle screen layout" loading="lazy"><figcaption>The battle screen layout</figcaption></figure></div></div><details class="sec" id="s-overview"><summary><h2>Overview</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>The player controls the <strong>bottom</strong> creature; the computer controls the <strong>top</strong> one.</li><li>In the <strong>arena</strong> (the top part of the site) are images, names, health values and a health bar for each creature.</li><li>At the bottom left is a space for <strong>messages</strong> to the player, e.g. what is happening or what to do next.</li><li>At the bottom right the player has <strong>4 options</strong>: by default, 3 moves plus a button to swap creatures. If <strong>Swap</strong> is clicked, the site shows the names of 3 creatures to choose from, plus <strong>Back</strong>.</li><li>When the player moves, the computer responds with its own randomly chosen move. Use <code>setTimeout</code> to give a delay between moves.</li><li>You design moves that damage the other creature or heal your own. Moves can have a random chance of succeeding, or a random amount of damage or healing.</li><li>The battle is over when all of one player's creatures are out of health.</li></ul>
+<p>The HTML and CSS are provided, but you can change them, e.g. fonts, colours and other styles. Develop your JavaScript in the Pickcode project, not an external editor.</p>
+<aside class="callout callout-warn"><div class="callout-title">Your own work</div><p>All JavaScript you submit must be your own. You may <strong>not</strong> use JavaScript from any other source, including AI-generated code, code from other students or people, and code from websites or tutorials. HTML and CSS can be generated or written with help from others, but any outside help with HTML or CSS must be referenced in comments in the code.</p></aside>
+</div></details>
+<details class="sec" id="s-steps"><summary><h2>Steps</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ol><li><strong>Get to know the HTML and CSS.</strong> Read through them, noting the classes you'll need with <code>querySelector</code>.</li><li><strong>Make it work with 1 creature each</strong> (no swaps). Choose your theme and images, and design 3 moves for each creature.</li><li><strong>Add swapping.</strong> When Swap is pressed, show the available creatures; swap the image (or hide the old one and show the new one); and change the moves to suit the new creature.</li></ol>
+<aside class="callout callout-tip"><div class="callout-title">Plan your data first</div><p>An array of objects works well here, e.g. <code>{ name: "Sparky", health: 100, maxHealth: 100, image: "sparky.png", moves: [ { name: "Zap", damage: 20 }, ... ] }</code>. Then one function can draw whichever creature is active.</p></aside>
+<div class="task" id="jsw-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Marking criteria (34 marks)</span><span class="task-count" data-total="11"></span></div><div class="task-body"><p><strong>Game features</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>3 distinct moves, each triggered when a button is pressed (6)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>The health value and bar update when a move is performed (4)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Messages tell the user what is happening, e.g. which move the player or computer is doing (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>The computer has 3 distinct moves, chosen randomly (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><code>setTimeout()</code> is used before the opponent responds (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>An appropriate data structure (array, object) stores information about the creatures (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>The player can swap between 3–4 creatures, each with its own name, image, health and moves (3)</span></label><p><strong>Code structure and formatting</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>HTML and CSS: changes keep meaningful names, and are relevant to the game or make the interface more appealing (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>JavaScript: meaningful camelCase names for variables and functions; semicolons to end lines; the conventions studied in class (3)</span></label><p><strong>Style and quality</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>The game is fun and interesting to play (4)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>An appropriate, appealing design, varying colours, fonts and sizes (2)</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsw-4.html"><small>Previous</small><span>W. Web game exercises</span></a><span class="pn next disabled"></span></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

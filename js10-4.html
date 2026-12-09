@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings · JavaScript Foundations · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js10-4" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript Foundations</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript Foundations</summary><ol>
+<li><a href="js10-1.html" data-p="js10-1"><span class="nav-num">1.1</span>Recap: variables and if statements</a></li>
+<li><a href="js10-2.html" data-p="js10-2"><span class="nav-num">1.3</span>Functions</a></li>
+<li><a href="js10-3.html" data-p="js10-3"><span class="nav-num">1</span>Functions with input and output</a></li>
+<li><a href="js10-4.html" data-p="js10-4" class="current" aria-current="page"><span class="nav-num">2</span>Strings</a></li>
+<li><a href="js10-5.html" data-p="js10-5"><span class="nav-num">3</span>Arrays</a></li>
+<li><a href="js10-6.html" data-p="js10-6"><span class="nav-num">4</span>For loops</a></li>
+<li><a href="js10-7.html" data-p="js10-7"><span class="nav-num">5</span>Objects</a></li>
+<li><a href="js10-8.html" data-p="js10-8"><span class="nav-num">X1</span>Extension exercises</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript Foundations</div>
+    <span class="ch-num">Chapter <b>2</b></span>
+    <h1>Strings</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-intro-to-strings">Intro to strings</a></li><li><a href="#s-template-literals">Template literals</a></li><li><a href="#s-string-methods">String methods</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-intro-to-strings"><summary><h2>Intro to strings</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Strings hold text, in single or double quotes.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let word = &#x27;Sup?&#x27;;
+let phrase = &quot;I&#x27;m ok&quot;;
+
+console.log(word.length);                 // 4
+console.log(phrase.length);               // 6
+console.log(word[0]);                     // &#x27;S&#x27; (the first character is position 0)
+console.log(word[2]);                     // &#x27;p&#x27;
+console.log(word[word.length - 1]);       // &#x27;?&#x27; (the last character)
+console.log(phrase[phrase.length - 1]);   // &#x27;k&#x27;
+console.log(&quot;ab&quot; + &quot;cd&quot;);                 // &#x27;abcd&#x27;</code></pre></div>
+<ul><li><code>.length</code> is how many characters the string has.</li><li><code>[ ]</code> with a number gets one character. The first character is position <strong>0</strong>, just like lists.</li><li>To count from the back, use <code>.length</code> minus a number.</li><li><code>+</code> joins strings together.</li></ul>
+</div></details>
+<details class="sec" id="s-template-literals"><summary><h2>Template literals</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A <strong>template literal</strong> uses backticks `<code> </code> `<code> (top left of your keyboard). It can run over several lines, and </code>${ }` lets you put variables or calculations in the middle of the string:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let special = `Wow this string
+  can go over multiple
+  lines`;
+console.log(special);
+
+let name = &quot;Ian&quot;;
+let currentYear = 2022;
+let message = `Your name is ${name} and your birth year is ${currentYear - 16}`;
+console.log(message);   // Your name is Ian and your birth year is 2006</code></pre></div>
+</div></details>
+<details class="sec" id="s-string-methods"><summary><h2>String methods</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let pet = &quot;Hamster&quot;;
+
+console.log(pet.slice(1, 3));      // &#x27;am&#x27; (from position 1, up to but not including 3)
+console.log(pet.toLowerCase());    // &#x27;hamster&#x27;
+console.log(pet.toUpperCase());    // &#x27;HAMSTER&#x27;
+console.log(pet.indexOf(&#x27;H&#x27;));     // 0 (only finds the first one)
+console.log(pet.indexOf(&#x27;m&#x27;));     // 2
+
+let newPet = pet.replace(&#x27;Ham&#x27;, &#x27;cat&#x27;);
+console.log(newPet);               // &#x27;catster&#x27;
+
+console.log(pet.includes(&#x27;Ham&#x27;));  // true
+console.log(pet.startsWith(&#x27;Z&#x27;));  // false
+console.log(pet.endsWith(&#x27;er&#x27;));   // true</code></pre></div>
+<aside class="callout callout-warn"><div class="callout-title">String methods make a copy</div><p>String methods don't change the original string; they make a new one. To keep the result, assign it: <code>pet = pet.toUpperCase();</code></p></aside>
+<div class="q q-fill" id="js10-4-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>If <code>let w = "Monday";</code>, then <code>w.length</code> is <input class="blank" type="text" id="js10-4-q1-b0" data-answer="[&quot;6&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <code>w[0]</code> is <input class="blank" type="text" id="js10-4-q1-b1" data-answer="[&quot;=M&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> and <code>w.slice(0, 3)</code> is <input class="blank" type="text" id="js10-4-q1-b2" data-answer="[&quot;=Mon&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js10-4-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p><code>let city = "Melbourne"; city.toUpperCase(); console.log(city);</code> What is printed?</p></div>
+<div class="q-options" data-answer="[0]">
+<label class="opt"><input type="radio" name="js10-4-q2" value="0"><span><code>Melbourne</code></span></label>
+<label class="opt"><input type="radio" name="js10-4-q2" value="1"><span><code>MELBOURNE</code></span></label>
+<label class="opt"><input type="radio" name="js10-4-q2" value="2"><span><code>melbourne</code></span></label>
+<label class="opt"><input type="radio" name="js10-4-q2" value="3"><span>an error</span></label>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p><code>toUpperCase()</code> makes a new string, but it was never stored. You'd need <code>city = city.toUpperCase();</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js10-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2: strings and functions</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p>Make up at least two tests for each function (tests are given for <strong>a</strong>).</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>isFirstA</code></strong>: returns <code>true</code> if the first letter of a string is A or a, otherwise <code>false</code>. Tests: <code>isFirstA('arm')</code> is true, <code>isFirstA('ABC')</code> is true, <code>isFirstA('bag')</code> is false.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>first4</code></strong>: returns the first four characters, in upper case.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>wordLength</code></strong>: takes a word and returns the message "[word] is [n] characters long", with the real word and length.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>d. <code>last3</code></strong>: returns the last 3 characters, unless the string is shorter than 3, in which case it returns "too short!".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>e. <code>combineTwo</code></strong>: returns two strings joined together, unless they are the same string, in which case it returns just the first one.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>f. <code>passwordCheck</code></strong>: prints one message if the password is longer than 8 characters, and another if it is too short.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span><strong>g. <code>shorten</code></strong>: returns the string without its first and last letters.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function isFirstA(text) {
+    return text[0].toLowerCase() === &#x27;a&#x27;;
+}
+
+function first4(text) {
+    return text.slice(0, 4).toUpperCase();
+}
+
+function wordLength(word) {
+    return `${word} is ${word.length} characters long`;
+}
+
+function last3(text) {
+    if (text.length &lt; 3) {
+        return &quot;too short!&quot;;
+    }
+    return text.slice(text.length - 3);   // or text.slice(-3)
+}
+
+function combineTwo(a, b) {
+    if (a === b) {
+        return a;
+    }
+    return a + b;
+}
+
+function passwordCheck(password) {
+    if (password.length &gt; 8) {
+        console.log(&quot;Good length!&quot;);
+    } else {
+        console.log(&quot;Too short!&quot;);
+    }
+}
+
+function shorten(text) {
+    return text.slice(1, text.length - 1);
+}
+
+console.log(isFirstA(&#x27;arm&#x27;), isFirstA(&#x27;ABC&#x27;), isFirstA(&#x27;bag&#x27;));
+console.log(first4(&quot;javascript&quot;));       // JAVA
+console.log(wordLength(&quot;tram&quot;));         // tram is 4 characters long
+console.log(last3(&quot;hello&quot;), last3(&quot;hi&quot;)); // llo too short!
+console.log(combineTwo(&quot;ab&quot;, &quot;cd&quot;), combineTwo(&quot;x&quot;, &quot;x&quot;));
+passwordCheck(&quot;hunter2&quot;);
+console.log(shorten(&quot;planet&quot;));          // lane</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-3.html"><small>Previous</small><span>1. Functions with input and output</span></a><a class="pn next" href="js10-5.html"><small>Next</small><span>3. Arrays</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

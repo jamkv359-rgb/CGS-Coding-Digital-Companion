@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancing with effects · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-4" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4" class="current" aria-current="page"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>3</b></span>
+    <h1>Enhancing with effects</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-adding-sounds">Adding sounds</a></li><li><a href="#s-adding-particle-effects">Adding particle effects</a></li><li><a href="#s-editing-particle-effects">Editing particle effects</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k136-i001.gif" alt="Enemy ships exploding in bursts of light when hit" loading="lazy"><figcaption>Enemy ships exploding in bursts of light when hit</figcaption></figure></div></div><details class="sec" id="s-adding-sounds"><summary><h2>Adding sounds</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Open the <strong>PlayerLaser</strong> prefab:</p>
+<ul><li>Add an <strong>AudioSource</strong> component.</li><li>Untick <strong>Play On Awake</strong> (otherwise it plays as soon as the laser appears).</li></ul>
+<p>In the <strong>SpawnLaser</strong> script on the FirePoint, add a variable <code>AudioSource audioSource</code> and a public <code>AudioClip fireSound</code>. Store the new laser when it is created, so you can play its sound:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (Input.GetKeyDown(KeyCode.Space))
+{
+    GameObject laserObject = Instantiate(laser, transform.position, transform.rotation);
+    audioSource = laserObject.GetComponent&lt;AudioSource&gt;();
+    audioSource.PlayOneShot(fireSound);
+}</code></pre></div>
+<p>Drag a sound into <strong>Fire Sound</strong> in Unity. There are some in the space assets' <strong>Bonus</strong> folder.</p>
+</div></details>
+<details class="sec" id="s-adding-particle-effects"><summary><h2>Adding particle effects</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>In the Hierarchy, right-click: <strong>Effects → Particle System</strong>. Rename it <strong>LaserParticle</strong> and drag it into Assets to make a prefab.</li><li>In <strong>LaserCollision</strong>, add a public <code>GameObject particleSystemPrefab</code>, and create and play the particles when a laser hits:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (collision.gameObject.tag == tagName)
+{
+    GameObject particleSystemObj = Instantiate(particleSystemPrefab, transform.position, transform.rotation);
+    ParticleSystem particleSystem = particleSystemObj.GetComponent&lt;ParticleSystem&gt;();
+    particleSystem.Play();
+
+    Destroy(collision.gameObject);
+    Destroy(gameObject);
+}</code></pre></div>
+<p>Set the particle prefab in Unity before testing!</p>
+</div></details>
+<details class="sec" id="s-editing-particle-effects"><summary><h2>Editing particle effects</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>You can only preview a particle effect in the Hierarchy. Drag the prefab back into the Hierarchy, delete the old prefab, and set its position and rotation to 0. When you're finished, make a new prefab.</p>
+<p>There are many, many settings. Download <a href="https://drive.google.com/file/d/1VNFh7Y5-DWoiKhmM3amEIDsYyxG-IHOX/view?usp=sharing" target="_blank" rel="noopener">this image</a> as a starting point, and make a <strong>material</strong> for it:</p>
+<ul><li><strong>Shader</strong>: Particles → Standard Unlit (how the surface is drawn).</li><li><strong>Rendering Mode</strong>: Additive (it adds light, so it looks brighter).</li><li>Drag the image into <strong>Albedo</strong>.</li></ul>
+<p>Then tick each section of the Particle System and try these values:</p>
+<div class="table-wrap"><table><thead><tr><th>Section</th><th>Property</th><th>Example value</th></tr></thead><tbody><tr><td>Renderer</td><td><strong>Material</strong></td><td>your new material</td></tr><tr><td>Texture Sheet Animation</td><td><strong>Tiles</strong>: how many images are in the picture</td><td>X 3, Y 1 for the sample image</td></tr><tr><td>Texture Sheet Animation</td><td><strong>Start Frame</strong>: which image to start on</td><td>Random Between Two Constants, 0 to 2</td></tr><tr><td>LaserParticle (main)</td><td><strong>Duration</strong>: how long particles are emitted</td><td>0.2</td></tr><tr><td>LaserParticle (main)</td><td><strong>Looping</strong></td><td>leave ticked while editing; untick at the end</td></tr><tr><td>LaserParticle (main)</td><td><strong>Start Lifetime</strong>: how long each particle lasts</td><td>random, 0.1 to 0.3</td></tr><tr><td>LaserParticle (main)</td><td><strong>Start Speed</strong></td><td>random, 0 to 2</td></tr><tr><td>LaserParticle (main)</td><td><strong>Start Size</strong></td><td>a curve, for variety</td></tr><tr><td>LaserParticle (main)</td><td><strong>Start Rotation</strong></td><td>random, 0 to 359</td></tr><tr><td>LaserParticle (main)</td><td><strong>Play On Awake</strong></td><td>untick</td></tr><tr><td>Emission</td><td><strong>Rate over Time</strong>: particles per second</td><td>100</td></tr><tr><td>Shape</td><td><strong>Shape</strong> / <strong>Radius</strong></td><td>Circle, 0.5</td></tr><tr><td>Color over Lifetime</td><td><strong>Color</strong></td><td>your own colours; try fading the alpha (transparency)</td></tr><tr><td>Size over Lifetime</td><td><strong>Size</strong></td><td>a curve</td></tr><tr><td>Rotation over Lifetime</td><td><strong>Angular Velocity</strong></td><td>180</td></tr></tbody></table></div>
+<p>Experiment with other settings to make your own effects!</p>
+<div class="task" id="ss-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3: adding more effects</span><span class="task-count" data-total="4"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>A sound when an enemy fires (edit the Enemy prefab).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Sounds when the player and enemies are hit, in the code where the particles are made. So the sound plays before the object is destroyed, either delay the <code>Destroy</code>, or use <code>AudioSource.PlayClipAtPoint(audioSource.clip, transform.position);</code> instead of <code>PlayOneShot()</code> (this plays the sound on a separate, temporary object). If the volumes differ, switch the other sounds to <code>PlayClipAtPoint()</code> too.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Background music, from a script on the Background.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Another particle effect for when the player is hit.</span></label><p>Places to find sounds: <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a>, <a href="https://www.zapsplat.com/" target="_blank" rel="noopener">Zapsplat</a> and <a href="https://www.bensound.com/free-music-for-videos" target="_blank" rel="noopener">Bensound</a>. Check each sound's licence.</p></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-3.html"><small>Previous</small><span>2. Creating collisions</span></a><a class="pn next" href="ss-5.html"><small>Next</small><span>4. Scrolling background</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

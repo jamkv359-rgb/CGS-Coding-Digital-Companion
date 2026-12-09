@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player movement and animations · Scythe &amp; Shield · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="sns-1" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Scythe &amp; Shield</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Scythe &amp; Shield</summary><ol>
+<li><a href="sns-1.html" data-p="sns-1" class="current" aria-current="page"><span class="nav-num">1</span>Player movement and animations</a></li>
+<li><a href="sns-2.html" data-p="sns-2"><span class="nav-num">2</span>Inventory and item collection</a></li>
+<li><a href="sns-3.html" data-p="sns-3"><span class="nav-num">3</span>NPCs and questing</a></li>
+<li><a href="sns-4.html" data-p="sns-4"><span class="nav-num">4</span>Growing plants</a></li>
+<li><a href="sns-5.html" data-p="sns-5"><span class="nav-num">5</span>Enemy combat</a></li>
+<li><a href="sns-6.html" data-p="sns-6"><span class="nav-num">6</span>Award-winning animals</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Scythe &amp; Shield</div>
+    <span class="ch-num">Chapter <b>1</b></span>
+    <h1>Player movement and animations</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-load-the-assets-and-level">Load the assets and level</a></li><li><a href="#s-set-up-a-sprite-sheet">Set up a sprite sheet</a></li><li><a href="#s-movement">Movement</a></li><li><a href="#s-create-the-animations">Create the animations</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/10387aCJysuoSIQxAO53cLmBcfJnbVNfL/view?usp=sharing" target="_blank" rel="noopener">Video: Player movement and animations</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/sns/k147-i001.png" alt="A top-down pixel-art farm map with fields, paths, a house and trees" loading="lazy"><figcaption>A top-down pixel-art farm map with fields, paths, a house and trees</figcaption></figure></div></div><details class="sec" id="s-load-the-assets-and-level"><summary><h2>Load the assets and level</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Download the <a href="https://drive.google.com/drive/folders/1Z7MlZLdNbVCkEPifERGEox8IPU9Xwk_B?usp=sharing" target="_blank" rel="noopener">starter assets</a>, which include a level and a tile palette.</li><li>Go to <strong>Assets → Import Package → Custom Package...</strong> and choose the <strong>starterfilesSS</strong> file.</li><li>Drag the <strong>Grid</strong> into the Hierarchy. If it shows up <strong>pink</strong>, open the prefab, make a new prefab from all the objects inside it, delete the original Grid from the Hierarchy and drag in the new one.</li><li>Create the Sorting Layer <strong>Background</strong> and use it for <strong>Ground</strong>, <strong>Above ground</strong> and <strong>Collisions</strong>.</li><li>Choose a character pack for your player and NPCs: <a href="https://bdragon1727.itch.io/adventure-character-16x16-pack-1" target="_blank" rel="noopener">Pack 1</a>, <a href="https://bdragon1727.itch.io/adventure-character-16x16-pack-2" target="_blank" rel="noopener">Pack 2</a>, <a href="https://bdragon1727.itch.io/adventure-character-16x16-pack-3" target="_blank" rel="noopener">Pack 3</a>, <a href="https://bdragon1727.itch.io/adventure-character-16x16-pack-4" target="_blank" rel="noopener">Pack 4</a> or <a href="https://bdragon1727.itch.io/adventure-character-16x16-pack-5" target="_blank" rel="noopener">Pack 5</a>. (<a href="https://drive.google.com/drive/folders/12yZCWtjix4Qyd1buArBgDxaBIyrqdM2r?usp=sharing" target="_blank" rel="noopener">School download</a>, if you can't open .rar files.)</li></ul>
+</div></details>
+<details class="sec" id="s-set-up-a-sprite-sheet"><summary><h2>Set up a sprite sheet</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A <strong>sprite sheet</strong> is one image holding many frames. Add a <strong>2D square sprite</strong> for the player, drag in the character sheet image, and set:</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead><tbody><tr><td>Sprite Mode</td><td>Multiple</td><td>the image holds many sprites</td></tr><tr><td>Pixels Per Unit</td><td>16</td><td>how big the image is in the game</td></tr><tr><td>Filter Mode</td><td>Point (no filter)</td><td>keeps pixel art sharp</td></tr><tr><td>Compression</td><td>None</td><td>no blurry artefacts</td></tr></tbody></table></div>
+<p>Click <strong>Apply</strong>. Then open the <strong>Sprite Editor</strong>, click <strong>Slice</strong>, choose <strong>Grid By Cell Size</strong> with X and Y <strong>48</strong>, and slice it.</p>
+</div></details>
+<details class="sec" id="s-movement"><summary><h2>Movement</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a <strong>Rigidbody2D</strong> (Gravity Scale 0, Freeze Rotation Z) and a <strong>Box Collider 2D</strong>, then this improved <strong>PlayerMovement</strong> script, which has a <code>moveSpeed</code> and moves in all four directions:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>PlayerMovement.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    Rigidbody2D rb;
+    SpriteRenderer sprite;
+    Animator playerAnimator;
+    float horizontalInput;
+    float verticalInput;
+    public float moveSpeed = 5f;
+
+    void Start()
+    {
+        rb = GetComponent&lt;Rigidbody2D&gt;();
+        sprite = GetComponent&lt;SpriteRenderer&gt;();
+        playerAnimator = GetComponent&lt;Animator&gt;();
+    }
+
+    void Update()
+    {
+        // Set default input values
+        horizontalInput = 0f;
+        verticalInput = 0f;
+
+        // Check for movement input
+        if (Input.GetKey(KeyCode.A))
+        {
+            horizontalInput = -1f;
+            sprite.flipX = true;
+        }
+        else if (Input.GetKey(KeyCode.D))
+        {
+            horizontalInput = 1f;
+            sprite.flipX = false;
+        }
+        if (Input.GetKey(KeyCode.W))
+        {
+            verticalInput = 1f;
+        }
+        else if (Input.GetKey(KeyCode.S))
+        {
+            verticalInput = -1f;
+        }
+
+        // Choose the animation
+        if (horizontalInput != 0f || verticalInput != 0f)
+        {
+            playerAnimator.SetBool(&quot;walking&quot;, true);
+        }
+        else
+        {
+            playerAnimator.SetBool(&quot;walking&quot;, false);
+        }
+
+        rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, verticalInput * moveSpeed);
+    }
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">velocity or linearVelocity?</div><p>In Unity 6, a Rigidbody's speed is <code>rb.linearVelocity</code>. Older versions of Unity (and the original handouts) call it <code>rb.velocity</code>.</p></aside>
+<p>The animation lines (<code>playerAnimator</code>) only work once you've done the next section. Drag the <strong>Main Camera</strong> into the Player so the camera follows them.</p>
+</div></details>
+<details class="sec" id="s-create-the-animations"><summary><h2>Create the animations</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Add an <strong>Animator</strong> component to the Player.</li><li>Open <strong>Window → Animation → Animation</strong>, click <strong>Create</strong> and name the clip <strong>PlayerIdle</strong>.</li><li>Drag the idle frames (probably the first 6) into the timeline. Press play in the window, and drag the keyframes further apart or closer together to change the speed.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/sns/k147-i004.png" alt="Six idle frames of the character laid out on the Animation timeline" loading="lazy"><figcaption>Six idle frames of the character laid out on the Animation timeline</figcaption></figure></div>
+<ul><li>Click the clip name, choose <strong>Create New Clip</strong>, and make <strong>PlayerWalk</strong> the same way.</li><li>Open <strong>Window → Animation → Animator</strong>. Right-click <strong>PlayerIdle → Make Transition</strong> and drag to PlayerWalk; then make one back the other way.</li><li>Click each transition arrow: untick <strong>Has Exit Time</strong> and set <strong>Transition Duration</strong> to <strong>0</strong> (those settings suit 3D more).</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/sns/k147-i009.png" alt="Transition settings with Has Exit Time unticked and Transition Duration 0" loading="lazy"><figcaption>Transition settings with Has Exit Time unticked and Transition Duration 0</figcaption></figure></div>
+<ul><li>In <strong>Parameters</strong>, click <strong>+</strong>, choose <strong>Bool</strong> and name it <strong>walking</strong>.</li><li>Add <strong>conditions</strong>: going into PlayerWalk, <code>walking</code> is <strong>true</strong>; going into PlayerIdle, <code>walking</code> is <strong>false</strong>.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/sns/k147-i011.png" alt="A transition condition: walking is true" loading="lazy"><figcaption>A transition condition: walking is true</figcaption></figure></div>
+<p><code>playerAnimator.SetBool("walking", true);</code> in the script sets that parameter, and the Animator swaps animations.</p>
+<div class="q q-match" id="sns-1-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each sprite import setting to what it does.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left">Sprite Mode: Multiple</span><select class="blank" id="sns-1-q1-b0" data-answer="[&quot;the image contains many sprites to slice&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="cuts the sheet into equal-sized frames">cuts the sheet into equal-sized frames</option><option value="how big the image is in the game world">how big the image is in the game world</option><option value="keeps pixel art crisp, not blurred">keeps pixel art crisp, not blurred</option><option value="the image contains many sprites to slice">the image contains many sprites to slice</option></select></div>
+<div class="match-row"><span class="match-left">Pixels Per Unit</span><select class="blank" id="sns-1-q1-b1" data-answer="[&quot;how big the image is in the game world&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="cuts the sheet into equal-sized frames">cuts the sheet into equal-sized frames</option><option value="how big the image is in the game world">how big the image is in the game world</option><option value="keeps pixel art crisp, not blurred">keeps pixel art crisp, not blurred</option><option value="the image contains many sprites to slice">the image contains many sprites to slice</option></select></div>
+<div class="match-row"><span class="match-left">Filter Mode: Point</span><select class="blank" id="sns-1-q1-b2" data-answer="[&quot;keeps pixel art crisp, not blurred&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="cuts the sheet into equal-sized frames">cuts the sheet into equal-sized frames</option><option value="how big the image is in the game world">how big the image is in the game world</option><option value="keeps pixel art crisp, not blurred">keeps pixel art crisp, not blurred</option><option value="the image contains many sprites to slice">the image contains many sprites to slice</option></select></div>
+<div class="match-row"><span class="match-left">Slice: Grid By Cell Size</span><select class="blank" id="sns-1-q1-b3" data-answer="[&quot;cuts the sheet into equal-sized frames&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="cuts the sheet into equal-sized frames">cuts the sheet into equal-sized frames</option><option value="how big the image is in the game world">how big the image is in the game world</option><option value="keeps pixel art crisp, not blurred">keeps pixel art crisp, not blurred</option><option value="the image contains many sprites to slice">the image contains many sprites to slice</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="sns-1-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To switch between the idle and walk animations, the script calls `playerAnimator.<input class="blank" type="text" id="sns-1-q2-b0" data-answer="[&quot;=SetBool&quot;]" style="width:10ch" autocomplete="off" spellcheck="false" aria-label="blank">("walking", true);`. The name in quotes must match a <select class="blank" id="sns-1-q2-b1" data-answer="[&quot;parameter&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="layer">layer</option><option value="parameter">parameter</option><option value="tag">tag</option></select> in the Animator.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="sns-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1: adding animations</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:320px"><img src="img/sns/k141-i001.png" alt="The player standing near the farmhouse" loading="lazy"><figcaption>The player standing near the farmhouse</figcaption></figure></div>
+<p>Save often: the Animator can sometimes crash Unity.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create a <strong>running</strong> animation. The player could run while holding a key (e.g. Left Shift), or you could add a cooldown.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Decide which transitions and parameters the new animation needs.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Combine the code that sets <code>walking</code> with code that sets <code>running</code>. With two Booleans, set <strong>both</strong> each time, so the Animator is always in the right state.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>Extension:</strong> add a fast run or other animations.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>Add a Bool parameter <strong>running</strong>, transitions between PlayerWalk and PlayerRun (and Idle and Run), and replace the animation if statement with:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>bool moving = horizontalInput != 0f || verticalInput != 0f;
+bool running = moving &amp;&amp; Input.GetKey(KeyCode.LeftShift);
+
+playerAnimator.SetBool(&quot;walking&quot;, moving &amp;&amp; !running);
+playerAnimator.SetBool(&quot;running&quot;, running);
+
+float speed = running ? moveSpeed * 1.8f : moveSpeed;
+rb.linearVelocity = new Vector2(horizontalInput * speed, verticalInput * speed);</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-8.html"><small>Previous · Stellar Strike</small><span>7. Upgrades and Game Over</span></a><a class="pn next" href="sns-2.html"><small>Next</small><span>2. Inventory and item collection</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

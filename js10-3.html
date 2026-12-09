@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions with input and output · JavaScript Foundations · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js10-3" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript Foundations</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript Foundations</summary><ol>
+<li><a href="js10-1.html" data-p="js10-1"><span class="nav-num">1.1</span>Recap: variables and if statements</a></li>
+<li><a href="js10-2.html" data-p="js10-2"><span class="nav-num">1.3</span>Functions</a></li>
+<li><a href="js10-3.html" data-p="js10-3" class="current" aria-current="page"><span class="nav-num">1</span>Functions with input and output</a></li>
+<li><a href="js10-4.html" data-p="js10-4"><span class="nav-num">2</span>Strings</a></li>
+<li><a href="js10-5.html" data-p="js10-5"><span class="nav-num">3</span>Arrays</a></li>
+<li><a href="js10-6.html" data-p="js10-6"><span class="nav-num">4</span>For loops</a></li>
+<li><a href="js10-7.html" data-p="js10-7"><span class="nav-num">5</span>Objects</a></li>
+<li><a href="js10-8.html" data-p="js10-8"><span class="nav-num">X1</span>Extension exercises</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript Foundations</div>
+    <span class="ch-num">Chapter <b>1</b></span>
+    <h1>Functions with input and output</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-inputs-parameters">Inputs (parameters)</a></li><li><a href="#s-output-return">Output (return)</a></li><li><a href="#s-worked-examples">Worked examples</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>So far, our functions have been a block of code we can run whenever we want, e.g. when a button is clicked. A more common use of a function is to <strong>take some input</strong> and <strong>return some output</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Example</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Generate a random number</td><td>the lower and upper bounds</td><td>a random number</td></tr><tr><td>Do a calculation, e.g. inches to cm</td><td>one number</td><td>a new number</td></tr><tr><td>Check if a number is valid, e.g. a health value</td><td>the number</td><td><code>true</code> or <code>false</code></td></tr></tbody></table></div></div><details class="sec" id="s-inputs-parameters"><summary><h2>Inputs (parameters)</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>You've used functions with inputs before, e.g. <code>digitalWrite(7, HIGH);</code> in Arduino or <code>Instantiate(ball, transform.position, transform.rotation);</code> in Unity. The inputs are the parts you fill in.</p>
+<p>To write your own, put variable names (<strong>parameters</strong>) inside the <code>( )</code> when you define the function. The code inside can use them; they get their values when the function is called:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function checkID(age, name) {
+    if (age &gt;= 18 &amp;&amp; name !== &quot;Fake&quot;) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+let result = checkID(16, &quot;Mary&quot;);
+console.log(result);
+console.log(checkID(20, &quot;Mary&quot;));</code></pre></div>
+</div></details>
+<details class="sec" id="s-output-return"><summary><h2>Output (return)</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>return</code> makes the function output a value, so the rest of the program can use it. As soon as <code>return</code> runs, the function ends.</p>
+<aside class="callout callout-note"><div class="callout-title">return vs console.log</div><p><code>console.log()</code> only shows a message to the developer. <code>return</code> gives the result back to the program, so it can be stored in a variable, used in an if statement, or passed to another function.</p></aside>
+</div></details>
+<details class="sec" id="s-worked-examples"><summary><h2>Worked examples</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Your teacher will go through these with you.</p>
+<p><strong>Example 1: <code>squarer</code></strong> takes in 1 number and returns it squared.</p>
+<p><strong>Example 2: <code>canHaveSword</code></strong> is for a game where a player must be level 5 or above and not already holding a sword to pick up a sword. It takes a number <code>level</code> and a Boolean <code>hasSword</code>, and returns <code>true</code> or <code>false</code>.</p>
+<p><strong>Example 3: <code>isOneACat</code></strong> takes two strings (types of pets) and returns "yes" if <em>exactly one</em> of them is "cat", otherwise "no". Make up at least two tests of your own.</p>
+<p>Try them yourself first, then check:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>Answers to the examples</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function squarer(num) {
+    return num * num;
+}
+console.log(squarer(3));   // 9
+console.log(squarer(-2));  // 4
+
+function canHaveSword(level, hasSword) {
+    if (level &gt;= 5 &amp;&amp; hasSword === false) {
+        // you could use !hasSword instead of hasSword === false
+        return true;
+    } else {
+        return false;
+    }
+}
+console.log(canHaveSword(3, false));  // false
+console.log(canHaveSword(6, true));   // false
+console.log(canHaveSword(6, false));  // true
+
+function isOneACat(pet1, pet2) {
+    if (pet1 === &quot;cat&quot; || pet2 === &quot;cat&quot;) {
+        if (pet1 !== pet2) {
+            return &quot;yes&quot;;
+        }
+        return &quot;no&quot;;
+    } else {
+        return &quot;no&quot;;
+    }
+}
+console.log(isOneACat(&quot;cat&quot;, &quot;dog&quot;));      // &quot;yes&quot;
+console.log(isOneACat(&quot;dog&quot;, &quot;cat&quot;));      // &quot;yes&quot;
+console.log(isOneACat(&quot;cat&quot;, &quot;cat&quot;));      // &quot;no&quot;
+console.log(isOneACat(&quot;dog&quot;, &quot;hamster&quot;));  // &quot;no&quot;</code></pre></div>
+<div class="q q-fill" id="js10-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function addTen(n) {
+    return n + 10;
+}
+let x = addTen(5);</code></pre></div>
+<p>In this code, <code>n</code> is called a <select class="blank" id="js10-3-q1-b0" data-answer="[&quot;parameter&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="parameter">parameter</option><option value="property">property</option><option value="return">return</option></select>. After it runs, <code>x</code> is <input class="blank" type="text" id="js10-3-q1-b1" data-answer="[&quot;15&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js10-3-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What happens to code inside a function that comes <em>after</em> a <code>return</code> that runs?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="js10-3-q2" value="0"><span>it runs as normal</span></label>
+<label class="opt"><input type="radio" name="js10-3-q2" value="1"><span>it runs twice</span></label>
+<label class="opt"><input type="radio" name="js10-3-q2" value="2"><span>it doesn't run, because return ends the function</span></label>
+<label class="opt"><input type="radio" name="js10-3-q2" value="3"><span>it causes an error</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js10-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1: writing functions with input and output</span><span class="task-count" data-total="8"></span></div><div class="task-body"><p>Write each function in <code>script.js</code>. For each one, make up at least two tests (like the ones given for <strong>a</strong> and <strong>b</strong>) and check each function as you go.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>cuber</code></strong>: takes a number and returns its cube. Tests: <code>cuber(2)</code> gives 8; <code>cuber(-3)</code> gives -27.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>findBigger</code></strong>: takes 2 numbers and returns the bigger one, unless they are the same, in which case it returns "same". Tests: <code>findBigger(1,2)</code> gives 2; <code>findBigger(3,3)</code> gives "same".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>nameChecker</code></strong>: takes a string; returns <code>true</code> if it is "Evie", otherwise <code>false</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>d. <code>validLicence</code></strong>: takes an age and a Boolean <code>hasLicence</code>. If the person is over 18 and has a licence, return "valid", otherwise "unknown".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>e. <code>checkIfInRange</code></strong>: takes a number <code>distance</code>. Return <code>true</code> if it is between 80 and 100, otherwise <code>false</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>f. <code>numLightsOn</code></strong>: takes two Booleans saying whether two lights are on. Return how many lights are on.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span><strong>g. <code>howManyJohns</code></strong>: takes 3 names and returns how many of them are "John".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span><strong>h. <code>takeDamage</code></strong>: takes a number <code>health</code> and takes 10 off it. If health goes below 0 return 0, otherwise return the new health.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function cuber(n) {
+    return n * n * n;
+}
+
+function findBigger(a, b) {
+    if (a === b) {
+        return &quot;same&quot;;
+    } else if (a &gt; b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+function nameChecker(name) {
+    return name === &quot;Evie&quot;;
+}
+
+function validLicence(age, hasLicence) {
+    if (age &gt; 18 &amp;&amp; hasLicence) {
+        return &quot;valid&quot;;
+    }
+    return &quot;unknown&quot;;
+}
+
+function checkIfInRange(distance) {
+    return distance &gt;= 80 &amp;&amp; distance &lt;= 100;
+}
+
+function numLightsOn(light1, light2) {
+    let count = 0;
+    if (light1) { count++; }
+    if (light2) { count++; }
+    return count;
+}
+
+function howManyJohns(a, b, c) {
+    let count = 0;
+    if (a === &quot;John&quot;) { count++; }
+    if (b === &quot;John&quot;) { count++; }
+    if (c === &quot;John&quot;) { count++; }
+    return count;
+}
+
+function takeDamage(health) {
+    health = health - 10;
+    if (health &lt; 0) {
+        return 0;
+    }
+    return health;
+}
+
+console.log(cuber(2), cuber(-3));                    // 8 -27
+console.log(findBigger(1, 2), findBigger(3, 3));     // 2 &quot;same&quot;
+console.log(nameChecker(&quot;Evie&quot;), nameChecker(&quot;Eve&quot;)); // true false
+console.log(validLicence(20, true), validLicence(16, true));
+console.log(checkIfInRange(85), checkIfInRange(120));
+console.log(numLightsOn(true, false));               // 1
+console.log(howManyJohns(&quot;John&quot;, &quot;Jo&quot;, &quot;John&quot;));     // 2
+console.log(takeDamage(50), takeDamage(4));          // 40 0</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-2.html"><small>Previous</small><span>1.3. Functions</span></a><a class="pn next" href="js10-4.html"><small>Next</small><span>2. Strings</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

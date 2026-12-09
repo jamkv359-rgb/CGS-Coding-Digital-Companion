@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web game exercises · JavaScript &amp; the Web · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsw-4" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript &amp; the Web</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript &amp; the Web</summary><ol>
+<li><a href="jsw-1.html" data-p="jsw-1"><span class="nav-num">9</span>Reading HTML and CSS</a></li>
+<li><a href="jsw-2.html" data-p="jsw-2"><span class="nav-num">10</span>Using JavaScript with HTML and CSS</a></li>
+<li><a href="jsw-3.html" data-p="jsw-3"><span class="nav-num">12</span>Timers in JavaScript</a></li>
+<li><a href="jsw-4.html" data-p="jsw-4" class="current" aria-current="page"><span class="nav-num">W</span>Web game exercises</a></li>
+<li><a href="jsw-5.html" data-p="jsw-5"><span class="nav-num">P2</span>Project 2: Pokemon-style battle</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript &amp; the Web</div>
+    <span class="ch-num">Chapter <b>W</b></span>
+    <h1>Web game exercises</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  
+  <article class="chapter">
+<div class="chapter-intro"><p>These exercises turn your JavaScript into working websites. For each one, the HTML and CSS can be provided, generated with AI, or written yourself; the JavaScript must be your own.</p>
+<div class="task" id="jsw-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Die roller</span><span class="task-count" data-total="3"></span></div><div class="task-body"><div class="fig-single"><figure class="fig"><img src="img/jsw/k171-p01_0.jpg" alt="The die roller website" loading="lazy"><figcaption>The die roller website</figcaption></figure></div>
+<p>When the <strong>Reroll dice</strong> button is pressed:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>each die changes to a new random number from 1 to 6.</span></label><p>Extension:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>show the total of the dice;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>add a statistics section, e.g. how many rolls, how many doubles, the average roll, or how many totals fall in the ranges 2–4, 5–8 and 9–12.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt;Die Roll Generator&lt;/h1&gt;
+&lt;div class=&quot;dice-container&quot;&gt;
+  &lt;span id=&quot;die1&quot;&gt;1&lt;/span&gt;
+  &lt;span id=&quot;die2&quot;&gt;1&lt;/span&gt;
+&lt;/div&gt;
+&lt;button id=&quot;rerollBtn&quot;&gt;Reroll dice&lt;/button&gt;
+&lt;p id=&quot;stats&quot;&gt;Rolls: 0 | Doubles: 0&lt;/p&gt;
+&lt;style&gt;
+  body { display: flex; flex-direction: column; align-items: center; font-family: sans-serif; background: #f4f7fa; }
+  .dice-container { display: flex; gap: 3rem; margin-bottom: 2rem; }
+  .dice-container span { font-size: 4rem; font-weight: bold; width: 100px; height: 100px; display: flex;
+    justify-content: center; align-items: center; background: #fff; border: 3px solid #444; border-radius: 12px; }
+  #rerollBtn { font-size: 1rem; padding: 0.75rem 1.5rem; background: #4c7cf4; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+&lt;/style&gt;
+&lt;script&gt;
+  const die1 = document.querySelector(&quot;#die1&quot;);
+  const die2 = document.querySelector(&quot;#die2&quot;);
+  const stats = document.querySelector(&quot;#stats&quot;);
+  let rolls = 0;
+  let doubles = 0;
+
+  function dieRoll() {
+      return Math.floor(Math.random() * 6) + 1;
+  }
+
+  document.querySelector(&quot;#rerollBtn&quot;).addEventListener(&quot;click&quot;, function () {
+      let a = dieRoll();
+      let b = dieRoll();
+      die1.textContent = a;
+      die2.textContent = b;
+      rolls++;
+      if (a === b) {
+          doubles++;
+      }
+      stats.textContent = `Total: ${a + b} | Rolls: ${rolls} | Doubles: ${doubles}`;
+  });
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="task" id="jsw-4-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Guess the number</span><span class="task-count" data-total="5"></span></div><div class="task-body"><div class="fig-single"><figure class="fig"><img src="img/jsw/k175-p01_0.jpg" alt="An example Guess the Number design" loading="lazy"><figcaption>An example Guess the Number design</figcaption></figure></div>
+<p>The website picks a random number from 1 to 100 and the player types guesses into an input.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a design for the game (better than the example!) and turn it into HTML and CSS, using an AI assistant.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Tell the player if their guess is correct, too high or too low.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Count the guesses, show the count on the page and keep it updated.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>If the player guesses too many times, they lose.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>Extension:</strong> when the player wins or loses, invite them to play again; restarting picks a new number and resets the guesses.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;main id=&quot;game-container&quot;&gt;
+  &lt;h1&gt;Guess the Number&lt;/h1&gt;
+  &lt;p&gt;I am thinking of a number between 1 and 100. Can you guess it?&lt;/p&gt;
+  &lt;input type=&quot;number&quot; id=&quot;guess-input&quot; min=&quot;1&quot; max=&quot;100&quot; placeholder=&quot;Enter number&quot;&gt;
+  &lt;button id=&quot;submit-guess&quot;&gt;Submit Guess&lt;/button&gt;
+  &lt;p id=&quot;feedback-message&quot;&gt;Waiting for your first guess...&lt;/p&gt;
+  &lt;p&gt;Guesses left: &lt;span id=&quot;left&quot;&gt;7&lt;/span&gt;&lt;/p&gt;
+  &lt;ul id=&quot;guess-history&quot;&gt;&lt;/ul&gt;
+  &lt;button id=&quot;reset-game&quot;&gt;Start New Game&lt;/button&gt;
+&lt;/main&gt;
+&lt;style&gt;
+  body { font-family: &#x27;Segoe UI&#x27;, sans-serif; background: #f0f2f5; display: flex; justify-content: center; }
+  #game-container { background: #fff; padding: 2rem; border-radius: 12px; max-width: 400px; text-align: center; }
+  #guess-history { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  #guess-history li { background: #e8f0fe; color: #1967d2; padding: 4px 10px; border-radius: 4px; }
+&lt;/style&gt;
+&lt;script&gt;
+  const input = document.querySelector(&quot;#guess-input&quot;);
+  const feedback = document.querySelector(&quot;#feedback-message&quot;);
+  const leftEl = document.querySelector(&quot;#left&quot;);
+  const history = document.querySelector(&quot;#guess-history&quot;);
+  const MAX_GUESSES = 7;
+  let answer, guessesLeft, gameOver;
+
+  function newGame() {
+      answer = Math.floor(Math.random() * 100) + 1;
+      guessesLeft = MAX_GUESSES;
+      gameOver = false;
+      leftEl.textContent = guessesLeft;
+      history.innerHTML = &quot;&quot;;
+      feedback.textContent = &quot;Waiting for your first guess...&quot;;
+  }
+
+  document.querySelector(&quot;#submit-guess&quot;).addEventListener(&quot;click&quot;, function () {
+      let guess = parseInt(input.value);
+      if (gameOver || isNaN(guess)) {
+          return;
+      }
+      guessesLeft--;
+      leftEl.textContent = guessesLeft;
+      let li = document.createElement(&quot;li&quot;);
+      li.textContent = guess;
+      history.appendChild(li);
+      if (guess === answer) {
+          feedback.textContent = &quot;Correct! Press Start New Game to play again.&quot;;
+          gameOver = true;
+      } else if (guessesLeft === 0) {
+          feedback.textContent = `Out of guesses! It was ${answer}. Play again?`;
+          gameOver = true;
+      } else if (guess &gt; answer) {
+          feedback.textContent = &quot;Too high - try lower.&quot;;
+      } else {
+          feedback.textContent = &quot;Too low - try higher.&quot;;
+      }
+      input.value = &quot;&quot;;
+  });
+
+  document.querySelector(&quot;#reset-game&quot;).addEventListener(&quot;click&quot;, newGame);
+  newGame();
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="task" id="jsw-4-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Coded message generator</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig"><img src="img/jsw/k177-p01_0.jpg" alt="The coded message generator" loading="lazy"><figcaption>The coded message generator</figcaption></figure></div>
+<p>Take a message from the user and shift every letter along the alphabet by a "shift value", then show the result. With a shift of 1, "CHEESE" becomes "DIFFTF". (This is a <strong>Caesar cipher</strong>, which Julius Caesar may have used to send secret messages.)</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Read the message and the shift value from the page.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Shift each letter, wrapping around from Z back to A. Leave spaces and punctuation as they are.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Show the coded message on the page.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>Extension:</strong> handle lower case letters too, and add a "decode" button.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p><code>"ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(letter)</code> turns a letter into a number from 0 to 25. <code>% 26</code> (the remainder after dividing by 26) wraps the number back round.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt;Coded message generator&lt;/h1&gt;
+&lt;input id=&quot;msg&quot; value=&quot;CHEESE&quot; placeholder=&quot;Message&quot;&gt;
+&lt;input id=&quot;shift&quot; type=&quot;number&quot; value=&quot;1&quot;&gt;
+&lt;button id=&quot;encode&quot;&gt;Encode&lt;/button&gt;
+&lt;button id=&quot;decode&quot;&gt;Decode&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+  const ALPHABET = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;;
+
+  function caesar(text, shift) {
+      let result = &quot;&quot;;
+      for (let ch of text) {
+          let upper = ch.toUpperCase();
+          let pos = ALPHABET.indexOf(upper);
+          if (pos === -1) {
+              result += ch;               // not a letter: keep it
+          } else {
+              let newCh = ALPHABET[((pos + shift) % 26 + 26) % 26];
+              result += (ch === upper) ? newCh : newCh.toLowerCase();
+          }
+      }
+      return result;
+  }
+
+  function run(direction) {
+      let text = document.querySelector(&quot;#msg&quot;).value;
+      let shift = parseInt(document.querySelector(&quot;#shift&quot;).value) || 0;
+      document.querySelector(&quot;#result&quot;).textContent = caesar(text, shift * direction);
+  }
+  document.querySelector(&quot;#encode&quot;).addEventListener(&quot;click&quot;, function () { run(1); });
+  document.querySelector(&quot;#decode&quot;).addEventListener(&quot;click&quot;, function () { run(-1); });
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="task" id="jsw-4-t4"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Survey</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p>Ask people a multiple choice survey question, then show the totals for all the results.</p>
+<div class="fig-row"><figure class="fig"><img src="img/jsw/k180-p01_0.jpg" alt="An example survey layout" loading="lazy"><figcaption>An example survey layout</figcaption></figure><figure class="fig"><img src="img/jsw/k180-p01_1.jpg" alt="The survey question" loading="lazy"><figcaption>The survey question</figcaption></figure><figure class="fig"><img src="img/jsw/k180-p01_2.jpg" alt="The survey results" loading="lazy"><figcaption>The survey results</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make your own design for the website (you can use AI to help).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Write the JavaScript to record each answer.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Hide the results at first. When "View results" is clicked, show the results and hide the survey.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>Bonus:</strong> use local storage so the results are kept when the tab is closed and reopened.</span></label><aside class="callout callout-tip"><div class="callout-title">Hiding and showing elements</div><p><code>element.style.display = "none";</code> makes an element disappear. Set it back to <code>"block"</code> or <code>"flex"</code> to make it reappear.</p></aside></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;div id=&quot;survey&quot;&gt;
+  &lt;h2&gt;What&#x27;s your favourite lunch?&lt;/h2&gt;
+  &lt;button class=&quot;option&quot;&gt;Pizza&lt;/button&gt;
+  &lt;button class=&quot;option&quot;&gt;Sushi&lt;/button&gt;
+  &lt;button class=&quot;option&quot;&gt;Burrito&lt;/button&gt;
+  &lt;p&gt;&lt;button id=&quot;view&quot;&gt;View results&lt;/button&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&quot;results&quot; style=&quot;display: none&quot;&gt;
+  &lt;h2&gt;Results&lt;/h2&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+  &lt;button id=&quot;back&quot;&gt;Back to survey&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  let votes = JSON.parse(localStorage.getItem(&quot;votes&quot;) || &quot;{}&quot;);
+
+  for (let btn of document.querySelectorAll(&quot;.option&quot;)) {
+      btn.addEventListener(&quot;click&quot;, function () {
+          let choice = btn.textContent;
+          votes[choice] = (votes[choice] || 0) + 1;
+          localStorage.setItem(&quot;votes&quot;, JSON.stringify(votes));
+      });
+  }
+
+  document.querySelector(&quot;#view&quot;).addEventListener(&quot;click&quot;, function () {
+      let list = document.querySelector(&quot;#list&quot;);
+      list.innerHTML = &quot;&quot;;
+      for (let choice in votes) {
+          let li = document.createElement(&quot;li&quot;);
+          li.textContent = `${choice}: ${votes[choice]}`;
+          list.appendChild(li);
+      }
+      document.querySelector(&quot;#survey&quot;).style.display = &quot;none&quot;;
+      document.querySelector(&quot;#results&quot;).style.display = &quot;block&quot;;
+  });
+
+  document.querySelector(&quot;#back&quot;).addEventListener(&quot;click&quot;, function () {
+      document.querySelector(&quot;#survey&quot;).style.display = &quot;block&quot;;
+      document.querySelector(&quot;#results&quot;).style.display = &quot;none&quot;;
+  });
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="task" id="jsw-4-t5"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Anagram scramble</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig"><img src="img/jsw/k181-p01_0.jpg" alt="The anagram game" loading="lazy"><figcaption>The anagram game</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Choose a random word from an array of words.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Scramble its letters and show them on the website.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>The player types the word. If they're wrong, tell them!</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>If they're right, give them 10 points and show another word.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt;Anagram Scramble&lt;/h1&gt;
+&lt;h2 id=&quot;scrambled&quot;&gt;&lt;/h2&gt;
+&lt;input id=&quot;answer&quot; placeholder=&quot;Unscramble the word&quot;&gt;
+&lt;button id=&quot;check&quot;&gt;Check&lt;/button&gt;
+&lt;p id=&quot;feedback&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Score: &lt;span id=&quot;score&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;script&gt;
+  const words = [&quot;planet&quot;, &quot;garden&quot;, &quot;rocket&quot;, &quot;pencil&quot;, &quot;dragon&quot;, &quot;window&quot;];
+  let word = &quot;&quot;;
+  let score = 0;
+
+  function scramble(text) {
+      let letters = text.split(&quot;&quot;);
+      for (let i = letters.length - 1; i &gt; 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          let temp = letters[i];
+          letters[i] = letters[j];
+          letters[j] = temp;
+      }
+      return letters.join(&quot;&quot;);
+  }
+
+  function newWord() {
+      word = words[Math.floor(Math.random() * words.length)];
+      let mixed = scramble(word);
+      while (mixed === word) {
+          mixed = scramble(word);   // make sure it actually changed
+      }
+      document.querySelector(&quot;#scrambled&quot;).textContent = mixed;
+      document.querySelector(&quot;#answer&quot;).value = &quot;&quot;;
+  }
+
+  document.querySelector(&quot;#check&quot;).addEventListener(&quot;click&quot;, function () {
+      let guess = document.querySelector(&quot;#answer&quot;).value.trim().toLowerCase();
+      if (guess === word) {
+          score += 10;
+          document.querySelector(&quot;#score&quot;).textContent = score;
+          document.querySelector(&quot;#feedback&quot;).textContent = &quot;Correct! +10 points&quot;;
+          newWord();
+      } else {
+          document.querySelector(&quot;#feedback&quot;).textContent = &quot;Not quite - try again!&quot;;
+      }
+  });
+
+  newWord();
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="task" id="jsw-4-t6"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Virtual pet simulator</span><span class="task-count" data-total="12"></span></div><div class="task-body"><div class="fig-single"><figure class="fig"><img src="img/jsw/k184-p01_0.png" alt="An example virtual pet layout" loading="lazy"><figcaption>An example virtual pet layout</figcaption></figure></div>
+<p>Make a game where the player looks after a creature, e.g. by feeding it and playing with it. Clicking a button fills up a progress bar, and all the bars slowly go down during the game.</p>
+<p><strong>1. Make the HTML and CSS</strong> (you can generate them), with:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>a title;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>3 progress bars, each with a button;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>an image (this can be AI-generated);</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>a Restart button;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>(optional) a description of the rules.</span></label><p><strong>2. Write the JavaScript</strong> so that:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>clicking a statistic's button increases its bar by an amount you choose (hint: make a <code>gameRunning</code> variable and only run the code if it is true);</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>the bars keep decreasing, using <code>setInterval</code>;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>if some or all of the bars reach 0, a message says the game is over and the buttons stop working;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>the Restart button starts the game again.</span></label><p>Extension:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>change the image when the pet is hungry, tired, etc.;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>add CSS animations when buttons are clicked;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span>add more gameplay, e.g. a day system with events that affect the stats, or several pets to look after at once.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt;My Virtual Pet&lt;/h1&gt;
+&lt;div id=&quot;pet&quot;&gt;🐣&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;Food &lt;progress id=&quot;food&quot; max=&quot;100&quot; value=&quot;100&quot;&gt;&lt;/progress&gt; &lt;button data-stat=&quot;food&quot;&gt;Feed&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;Fun &lt;progress id=&quot;fun&quot; max=&quot;100&quot; value=&quot;100&quot;&gt;&lt;/progress&gt; &lt;button data-stat=&quot;fun&quot;&gt;Play&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;stat&quot;&gt;Sleep &lt;progress id=&quot;sleep&quot; max=&quot;100&quot; value=&quot;100&quot;&gt;&lt;/progress&gt; &lt;button data-stat=&quot;sleep&quot;&gt;Nap&lt;/button&gt;&lt;/div&gt;
+&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+&lt;button id=&quot;restart&quot;&gt;Restart game&lt;/button&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; text-align: center; }
+  #pet { font-size: 80px; }
+  .stat { margin: 6px; }
+  progress { width: 160px; }
+&lt;/style&gt;
+&lt;script&gt;
+  let stats = {};
+  let gameRunning = false;
+  let timer;
+
+  function draw() {
+      for (let name in stats) {
+          document.querySelector(&quot;#&quot; + name).value = stats[name];
+      }
+  }
+
+  function tick() {
+      for (let name in stats) {
+          stats[name] = Math.max(0, stats[name] - Math.floor(Math.random() * 6));
+          if (stats[name] === 0) {
+              gameRunning = false;
+              clearInterval(timer);
+              document.querySelector(&quot;#message&quot;).textContent = &quot;Game over! Your pet&#x27;s &quot; + name + &quot; ran out.&quot;;
+              document.querySelector(&quot;#pet&quot;).textContent = &quot;😵&quot;;
+          }
+      }
+      draw();
+  }
+
+  function startGame() {
+      stats = { food: 100, fun: 100, sleep: 100 };
+      gameRunning = true;
+      document.querySelector(&quot;#message&quot;).textContent = &quot;&quot;;
+      document.querySelector(&quot;#pet&quot;).textContent = &quot;🐣&quot;;
+      clearInterval(timer);
+      timer = setInterval(tick, 500);
+      draw();
+  }
+
+  for (let btn of document.querySelectorAll(&quot;[data-stat]&quot;)) {
+      btn.addEventListener(&quot;click&quot;, function () {
+          if (!gameRunning) {
+              return;
+          }
+          let name = btn.getAttribute(&quot;data-stat&quot;);
+          stats[name] = Math.min(100, stats[name] + 15);
+          draw();
+      });
+  }
+
+  document.querySelector(&quot;#restart&quot;).addEventListener(&quot;click&quot;, startGame);
+  startGame();
+&lt;/script&gt;</code></pre></div></div></details></div></div>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsw-3.html"><small>Previous</small><span>12. Timers in JavaScript</span></a><a class="pn next" href="jsw-5.html"><small>Next</small><span>P2. Project 2: Pokemon-style battle</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

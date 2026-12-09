@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random numbers and user input · Games &amp; Data Structures · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsg-1" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Games &amp; Data Structures</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>Games &amp; Data Structures</summary><ol>
+<li><a href="jsg-1.html" data-p="jsg-1" class="current" aria-current="page"><span class="nav-num">6</span>Random numbers and user input</a></li>
+<li><a href="jsg-2.html" data-p="jsg-2"><span class="nav-num">7</span>While loops</a></li>
+<li><a href="jsg-3.html" data-p="jsg-3"><span class="nav-num">8</span>Nested arrays and objects</a></li>
+<li><a href="jsg-4.html" data-p="jsg-4"><span class="nav-num">9</span>Hangman and quiz</a></li>
+<li><a href="jsg-5.html" data-p="jsg-5"><span class="nav-num">P1</span>Project 1: Text-scenario game</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Games &amp; Data Structures</div>
+    <span class="ch-num">Chapter <b>6</b></span>
+    <h1>Random numbers and user input</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-random-numbers">Random numbers</a></li><li><a href="#s-user-input">User input</a></li><li><a href="#s-converting-strings-to-numbers">Converting strings to numbers</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-random-numbers"><summary><h2>Random numbers</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>Math.random()</code> gives a random decimal <code>x</code> where 0 ≤ <code>x</code> &lt; 1.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let value = Math.random();
+console.log(value);
+if (value &lt; 0.5) {
+    console.log(&quot;This happens 50% of the time&quot;);
+}</code></pre></div>
+<p><code>Math.floor()</code> rounds a number <strong>down</strong> to a whole number. Together they give a random whole number:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let max = 5;
+console.log(Math.floor(Math.random() * (max + 1)));   // 0, 1, 2, 3, 4 or 5
+
+// a random number from 1 to 6, like a die
+console.log(Math.floor(Math.random() * 6) + 1);
+
+// a random item from an array
+let myList = [&quot;a&quot;, &quot;an&quot;, &quot;the&quot;];
+console.log(myList[Math.floor(Math.random() * myList.length)]);</code></pre></div>
+<p>Press <strong>Run</strong> a few times to see different results.</p>
+</div></details>
+<details class="sec" id="s-user-input"><summary><h2>User input</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>prompt()</code> stops the program and waits for the user to type something. The text inside the brackets is shown to the user, and their answer is returned (so you can store it):</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let response = prompt(&quot;How are you?&quot;);
+console.log(&quot;You said: &quot; + response);</code></pre></div>
+</div></details>
+<details class="sec" id="s-converting-strings-to-numbers"><summary><h2>Converting strings to numbers</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>prompt()</code> always gives you a <strong>string</strong>, even if the user types a number. <code>parseInt()</code> (whole numbers) and <code>parseFloat()</code> (decimals) convert a string to a number:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>console.log(&quot;24&quot; + 1);             // &quot;241&quot; - joining strings!
+console.log(parseInt(&quot;24&quot;) + 1);   // 25
+console.log(parseFloat(&quot;1.23&quot;));   // 1.23</code></pre></div>
+<div class="q q-mcq" id="jsg-1-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which expression gives a random whole number from <strong>1 to 10</strong> (inclusive)?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="jsg-1-q1" value="0"><span><code>Math.random() * 10</code></span></label>
+<label class="opt"><input type="radio" name="jsg-1-q1" value="1"><span><code>Math.floor(Math.random() * 10)</code></span></label>
+<label class="opt"><input type="radio" name="jsg-1-q1" value="2"><span><code>Math.floor(Math.random() * 10) + 1</code></span></label>
+<label class="opt"><input type="radio" name="jsg-1-q1" value="3"><span><code>Math.floor(Math.random() * 11) + 1</code></span></label>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p><code>Math.floor(Math.random() * 10)</code> gives 0 to 9; adding 1 makes it 1 to 10. The last option gives 1 to 11.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="jsg-1-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>The user types 7 into <code>let n = prompt("Number?");</code>. Then <code>n + 3</code> is <input class="blank" type="text" id="jsg-1-q2-b0" data-answer="[&quot;=73&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank">, but <code>parseInt(n) + 3</code> is <input class="blank" type="text" id="jsg-1-q2-b1" data-answer="[&quot;10&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="jsg-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 6: rolling dice and random choice</span><span class="task-count" data-total="9"></span></div><div class="task-body"><p>Make up at least two tests for each function.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>dieRoll</code></strong>: no input. Returns a random number from 1 to 6 (inclusive).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>pickRandomStudent</code></strong>: given an array of student names, returns a random name.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>youBelongIn</code></strong>: no input. Make an array of all the House names. Ask the user their favourite colour, then tell them their House:</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="4"><span>if they choose blue, randomly pick Steven, Bridgland or Summons;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="5"><span>if the colour matches another House, give them that House;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="6"><span>otherwise, pick any House at random.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span><strong>d. <code>sumTwoDice</code></strong>: no input. Use <code>dieRoll</code> to roll two dice and return the sum.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span><strong>e. <code>enterScores</code></strong>: no input. Ask the user for a score (0 to 10) five times, converting each to a number. Return the sum.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span><strong>f. <code>goToJail</code></strong>: in Monopoly, rolling the same number on both dice is a "double". Three doubles in a row sends you to jail. Simulate three turns of rolling 2 dice and return a message saying whether the player goes to jail.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>Only the blue Houses come from the task, so the other House names and colours here are placeholders: swap in your school's real ones.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function dieRoll() {
+    return Math.floor(Math.random() * 6) + 1;
+}
+
+function pickRandomStudent(names) {
+    return names[Math.floor(Math.random() * names.length)];
+}
+
+function youBelongIn() {
+    let houses = [&quot;Steven&quot;, &quot;Bridgland&quot;, &quot;Summons&quot;, &quot;House A&quot;, &quot;House B&quot;];
+    let blueHouses = [&quot;Steven&quot;, &quot;Bridgland&quot;, &quot;Summons&quot;];
+    let colour = prompt(&quot;What is your favourite colour?&quot;).toLowerCase();
+    if (colour === &quot;blue&quot;) {
+        return blueHouses[Math.floor(Math.random() * blueHouses.length)];
+    } else if (colour === &quot;red&quot;) {          // placeholder colour
+        return &quot;House A&quot;;
+    } else if (colour === &quot;green&quot;) {        // placeholder colour
+        return &quot;House B&quot;;
+    }
+    return houses[Math.floor(Math.random() * houses.length)];
+}
+
+function sumTwoDice() {
+    return dieRoll() + dieRoll();
+}
+
+function enterScores() {
+    let total = 0;
+    for (let i = 0; i &lt; 5; i++) {
+        total += parseInt(prompt(&quot;Enter a score from 0 to 10&quot;));
+    }
+    return total;
+}
+
+function goToJail() {
+    for (let turn = 0; turn &lt; 3; turn++) {
+        if (dieRoll() !== dieRoll()) {
+            return &quot;Not a double - you&#x27;re safe!&quot;;
+        }
+    }
+    return &quot;Three doubles in a row - go to jail!&quot;;
+}
+
+console.log(dieRoll());
+console.log(pickRandomStudent([&quot;Ana&quot;, &quot;Ben&quot;, &quot;Cy&quot;]));
+console.log(sumTwoDice());
+console.log(goToJail());
+// console.log(youBelongIn());   // remove the // to try the prompts
+// console.log(enterScores());</code></pre></div></div></details></div>
+<div class="task" id="jsg-1-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 7: short games</span><span class="task-count" data-total="5"></span></div><div class="task-body"><p>Use this array of 52 cards:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>const cards = [&quot;A♠&quot;, &quot;2♠&quot;, &quot;3♠&quot;, &quot;4♠&quot;, &quot;5♠&quot;, &quot;6♠&quot;, &quot;7♠&quot;, &quot;8♠&quot;, &quot;9♠&quot;, &quot;10♠&quot;, &quot;J♠&quot;, &quot;Q♠&quot;, &quot;K♠&quot;,
+  &quot;A♥&quot;, &quot;2♥&quot;, &quot;3♥&quot;, &quot;4♥&quot;, &quot;5♥&quot;, &quot;6♥&quot;, &quot;7♥&quot;, &quot;8♥&quot;, &quot;9♥&quot;, &quot;10♥&quot;, &quot;J♥&quot;, &quot;Q♥&quot;, &quot;K♥&quot;,
+  &quot;A♦&quot;, &quot;2♦&quot;, &quot;3♦&quot;, &quot;4♦&quot;, &quot;5♦&quot;, &quot;6♦&quot;, &quot;7♦&quot;, &quot;8♦&quot;, &quot;9♦&quot;, &quot;10♦&quot;, &quot;J♦&quot;, &quot;Q♦&quot;, &quot;K♦&quot;,
+  &quot;A♣&quot;, &quot;2♣&quot;, &quot;3♣&quot;, &quot;4♣&quot;, &quot;5♣&quot;, &quot;6♣&quot;, &quot;7♣&quot;, &quot;8♣&quot;, &quot;9♣&quot;, &quot;10♣&quot;, &quot;J♣&quot;, &quot;Q♣&quot;, &quot;K♣&quot;];</code></pre></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>drawCard</code></strong>: returns a random card from the array.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>guessTheNumber</code></strong>: no input. Pick a random whole number from 1 to 100. The player gets <strong>one</strong> guess (convert it to a number). Tell them "higher", "lower", or that they got it.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>getBlackjackValue</code></strong>: takes an array of cards and returns their Blackjack total. 10, J, Q and K are worth 10; A is worth 11 if that keeps the total at 21 or under, otherwise 1; other cards are worth their number. Return the total if it is 21 or under, otherwise "Bust!".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>d. <code>drawNewCards</code></strong>: if you call <code>drawCard</code> twice, you might draw the same card twice. Write a function that takes an array <code>cardsLeft</code> and a number of cards to draw, and returns an array of random cards. Remove each card from <code>cardsLeft</code> as it is drawn so it can't be chosen again.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>e. <code>checkForPair</code></strong>: given 5 cards, return <code>true</code> if any two have the same value (e.g. two Kings or two 8s), otherwise <code>false</code>. Three or four of a kind also counts.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><aside class="callout callout-note"><div class="callout-title">Correction</div><p>The original solution sheet had a few bugs: <code>drawNewCards</code> copied the array by reference and drew from the full deck, and the card checks didn't allow for the suit symbol on the end (or for "10" having two digits). These versions fix that.</p></aside>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>const cards = [&quot;A♠&quot;, &quot;2♠&quot;, &quot;3♠&quot;, &quot;4♠&quot;, &quot;5♠&quot;, &quot;6♠&quot;, &quot;7♠&quot;, &quot;8♠&quot;, &quot;9♠&quot;, &quot;10♠&quot;, &quot;J♠&quot;, &quot;Q♠&quot;, &quot;K♠&quot;,
+  &quot;A♥&quot;, &quot;2♥&quot;, &quot;3♥&quot;, &quot;4♥&quot;, &quot;5♥&quot;, &quot;6♥&quot;, &quot;7♥&quot;, &quot;8♥&quot;, &quot;9♥&quot;, &quot;10♥&quot;, &quot;J♥&quot;, &quot;Q♥&quot;, &quot;K♥&quot;,
+  &quot;A♦&quot;, &quot;2♦&quot;, &quot;3♦&quot;, &quot;4♦&quot;, &quot;5♦&quot;, &quot;6♦&quot;, &quot;7♦&quot;, &quot;8♦&quot;, &quot;9♦&quot;, &quot;10♦&quot;, &quot;J♦&quot;, &quot;Q♦&quot;, &quot;K♦&quot;,
+  &quot;A♣&quot;, &quot;2♣&quot;, &quot;3♣&quot;, &quot;4♣&quot;, &quot;5♣&quot;, &quot;6♣&quot;, &quot;7♣&quot;, &quot;8♣&quot;, &quot;9♣&quot;, &quot;10♣&quot;, &quot;J♣&quot;, &quot;Q♣&quot;, &quot;K♣&quot;];
+
+function drawCard() {
+    return cards[Math.floor(Math.random() * cards.length)];
+}
+
+function guessTheNumber() {
+    let randNum = Math.floor(Math.random() * 100) + 1;
+    let guess = parseInt(prompt(&quot;Guess a number between 1 and 100&quot;));
+    if (guess &gt; randNum) {
+        console.log(&quot;lower&quot;);
+    } else if (guess &lt; randNum) {
+        console.log(&quot;higher&quot;);
+    } else {
+        console.log(&quot;You got it!&quot;);
+    }
+}
+
+// the card&#x27;s value without its suit, e.g. &quot;10♥&quot; -&gt; &quot;10&quot;
+function cardValue(card) {
+    return card.slice(0, card.length - 1);
+}
+
+function getBlackjackValue(arrayOfCards) {
+    let total = 0;
+    let aces = 0;
+    for (let card of arrayOfCards) {
+        let value = cardValue(card);
+        if (value === &quot;J&quot; || value === &quot;Q&quot; || value === &quot;K&quot;) {
+            total += 10;
+        } else if (value === &quot;A&quot;) {
+            aces++;
+            total += 1;
+        } else {
+            total += parseInt(value);
+        }
+    }
+    for (let i = 0; i &lt; aces; i++) {
+        if (total + 10 &lt;= 21) {
+            total += 10;      // count this ace as 11 instead of 1
+        }
+    }
+    if (total &lt;= 21) {
+        return total;
+    }
+    return &quot;Bust!&quot;;
+}
+
+function drawNewCards(cardsLeft, numToDraw) {
+    let cardsDrawn = [];
+    for (let i = 0; i &lt; numToDraw; i++) {
+        let card = cardsLeft[Math.floor(Math.random() * cardsLeft.length)];
+        cardsLeft.splice(cardsLeft.indexOf(card), 1);
+        cardsDrawn.push(card);
+    }
+    return cardsDrawn;
+}
+
+function checkForPair(hand) {
+    let values = [];
+    for (let card of hand) {
+        let value = cardValue(card);
+        if (values.includes(value)) {
+            return true;
+        }
+        values.push(value);
+    }
+    return false;
+}
+
+console.log(drawCard());
+console.log(getBlackjackValue([&quot;A♠&quot;, &quot;K♥&quot;]));          // 21
+console.log(getBlackjackValue([&quot;A♠&quot;, &quot;A♥&quot;, &quot;9♦&quot;]));    // 21
+console.log(getBlackjackValue([&quot;10♠&quot;, &quot;9♥&quot;, &quot;5♦&quot;]));   // Bust!
+let deck = cards.slice();                              // a copy of the deck
+let hand = drawNewCards(deck, 5);
+console.log(hand, deck.length);                        // 5 cards, 47 left
+console.log(checkForPair(hand));
+console.log(checkForPair([&quot;K♠&quot;, &quot;2♥&quot;, &quot;K♦&quot;, &quot;5♣&quot;, &quot;9♠&quot;]));  // true
+// guessTheNumber();   // remove the // to play</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-8.html"><small>Previous · JavaScript Foundations</small><span>X1. Extension exercises</span></a><a class="pn next" href="jsg-2.html"><small>Next</small><span>7. While loops</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

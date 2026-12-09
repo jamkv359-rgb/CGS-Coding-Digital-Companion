@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating collisions · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-3" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3" class="current" aria-current="page"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>2</b></span>
+    <h1>Creating collisions</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-tags">Tags</a></li><li><a href="#s-coding-collisions">Coding collisions</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-tags"><summary><h2>Tags</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Lasers should behave differently depending on what they hit, so we <strong>tag</strong> objects. Select the Player and, at the top of the Inspector, set its <strong>Tag</strong> to <strong>Player</strong> (you can also add your own tags).</p>
+<p>Add a <strong>BoxCollider2D</strong> to the <strong>EnemyLaser</strong> prefab. You may need to move the enemy's FirePoint so its laser doesn't hit the enemy's own collider.</p>
+</div></details>
+<details class="sec" id="s-coding-collisions"><summary><h2>Coding collisions</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a script called <strong>LaserCollision</strong> to the EnemyLaser prefab:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>LaserCollision.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class LaserCollision : MonoBehaviour
+{
+    public string tagName;   // e.g. &quot;Player&quot;: set it in Unity
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == tagName)
+        {
+            Destroy(collision.gameObject);   // destroy what we hit
+            Destroy(gameObject);             // destroy the laser
+        }
+    }
+}</code></pre></div>
+<p>Set <strong>Tag Name</strong> in Unity before testing!</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>OnCollisionEnter2D</code></td><td>runs when another collider hits this object's collider</td></tr><tr><td><code>Collision2D collision</code></td><td>information about the collision, including the other object</td></tr><tr><td><code>collision.gameObject.tag</code></td><td>the other object's tag</td></tr></tbody></table></div>
+<div class="task" id="ss-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2: collisions with enemies</span><span class="task-count" data-total="6"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create an <strong>Enemy</strong> tag and give it to the Enemy prefab.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Move the Player's FirePoint further from the ship (test this later).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add a BoxCollider2D to the PlayerLaser prefab.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Reuse the LaserCollision script so player lasers destroy enemies.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Tag the boundaries, and add to BaseMovement so enemies and lasers are destroyed when they hit a boundary.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>Extension:</strong> decide what happens when two lasers hit each other.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>Add this to BaseMovement (give the four boundary walls the tag <strong>Boundary</strong>):</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>private void OnCollisionEnter2D(Collision2D collision)
+{
+    if (collision.gameObject.tag == &quot;Boundary&quot;)
+    {
+        Destroy(gameObject);
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-2.html"><small>Previous</small><span>1. Player fire</span></a><a class="pn next" href="ss-4.html"><small>Next</small><span>3. Enhancing with effects</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

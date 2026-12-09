@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The LED strip · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-4" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4" class="current" aria-current="page"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>4</b></span>
+    <h1>The LED strip</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-the-led-strip">The LED strip</a></li><li><a href="#s-the-starter-template">The starter template</a></li><li><a href="#s-setting-the-colour-of-one-led">Setting the colour of one LED</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-the-led-strip"><summary><h2>The LED strip</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The LED strip is a strip of <strong>30 RGB LEDs</strong>: LEDs that can show any colour.</p>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/ard/k065-s02_002.png" alt="A strip of lights glowing green" loading="lazy"><figcaption>A strip of lights glowing green</figcaption></figure></div>
+<details class="sub" id="s-connecting-the-led-strip" open><summary><h3>Connecting the LED strip</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Find the end of the strip with 3 holes, and put a wire in each one. Read the labels on the strip to see where each wire goes (your teacher also has a video):</p>
+<ul><li><strong>5V</strong> (power) to the 5V pin;</li><li><strong>Din</strong> (data in) to digital pin <strong>6</strong>;</li><li><strong>GND</strong> (ground) to a GND pin.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:240px"><img src="img/ard/k065-s03_003.png" alt="The end of the LED strip with three pads labelled +5V, Din and GND" loading="lazy"><figcaption>The end of the LED strip with three pads labelled +5V, Din and GND</figcaption></figure></div>
+<aside class="callout callout-tip"><div class="callout-title">No LED strip at home?</div><p>Try your code in the <a href="https://wokwi.com/projects/364117066381390849" target="_blank" rel="noopener">Wokwi online LED strip simulator</a>.</p></aside>
+<div class="task" id="ard-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #1</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Connect the LED strip to the Arduino Nano.</span></label></div></div>
+</div></details>
+</div></details>
+<details class="sec" id="s-the-starter-template"><summary><h2>The starter template</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Use this starter template for all the LED strip exercises and projects:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// use the FastLED library (someone&#x27;s pre-written code)
+#include &lt;FastLED.h&gt;
+
+// set how many LEDs there are and the data pin
+const int numLeds = 30;
+const int ledStripPin = 6;
+
+// this creates an array to reference our LEDs
+CRGB leds[numLeds];
+
+void setup() {
+  // tells the FastLED code what LEDs we are using, and the data pin
+  FastLED.addLeds&lt;NEOPIXEL, ledStripPin&gt;(leds, numLeds);
+  // limit the strip&#x27;s draw to 400mA at 5V
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, 400);
+  // turns the brightness down (so my eyes don&#x27;t hurt)
+  FastLED.setBrightness(8);
+}
+
+void loop() {
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-setting-the-colour-of-one-led"><summary><h2>Setting the colour of one LED</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>leds[0] = CRGB::Red;</code></pre></div>
+<ul><li>The number in <code>[ ]</code> is <strong>which LED</strong> to change: <strong>0 is the first LED</strong> and <strong>29 is the last</strong>.</li><li>After <code>CRGB::</code> is the <strong>colour</strong>. You can use any <a href="https://en.wikipedia.org/wiki/Web_colors#HTML_color_names" target="_blank" rel="noopener">HTML colour name</a>, e.g. <code>Red</code>, <code>Orange</code>, <code>Gold</code>, <code>Purple</code>. <code>Black</code> turns an LED off.</li></ul>
+<p>Then use <code>FastLED.show();</code> to make the colours appear on the strip. Nothing changes until you call it!</p>
+<p>Here is a simple pattern (only the <code>loop()</code> function is shown):</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  leds[0] = CRGB::Red;
+  leds[1] = CRGB::Red;
+  leds[2] = CRGB::Red;
+  leds[3] = CRGB::Red;
+  leds[4] = CRGB::Red;
+  FastLED.show();
+  delay(1000);
+  leds[0] = CRGB::Black;
+  leds[1] = CRGB::Black;
+  leds[2] = CRGB::Black;
+  leds[3] = CRGB::Black;
+  leds[4] = CRGB::Black;
+  FastLED.show();
+  delay(1000);
+}</code></pre></div>
+<div class="task" id="ard-4-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #2</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create a new sketch named <em>LED_strip_example</em>, and copy in the starter template.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In <code>loop()</code>, make the first 3 LEDs blink Blue, then Green, then Black (1 second each).</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  leds[0] = CRGB::Blue;
+  leds[1] = CRGB::Blue;
+  leds[2] = CRGB::Blue;
+  FastLED.show();
+  delay(1000);
+  leds[0] = CRGB::Green;
+  leds[1] = CRGB::Green;
+  leds[2] = CRGB::Green;
+  FastLED.show();
+  delay(1000);
+  leds[0] = CRGB::Black;
+  leds[1] = CRGB::Black;
+  leds[2] = CRGB::Black;
+  FastLED.show();
+  delay(1000);
+}</code></pre></div></div></details></div>
+<div class="q q-fill" id="ard-4-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>On a 30-LED strip, the first LED is <code>leds[</code><input class="blank" type="text" id="ard-4-q1-b0" data-answer="[&quot;0&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>]</code> and the last LED is <code>leds[</code><input class="blank" type="text" id="ard-4-q1-b1" data-answer="[&quot;29&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>]</code>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="ard-4-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>You set <code>leds[5] = CRGB::Blue;</code> but the strip doesn't change. What is missing?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ard-4-q2" value="0"><span><code>delay(1000);</code></span></label>
+<label class="opt"><input type="radio" name="ard-4-q2" value="1"><span><code>FastLED.show();</code></span></label>
+<label class="opt"><input type="radio" name="ard-4-q2" value="2"><span><code>pinMode(5, OUTPUT);</code></span></label>
+<label class="opt"><input type="radio" name="ard-4-q2" value="3"><span><code>leds.update();</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-4-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 4: First patterns on the LED strip</span><span class="task-count" data-total="3"></span></div><div class="task-body"><p>Over the next few weeks you'll learn lots of patterns, and combine them into a light show synced to music.</p>
+<ul><li><strong>Make a new sketch for each pattern</strong>, so your teacher can check your work and you have a record to refer back to.</li><li><strong>Give your files meaningful names</strong>, e.g. <em>pattern_4A</em>.</li></ul>
+<p><strong>Pattern 4A: rainbow in the first 5 LEDs</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k077-i001.png" alt="LEDs 0 to 4 lit red, orange, yellow, green and blue" loading="lazy"><figcaption>LEDs 0 to 4 lit red, orange, yellow, green and blue</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make the first LED red, wait a second, then the second LED orange, wait a second, and so on, until the first 5 LEDs show red, orange, yellow, green and blue.</span></label><p><strong>Pattern 4B: white at the end</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k077-i002.png" alt="The last 5 LEDs (25 to 29) lit white" loading="lazy"><figcaption>The last 5 LEDs (25 to 29) lit white</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Make the <strong>last</strong> 5 LEDs blink between black and white. Play with the speed by changing the <code>delay()</code>.</span></label><p><strong>Pattern 4C: Stop!</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k077-i003.png" alt="All 30 LEDs lit red" loading="lazy"><figcaption>All 30 LEDs lit red</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Turn all 30 LEDs red. (No need to blink.)</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ard-3.html"><small>Previous</small><span>3. Piezo buzzer</span></a><a class="pn next" href="ard-5.html"><small>Next</small><span>5. For loops</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPCs and questing · Scythe &amp; Shield · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="sns-3" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Scythe &amp; Shield</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Scythe &amp; Shield</summary><ol>
+<li><a href="sns-1.html" data-p="sns-1"><span class="nav-num">1</span>Player movement and animations</a></li>
+<li><a href="sns-2.html" data-p="sns-2"><span class="nav-num">2</span>Inventory and item collection</a></li>
+<li><a href="sns-3.html" data-p="sns-3" class="current" aria-current="page"><span class="nav-num">3</span>NPCs and questing</a></li>
+<li><a href="sns-4.html" data-p="sns-4"><span class="nav-num">4</span>Growing plants</a></li>
+<li><a href="sns-5.html" data-p="sns-5"><span class="nav-num">5</span>Enemy combat</a></li>
+<li><a href="sns-6.html" data-p="sns-6"><span class="nav-num">6</span>Award-winning animals</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Scythe &amp; Shield</div>
+    <span class="ch-num">Chapter <b>3</b></span>
+    <h1>NPCs and questing</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-add-an-npc">Add an NPC</a></li><li><a href="#s-the-dialogue-panel">The dialogue panel</a></li><li><a href="#s-coding-the-dialogue">Coding the dialogue</a></li><li><a href="#s-creating-a-quest">Creating a quest</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1tGiSl4nqjH6QE1Y1rp326PkVUEMLbo_-/view?usp=sharing" target="_blank" rel="noopener">Video: NPCs and questing</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/sns/k149-i001.png" alt="The player talking to a farmer, with a dialogue box saying &quot;Help! Please collect my corn, I think there are 3.&quot;" loading="lazy"><figcaption>The player talking to a farmer, with a dialogue box saying "Help! Please collect my corn, I think there are 3."</figcaption></figure></div></div><details class="sec" id="s-add-an-npc"><summary><h2>Add an NPC</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>An <strong>NPC</strong> (non-player character) is a character the computer controls. Use another character from your pack.</p>
+<ul><li>Prepare and slice the NPC's image like in Tutorial 1.</li><li>Create a 2D sprite with one frame of the NPC (animations can come later), and add a <strong>BoxCollider2D</strong>.</li></ul>
+</div></details>
+<details class="sec" id="s-the-dialogue-panel"><summary><h2>The dialogue panel</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>In the Canvas, add <strong>UI → Panel</strong> and resize it. This shows what characters say.</li><li>Inside the Panel, add <strong>UI → Text - TextMeshPro</strong> and position it.</li><li>Anchor the Panel to the <strong>bottom centre</strong> of the screen.</li></ul>
+</div></details>
+<details class="sec" id="s-coding-the-dialogue"><summary><h2>Coding the dialogue</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>For now, the quest is to collect the corn. Add a script <strong>FarmerDialogue</strong> to the NPC:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>FarmerDialogue.cs (first version)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class FarmerDialogue : MonoBehaviour
+{
+    public GameObject dialoguePanel;
+    public TextMeshProUGUI dialogueText;
+
+    void Start()
+    {
+        dialoguePanel.SetActive(false);   // hide the panel at the start
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == &quot;Player&quot;)
+        {
+            dialogueText.text = &quot;Help! Please collect my corn, I think there are 3.&quot;;
+            dialoguePanel.SetActive(true);
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        dialoguePanel.SetActive(false);   // runs when the collision stops
+    }
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-creating-a-quest"><summary><h2>Creating a quest</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A string variable keeps track of what state the quest is in:</p>
+<div class="table-wrap"><table><thead><tr><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>"inactive"</code></td><td>not started yet</td></tr><tr><td><code>"running"</code></td><td>in progress</td></tr><tr><td><code>"ended"</code></td><td>completed</td></tr></tbody></table></div>
+<p>Add a script <strong>ManageQuests</strong> to the GameController:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ManageQuests.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class ManageQuests : MonoBehaviour
+{
+    public string farmQuest = &quot;inactive&quot;;
+}</code></pre></div>
+<p>Update <strong>FarmerDialogue</strong> so it starts the quest, and finishes it when the player brings the corn:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>FarmerDialogue.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class FarmerDialogue : MonoBehaviour
+{
+    public GameObject dialoguePanel;
+    public TextMeshProUGUI dialogueText;
+    ManageQuests quests;
+    ManageInventory inventory;
+
+    void Start()
+    {
+        dialoguePanel.SetActive(false);
+        quests = GameObject.Find(&quot;GameController&quot;).GetComponent&lt;ManageQuests&gt;();
+        inventory = GameObject.Find(&quot;GameController&quot;).GetComponent&lt;ManageInventory&gt;();
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == &quot;Player&quot; &amp;&amp; quests.farmQuest != &quot;ended&quot;)
+        {
+            dialogueText.text = &quot;Help! Please collect my corn, I think there are 3 total.&quot;;
+            dialoguePanel.SetActive(true);
+            quests.farmQuest = &quot;running&quot;;
+        }
+        if (collision.gameObject.tag == &quot;Player&quot; &amp;&amp; inventory.cornNum == 3 &amp;&amp; quests.farmQuest == &quot;running&quot;)
+        {
+            dialogueText.text = &quot;Thanks for collecting the corn!&quot;;
+            dialoguePanel.SetActive(true);
+            inventory.cornNum = 0;
+            inventory.UpdateScreenText();
+            quests.farmQuest = &quot;ended&quot;;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        dialoguePanel.SetActive(false);
+    }
+}</code></pre></div>
+<p>Finally, in <strong>CollectItem</strong>, get ManageQuests in <code>Start()</code> (<code>quests = GameObject.Find("GameController").GetComponent&lt;ManageQuests&gt;();</code>) and only allow corn to be collected while the quest is running:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (other.gameObject.tag == &quot;Player&quot; &amp;&amp; quests.farmQuest == &quot;running&quot;)</code></pre></div>
+<div class="q q-fill" id="sns-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>dialoguePanel.SetActive(false);</code> <select class="blank" id="sns-3-q1-b0" data-answer="[&quot;hides&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="deletes">deletes</option><option value="hides">hides</option><option value="shows">shows</option></select> the panel. <code>OnCollisionExit2D</code> runs when a collision <select class="blank" id="sns-3-q1-b1" data-answer="[&quot;stops&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="happens twice">happens twice</option><option value="starts">starts</option><option value="stops">stops</option></select>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="sns-3-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>The player has 3 corn and the quest is <code>"running"</code>. They walk into the farmer. What is <code>farmQuest</code> afterwards?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="sns-3-q2" value="0"><span><code>"inactive"</code></span></label>
+<label class="opt"><input type="radio" name="sns-3-q2" value="1"><span><code>"running"</code></span></label>
+<label class="opt"><input type="radio" name="sns-3-q2" value="2"><span><code>"ended"</code></span></label>
+<label class="opt"><input type="radio" name="sns-3-q2" value="3"><span><code>"3"</code></span></label>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>The first if statement runs (setting it to "running"), then the second one also runs because cornNum is 3, setting it to "ended".</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="sns-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3: add a quest</span><span class="task-count" data-total="1"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/sns/k143-i001.png" alt="The farmer saying &quot;Thanks for collecting the vegetables! Look to the south for the next quest&quot;" loading="lazy"><figcaption>The farmer saying "Thanks for collecting the vegetables! Look to the south for the next quest"</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create a quest for your second vegetable. Either extend the farmer's quest, or add a new NPC with a separate quest.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="sns-2.html"><small>Previous</small><span>2. Inventory and item collection</span></a><a class="pn next" href="sns-4.html"><small>Next</small><span>4. Growing plants</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

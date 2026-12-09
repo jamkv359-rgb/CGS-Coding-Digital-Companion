@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award-winning animals · Scythe &amp; Shield · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="sns-6" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Scythe &amp; Shield</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Scythe &amp; Shield</summary><ol>
+<li><a href="sns-1.html" data-p="sns-1"><span class="nav-num">1</span>Player movement and animations</a></li>
+<li><a href="sns-2.html" data-p="sns-2"><span class="nav-num">2</span>Inventory and item collection</a></li>
+<li><a href="sns-3.html" data-p="sns-3"><span class="nav-num">3</span>NPCs and questing</a></li>
+<li><a href="sns-4.html" data-p="sns-4"><span class="nav-num">4</span>Growing plants</a></li>
+<li><a href="sns-5.html" data-p="sns-5"><span class="nav-num">5</span>Enemy combat</a></li>
+<li><a href="sns-6.html" data-p="sns-6" class="current" aria-current="page"><span class="nav-num">6</span>Award-winning animals</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Scythe &amp; Shield</div>
+    <span class="ch-num">Chapter <b>6</b></span>
+    <h1>Award-winning animals</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-set-up-the-pen">Set up the pen</a></li><li><a href="#s-changing-the-animal">Changing the animal</a></li><li><a href="#s-multiple-animals">Multiple animals</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1Fnxqi7Z7AGiM-qYF1sQGZftRR3ACIW02/view?usp=sharing" target="_blank" rel="noopener">Video: Award-winning animals</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/sns/k152-i001.gif" alt="A row of pigs in a pen changing colour as the player interacts with them" loading="lazy"><figcaption>A row of pigs in a pen changing colour as the player interacts with them</figcaption></figure></div>
+<p>This is a puzzle. There is a set of animals; when you interact with one, it <strong>toggles</strong> several of them, switching each to its opposite look (original or new). For example, animal 1 might toggle animals 1, 2 and 4. The goal is to get them all to the new look.</p></div><details class="sec" id="s-set-up-the-pen"><summary><h2>Set up the pen</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Choose an animal with two variants (or recolour one in Unity), download it and add it to a new Assets folder:</p>
+<ul><li><a href="https://drive.google.com/file/d/1vOYOZAAhLXyriqpIK2-4uRXRJ3dDyzNi/view?usp=sharing" target="_blank" rel="noopener">Cats</a> (Pop Shop Packs)</li><li><a href="https://drive.google.com/file/d/1ySyD19gw99-tcXv8kIf2Q5EqjiHI5ieF/view?usp=sharing" target="_blank" rel="noopener">Frog</a> (Allen Rodger)</li><li><a href="https://drive.google.com/file/d/19W8tzI7a6gITGHJ64FT3R0r403EQecP2/view?usp=sharing" target="_blank" rel="noopener">Chicken</a> (pixelplant)</li><li><a href="https://drive.google.com/file/d/1S_Lou826DxIhLfr4Sb_OqsuSiU2pqWXr/view?usp=sharing" target="_blank" rel="noopener">Fox</a> (elthen)</li><li>Various animals including a pig (<a href="https://caz-creates-games.itch.io/" target="_blank" rel="noopener">Caz Creates Games</a>)</li><li><a href="https://drive.google.com/file/d/1j8vXowCHRk1wbl5QFDCaVrVtrsyEpmda/view?usp=sharing" target="_blank" rel="noopener">Various animals</a> (DeepDiveGameStudio)</li></ul>
+<p>Prepare the images, then add an <strong>AnimalNPC</strong> sprite and your <strong>animal</strong> sprite, each with a BoxCollider2D.</p>
+<div class="fig-single"><figure class="fig" style="max-width:240px"><img src="img/sns/k152-i002.png" alt="A pink pig in the pen and an NPC nearby" loading="lazy"><figcaption>A pink pig in the pen and an NPC nearby</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-changing-the-animal"><summary><h2>Changing the animal</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a script <strong>ManageAnimals</strong> to the AnimalNPC to keep track of all the animals:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ManageAnimals.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class ManageAnimals : MonoBehaviour
+{
+    public bool[] animalStates = { false, false, false, false, false };   // one per animal
+    public SpriteRenderer[] animals;   // to change their images
+    public Sprite originalSprite;
+    public Sprite newSprite;
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Correction</div><p>The handout's example shows only four <code>false</code> values, but the pen has <strong>five</strong> animals, so <code>animalStates</code> needs five.</p></aside>
+<p>Add a script <strong>ChangeImage</strong> to the animal. Each animal has its own list of which animals it toggles:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ChangeImage.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class ChangeImage : MonoBehaviour
+{
+    bool isColliding = false;
+    ManageAnimals manageAnimals;
+    public int[] alteredAnimals;
+
+    void Start()
+    {
+        manageAnimals = GameObject.Find(&quot;AnimalNPC&quot;).GetComponent&lt;ManageAnimals&gt;();
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        isColliding = true;
+    }
+
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        isColliding = false;
+    }
+
+    void Update()
+    {
+        if (isColliding &amp;&amp; Input.GetKeyDown(KeyCode.E))
+        {
+            for (int i = 0; i &lt; alteredAnimals.Length; i++)
+            {
+                int currentAnimal = alteredAnimals[i];
+                if (manageAnimals.animalStates[currentAnimal] == true)
+                {
+                    manageAnimals.animals[currentAnimal].sprite = manageAnimals.originalSprite;
+                    manageAnimals.animalStates[currentAnimal] = false;
+                }
+                else
+                {
+                    manageAnimals.animals[currentAnimal].sprite = manageAnimals.newSprite;
+                    manageAnimals.animalStates[currentAnimal] = true;
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<p>Back in Unity: drag the animal into the <strong>Animals</strong> list in ManageAnimals, and the two images into <strong>Original Sprite</strong> and <strong>New Sprite</strong>. In ChangeImage, give <strong>Altered Animals</strong> one element with the value <strong>0</strong> for now. Test it!</p>
+</div></details>
+<details class="sec" id="s-multiple-animals"><summary><h2>Multiple animals</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Duplicate the animal so there are <strong>five</strong>.</li><li>For each one, choose which animals it toggles in <strong>Altered Animals</strong> (as many as you like, numbered <strong>0 to 4</strong>).</li><li>Add all five to the <strong>Animals</strong> list in ManageAnimals.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:320px"><img src="img/sns/k152-i008.png" alt="The Animals list holding Pig, Pig (1), Pig (2), Pig (3) and Pig (4)" loading="lazy"><figcaption>The Animals list holding Pig, Pig (1), Pig (2), Pig (3) and Pig (4)</figcaption></figure></div>
+<div class="q q-fill" id="sns-6-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>In C#, <code>for (int i = 0; i &lt; alteredAnimals.Length; i++)</code> goes through the indexes of an array. If <code>alteredAnimals</code> is <code>{ 0, 2 }</code>, the loop runs <input class="blank" type="text" id="sns-6-q1-b0" data-answer="[&quot;2&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> times.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="sns-6-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 6: animal quest</span><span class="task-count" data-total="5"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/sns/k146-i001.png" alt="The animal NPC asking the player to change all the animals to win a prize" loading="lazy"><figcaption>The animal NPC asking the player to change all the animals to win a prize</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Set up a quest with the animal NPC: dialogue, a new quest in ManageQuests, and code so it starts, runs and ends correctly (e.g. it ends when every value in <code>animalStates</code> is true).</span></label><p>With extra time:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>start with a random number of animals already toggled;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>add a timer to the quest;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>add animations for the animals, and toggle them correctly when an animal changes;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>make the quests depend on each other, so they must be done in order.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="sns-5.html"><small>Previous</small><span>5. Enemy combat</span></a><a class="pn next" href="ip-1.html"><small>Next · Projects</small><span>1. Project 1: Top-down game</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

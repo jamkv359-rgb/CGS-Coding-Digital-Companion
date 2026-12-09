@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 1: Cookie Clicker · JavaScript · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js9-6" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>JavaScript</summary><ol>
+<li><a href="js9-1.html" data-p="js9-1"><span class="nav-num">9</span>Intro to JavaScript</a></li>
+<li><a href="js9-2.html" data-p="js9-2"><span class="nav-num">10</span>If statements</a></li>
+<li><a href="js9-3.html" data-p="js9-3"><span class="nav-num">11</span>Using JavaScript to change HTML and CSS</a></li>
+<li><a href="js9-4.html" data-p="js9-4"><span class="nav-num">12</span>Changing HTML classes with JavaScript</a></li>
+<li><a href="js9-5.html" data-p="js9-5"><span class="nav-num">13</span>Comments, console and random numbers</a></li>
+<li><a href="js9-6.html" data-p="js9-6" class="current" aria-current="page"><span class="nav-num">P1</span>Project 1: Cookie Clicker</a></li>
+<li><a href="js9-7.html" data-p="js9-7"><span class="nav-num">Rev</span>Exam revision: Higher or Lower</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript</div>
+    <span class="ch-num">Chapter <b>P1</b></span>
+    <h1>Project 1: Cookie Clicker</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (1 sections)</summary><ol><li><a href="#s-setinterval-running-code-every-second">setInterval: running code every second</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Create a <strong>clicker game</strong> (like <a href="http://orteil.dashnet.org/cookieclicker/" target="_blank" rel="noopener">Cookie Clicker</a>) using HTML, CSS and JavaScript. Make a project of your own design that is interesting and fun to play.</p>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/js9/k109-i001.jpg" alt="Example 1 (very basic): a click counter, a red Click me button and three purple upgrade buttons costing 2, 10 and 20 clicks" loading="lazy"><figcaption>Example 1 (very basic): a click counter, a red Click me button and three purple upgrade buttons costing 2, 10 and 20 clicks</figcaption></figure></div>
+<aside class="callout callout-warn"><div class="callout-title">Your own work</div><p>All code you submit must be your own. You may <strong>not</strong> use code from any outside source, including AI-generated code, code from other students or people, or code from websites and tutorials. Do all your work in the Pickcode your teacher assigns.<br>You <strong>may</strong> look at the course materials, use your previous Pickcodes for help, and ask your teacher!</p></aside>
+<div class="task" id="js9-6-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Marking criteria (39 marks)</span><span class="task-count" data-total="16"></span></div><div class="task-body"><p><strong>Game features</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>A counter shows the current score. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>A button or image increases the counter when clicked. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Upgrade #1: a button showing a name and cost, which can only be bought when the player has enough points. For example, make each click worth 2 points, bought once the score reaches 20. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Upgrade #2. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Upgrade #3. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>At least 2 images, of different sizes, with appropriate alt text. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>At least 2 links to relevant external websites. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>One upgrade button is disabled after the player buys it, in how it works and how it looks. (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Another upgrade adds clicks automatically, using <code>setInterval(functionName, 1000)</code>. (2)</span></label><p><strong>Style</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>Colours, fonts and sizes are deliberately chosen. (3)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>More than one element changes appearance when you hover over it. (1)</span></label><p><strong>Code structure and formatting</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span>HTML: tags open and close correctly, and classes have meaningful kebab-case names. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="13"><span>CSS: valid selectors, properties and values, with braces, colons and semicolons used without errors. (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="14"><span>JavaScript: meaningful camelCase names for variables and functions, and semicolons at the ends of lines. (2)</span></label><p><strong>Quality</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="15"><span>The game is fun and interesting to play. (4)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="16"><span>Quality of presentation, styling and layout. (4)</span></label></div></div></div><details class="sec" id="s-setinterval-running-code-every-second"><summary><h2>setInterval: running code every second</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>setInterval</code> runs a function again and again, every so many milliseconds (1000 ms = 1 second). This is how an "auto-clicker" upgrade works:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try it: an auto-clicker</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;p&gt;Score: &lt;span class=&quot;score&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;div class=&quot;cookie&quot; style=&quot;font-size: 60px; cursor: pointer;&quot;&gt;🍪&lt;/div&gt;
+
+&lt;script&gt;
+let score = 0;
+let scoreText = document.querySelector(&quot;.score&quot;);
+let cookie = document.querySelector(&quot;.cookie&quot;);
+
+function clickCookie() {
+    score = score + 1;
+    scoreText.textContent = score;
+}
+
+function autoClick() {
+    score = score + 1;
+    scoreText.textContent = score;
+}
+
+cookie.onclick = clickCookie;
+setInterval(autoClick, 1000);   // runs autoClick every 1000 milliseconds
+&lt;/script&gt;</code></pre></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js9-5.html"><small>Previous</small><span>13. Comments, console and random numbers</span></a><a class="pn next" href="js9-7.html"><small>Next</small><span>Rev. Exam revision: Higher or Lower</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

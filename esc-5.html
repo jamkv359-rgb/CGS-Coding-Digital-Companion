@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound effects · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-5" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5" class="current" aria-current="page"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.5</b></span>
+    <h1>Sound effects</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-adding-sounds">Part 1: adding sounds</a></li><li><a href="#s-part-2-setting-public-variables-with-code">Part 2: setting public variables with code</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-part-1-adding-sounds"><summary><h2>Part 1: adding sounds</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Download <a href="https://drive.google.com/file/d/1tVIbYFSDps6E0pHVHGIPE4177OVp-haq/view?usp=sharing" target="_blank" rel="noopener">this door-opening sound effect</a> and add it to your project.</li><li>A sound effect needs two lines of code:</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>public AudioClip sound;</code></td><td>A variable for the sound file.</td></tr><tr><td><code>AudioSource.PlayClipAtPoint(sound, transform.position);</code></td><td>Plays a sound at a position in the game. <code>sound</code> is the sound to play; <code>transform.position</code> is where it plays (or use the position of another object).</td></tr></tbody></table></div>
+<ul><li>Add sound effects for each of the three puzzles when the door opens.</li><li>Choose another sound from <a href="https://drive.google.com/drive/folders/1wjZhsHHC4x7hmMaQ_metkojg2PNFJLa6?usp=sharing" target="_blank" rel="noopener">this folder</a>, and add it somewhere else in the game.</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-setting-public-variables-with-code"><summary><h2>Part 2: setting public variables with code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>So far we've set public script variables by dragging and dropping. You can also set them in code:</p>
+<ul><li>Create a variable with just the type and name:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>LightSwitch lightSwitchScript;</code></pre></div>
+<ul><li>In <code>Start</code>, use <code>GameObject.Find</code> to find the object that has the script. Here, an object called <strong>Light</strong> has the LightSwitch script:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void Start()
+{
+    lightSwitchScript = GameObject.Find(&quot;Light&quot;).GetComponent&lt;LightSwitch&gt;();
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>GameObject.Find("ObjectName").GetComponent&lt;ScriptName&gt;();</code></td><td><code>GameObject.Find()</code> finds a game object by its <strong>name</strong>. <code>"ObjectName"</code> is the name to search for; <code>ScriptName</code> is the script on that object.</td></tr></tbody></table></div>
+<ul><li>Go back to the <strong>CollectKey</strong> script and change the <code>lightPuzzleController</code> variable to use this instead of a slot.</li></ul>
+<div class="q q-fill" id="esc-5-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Play the sound <code>doorSound</code> at the door's position: <code>AudioSource.</code><input class="blank" type="text" id="esc-5-q1-b0" data-answer="[&quot;=PlayClipAtPoint&quot;]" style="width:18ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>(doorSound, door.transform.position);</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="esc-5-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Find the object named <strong>LightPuzzle</strong> and get its LightPuzzleController script:<br><code>lightPuzzleController = GameObject.</code><input class="blank" type="text" id="esc-5-q2-b0" data-answer="[&quot;=Find&quot;]" style="width:7ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>("LightPuzzle").GetComponent&lt;</code><input class="blank" type="text" id="esc-5-q2-b1" data-answer="[&quot;=LightPuzzleController&quot;]" style="width:22ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>&gt;();</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="esc-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.5: Rapid pickup puzzle</span><span class="task-count" data-total="8"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/esc/k005-i001.png" alt="A room with several purple balls on the floor" loading="lazy"><figcaption>A room with several purple balls on the floor</figcaption></figure></div>
+<p>Create a set of balls, and when the player has collected them all, the door opens!</p>
+<p><strong>Part 1: set up the puzzle</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create an empty object called <strong>BallController</strong>, with a script called <strong>PickupPuzzleController</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Create a cube to trigger the balls being made. Position it, tick Is Trigger, turn off its Mesh Renderer, and add a script called <strong>CreateBalls</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Create a sphere for the ball prefab (material, size...), with a script called <strong>CollectBall</strong>, and turn it into a prefab.</span></label><p><strong>Part 2: the scripts</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>CreateBalls</strong>: a variable for the ball prefab, and a variable tracking whether the balls have been made (like <code>doorOpen</code>). In <code>OnTriggerEnter</code>, if the other object is the Player and the balls haven't been made, create some balls (you choose how many) and set the tracking variable to true. (To spawn them somewhere else, make an empty object as a spawn point and use its position in <code>Instantiate</code>.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>PickupPuzzleController</strong>: like the key controller, with different variable names and the number of balls in the if statement.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>CollectBall</strong>: the ball has physics, so use <code>OnCollisionEnter</code>. Set a variable for the PickupPuzzleController using <code>GameObject.Find</code>. If the ball collides with the Player, add to the ball counter and destroy the ball.</span></label><p><strong>Extension</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Make several different ball prefabs, perhaps spawned from different places.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>The player must finish within a time limit, or the puzzle resets. Show a timer on screen.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="esc-4.html"><small>Previous</small><span>3.4. Managing puzzles</span></a><a class="pn next" href="esc-6.html"><small>Next</small><span>3.6. Arrays and functions</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments, console and random numbers · JavaScript · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js9-5" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>JavaScript</summary><ol>
+<li><a href="js9-1.html" data-p="js9-1"><span class="nav-num">9</span>Intro to JavaScript</a></li>
+<li><a href="js9-2.html" data-p="js9-2"><span class="nav-num">10</span>If statements</a></li>
+<li><a href="js9-3.html" data-p="js9-3"><span class="nav-num">11</span>Using JavaScript to change HTML and CSS</a></li>
+<li><a href="js9-4.html" data-p="js9-4"><span class="nav-num">12</span>Changing HTML classes with JavaScript</a></li>
+<li><a href="js9-5.html" data-p="js9-5" class="current" aria-current="page"><span class="nav-num">13</span>Comments, console and random numbers</a></li>
+<li><a href="js9-6.html" data-p="js9-6"><span class="nav-num">P1</span>Project 1: Cookie Clicker</a></li>
+<li><a href="js9-7.html" data-p="js9-7"><span class="nav-num">Rev</span>Exam revision: Higher or Lower</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript</div>
+    <span class="ch-num">Chapter <b>13</b></span>
+    <h1>Comments, console and random numbers</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-comments">Comments</a></li><li><a href="#s-console-log-for-finding-problems">console.log() for finding problems</a></li><li><a href="#s-random-numbers">Random numbers</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Today you will learn about comments, <code>console.log()</code> and random numbers.</p></div><details class="sec" id="s-comments"><summary><h2>Comments</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><strong>Comments</strong> are notes to ourselves that the computer ignores. In JavaScript, start them with <code>//</code>:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// the computer ignores this comment</code></pre></div>
+<p>Comments are useful for:</p>
+<ul><li><strong>planning</strong> what you're going to do, before you write it: write your plan as comments, then replace them with code bit by bit;</li><li><strong>reminding</strong> yourself (and others) what the code does.</li></ul>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function updatePokemonLevel() {
+    // +1 to level unless it is bigger than 10
+    if (level &lt;= 10) {
+        level = level + 1;
+    }
+}</code></pre></div>
+<p>Real projects have hundreds or thousands of lines, are worked on by teams, and get fixed or updated months later, when you've forgotten how they work. Comments help!</p>
+</div></details>
+<details class="sec" id="s-console-log-for-finding-problems"><summary><h2>console.log() for finding problems</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Developers can see the console; users don't (unless they go looking for it, e.g. by right-clicking and choosing <em>Inspect</em>). Printing messages to the console is great for fixing problems: "What does the computer think <code>score</code> is right now? Is my code reaching this part of the if statement?"</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>console.log(&quot;hello&quot;);</code></pre></div>
+</div></details>
+<details class="sec" id="s-random-numbers"><summary><h2>Random numbers</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>Math.random()</code> generates a random decimal between 0 and 1. With an if statement, we can run code "50% of the time":</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let randomNumber = Math.random();
+console.log(randomNumber);
+
+if (randomNumber &lt; 0.5) {
+    // run this code if randomNumber is less than 0.5
+    console.log(&quot;Heads&quot;);
+} else {
+    console.log(&quot;Tails&quot;);
+}</code></pre></div>
+<p>Run it a few times: you get different results!</p>
+<div class="q q-fill" id="js9-5-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>What number would you change 0.5 to, to run the code: 75% of the time? <input class="blank" type="text" id="js9-5-q1-b0" data-answer="[&quot;0.75&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank"> 10% of the time? <input class="blank" type="text" id="js9-5-q1-b1" data-answer="[&quot;0.1&quot;, &quot;0.10&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank"> All of the time? <input class="blank" type="text" id="js9-5-q1-b2" data-answer="[&quot;1&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js9-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: hello and goodbye</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In JavaScript only (no function needed), create a variable and an if statement that prints "hello" 20% of the time, and "goodbye" 80% of the time.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let randomNumber = Math.random();
+if (randomNumber &lt; 0.2) {
+    console.log(&quot;hello&quot;);
+} else {
+    console.log(&quot;goodbye&quot;);
+}</code></pre></div></div></details></div>
+<div class="q q-mcq" id="js9-5-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What does <code>Math.random()</code> give you?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="js9-5-q2" value="0"><span>A random whole number from 1 to 100</span></label>
+<label class="opt"><input type="radio" name="js9-5-q2" value="1"><span>A random decimal from 0 up to (but not including) 1</span></label>
+<label class="opt"><input type="radio" name="js9-5-q2" value="2"><span>A random true or false</span></label>
+<label class="opt"><input type="radio" name="js9-5-q2" value="3"><span>The same number every time</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js9-5-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 8: Pountney's Gold</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p>Practise random numbers by making a simple, chance-based game.</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/js9/k108-i001.png" alt="Example: &quot;Pountney&#x27;s Gold&quot;, with three blue doors over a background of gold coins" loading="lazy"><figcaption>Example: "Pountney's Gold", with three blue doors over a background of gold coins</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a title (<code>h1</code>) and some instruction text (<code>p</code>).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Make a div that contains 3 images, e.g. doors or treasure chests.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>When the player clicks one of the images, show whether they got a reward or not (this can also change the instruction text).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>In the function that runs on a click, generate a random number with <code>Math.random()</code>, and use an if statement to check whether it is above or below a threshold, e.g. <code>if (randomNumber &lt; 0.6)</code> gives a 60% chance of a reward.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Style the site to make the game fun and interesting.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Extension: let the player reset and play again.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Extension: keep track of, and show, how often the player has won and lost.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js9-4.html"><small>Previous</small><span>12. Changing HTML classes with JavaScript</span></a><a class="pn next" href="js9-6.html"><small>Next</small><span>P1. Project 1: Cookie Clicker</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

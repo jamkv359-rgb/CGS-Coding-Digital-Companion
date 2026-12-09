@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory and item collection · Scythe &amp; Shield · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="sns-2" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Scythe &amp; Shield</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Scythe &amp; Shield</summary><ol>
+<li><a href="sns-1.html" data-p="sns-1"><span class="nav-num">1</span>Player movement and animations</a></li>
+<li><a href="sns-2.html" data-p="sns-2" class="current" aria-current="page"><span class="nav-num">2</span>Inventory and item collection</a></li>
+<li><a href="sns-3.html" data-p="sns-3"><span class="nav-num">3</span>NPCs and questing</a></li>
+<li><a href="sns-4.html" data-p="sns-4"><span class="nav-num">4</span>Growing plants</a></li>
+<li><a href="sns-5.html" data-p="sns-5"><span class="nav-num">5</span>Enemy combat</a></li>
+<li><a href="sns-6.html" data-p="sns-6"><span class="nav-num">6</span>Award-winning animals</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Scythe &amp; Shield</div>
+    <span class="ch-num">Chapter <b>2</b></span>
+    <h1>Inventory and item collection</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-the-inventory-display">The inventory display</a></li><li><a href="#s-collectable-vegetables">Collectable vegetables</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1gUZoPtYgkdne0zthm16_-oF914FmumD5/view?usp=sharing" target="_blank" rel="noopener">Video: Inventory and item collection</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/sns/k148-i001.png" alt="The player standing among three ears of corn" loading="lazy"><figcaption>The player standing among three ears of corn</figcaption></figure></div></div><details class="sec" id="s-the-inventory-display"><summary><h2>The inventory display</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Players need to see what they've collected. We'll make a simple inventory (if you finish early, research more advanced ones).</p>
+<ul><li>Download the <a href="https://drive.google.com/file/d/1pPV_9EQYJgg3TL8sLHr5fv17WrEcNlWQ/view?usp=sharing" target="_blank" rel="noopener">crop assets</a> into a new folder in Assets. Select all the images and set Pixels Per Unit 16, Filter Mode Point and Compression None, then <strong>Apply</strong>.</li><li>In the Hierarchy, add <strong>UI → Image</strong>, rename it, and set its image to a vegetable, e.g. corn.</li><li>Right-click the Canvas: <strong>UI → Text - TextMeshPro</strong>. Rename it and make it say <strong>x0</strong>.</li><li>Position the image and text, and <strong>anchor</strong> both to the <strong>top right</strong> in the Rect Transform. (If the image is the wrong size, click <strong>Set Native Size</strong>.)</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/sns/k148-i004.png" alt="The corn icon and x0 in the top left of the game view" loading="lazy"><figcaption>The corn icon and x0 in the top left of the game view</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-collectable-vegetables"><summary><h2>Collectable vegetables</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Create a <strong>2D Object → Sprites → Square</strong> with the same vegetable image.</li><li>Add a <strong>Box Collider 2D</strong> to the vegetable <strong>and</strong> the Player (use <strong>Edit Collider</strong> to fit the player).</li><li>Duplicate it to make three, spread around the green patch.</li><li>Tag the Player as <strong>Player</strong>.</li></ul>
+<p>Create an empty <strong>GameController</strong> with a script <strong>ManageInventory</strong>. It stores the inventory, and updates the text whenever something changes. (With lots of items, a list or dictionary would be better.)</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ManageInventory.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class ManageInventory : MonoBehaviour
+{
+    public TextMeshProUGUI cornText;
+    public int cornNum;
+
+    public void UpdateScreenText()
+    {
+        cornText.text = &quot;x&quot; + cornNum.ToString();
+    }
+}</code></pre></div>
+<p>Add a script <strong>CollectItem</strong> to a vegetable:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>CollectItem.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class CollectItem : MonoBehaviour
+{
+    ManageInventory inventory;
+    public string collectableType;   // e.g. &quot;corn&quot;: set it in Unity
+
+    void Start()
+    {
+        // a shorter way to find the object and get its script, in one line
+        inventory = GameObject.Find(&quot;GameController&quot;).GetComponent&lt;ManageInventory&gt;();
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.tag == &quot;Player&quot;)
+        {
+            if (collectableType == &quot;corn&quot;)
+            {
+                inventory.cornNum += 1;
+                inventory.UpdateScreenText();
+            }
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div>
+<p>The variable is named <code>inventory</code> rather than <code>manageInventory</code> because it reads more naturally. <code>other</code> is the object we collided with. Set <strong>Collectable Type</strong> and <strong>Corn Text</strong> in Unity, then test!</p>
+<div class="q q-mcq" id="sns-2-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why does ManageInventory have an <code>UpdateScreenText()</code> function, instead of each vegetable changing the text itself?</p></div>
+<div class="q-options" data-answer="[0]">
+<label class="opt"><input type="radio" name="sns-2-q1" value="0"><span>the text-updating code is written once and every script can call it</span></label>
+<label class="opt"><input type="radio" name="sns-2-q1" value="1"><span>functions run faster than variables</span></label>
+<label class="opt"><input type="radio" name="sns-2-q1" value="2"><span>vegetables can't use TextMeshPro</span></label>
+<label class="opt"><input type="radio" name="sns-2-q1" value="3"><span>Unity only allows one script per object</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="sns-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2: more collectables</span><span class="task-count" data-total="8"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:320px"><img src="img/sns/k142-i001.png" alt="Corn and pumpkin counters in the corner of the screen" loading="lazy"><figcaption>Corn and pumpkin counters in the corner of the screen</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add another vegetable, with at least three of each in the game.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Update the inventory to show the new item and how many are collected.</span></label><p>Think about extra features that make it feel like a real game, e.g. pressing a key to pick up, or playing an animation when picking up. To play an animation <strong>once</strong> (instead of looping):</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Create the animation as in Tutorial 1. Click it in Assets and untick <strong>Loop Time</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>In the Animator, add a <strong>Trigger</strong> parameter called <strong>pickingUp</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Transitions <strong>out of</strong> the animation: keep <strong>Has Exit Time</strong> ticked, Exit Time <strong>1</strong>, Transition Duration <strong>0</strong>, conditions only where the other animation needs them.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Transitions <strong>into</strong> it: untick Has Exit Time, Transition Duration <strong>0</strong>, condition <strong>pickingUp</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>In code (with a <code>playerAnimator</code> variable set up): <code>playerAnimator.SetTrigger("pickingUp");</code></span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>With more animations, use the <strong>Any State</strong> block for an animation that can start from any other.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="sns-1.html"><small>Previous</small><span>1. Player movement and animations</span></a><a class="pn next" href="sns-3.html"><small>Next</small><span>3. NPCs and questing</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

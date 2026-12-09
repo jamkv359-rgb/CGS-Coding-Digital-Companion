@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For loops · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-5" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5" class="current" aria-current="page"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>5</b></span>
+    <h1>For loops</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-repeating-code-with-a-for-loop">Repeating code with a for loop</a></li><li><a href="#s-how-a-for-loop-works">How a for loop works</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-repeating-code-with-a-for-loop"><summary><h2>Repeating code with a for loop</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A <strong>for loop</strong> repeats code a number of times. We control how many times it runs, and it keeps track of which repeat it is up to, which is very useful for controlling different LEDs on the strip.</p>
+<p>Without a for loop, code is long and tedious:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  leds[0] = CRGB::Red;
+  leds[1] = CRGB::Red;
+  leds[2] = CRGB::Red;
+  leds[3] = CRGB::Red;
+  leds[4] = CRGB::Red;
+  FastLED.show();
+  delay(1000);
+}</code></pre></div>
+<p>With a for loop, it's efficient:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;5; light++) {
+    leds[light] = CRGB::Red;
+  }
+  FastLED.show();
+  delay(1000);
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-how-a-for-loop-works"><summary><h2>How a for loop works</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>for (int light=0; light&lt;5; light++) {
+  leds[light] = CRGB::Red;
+}</code></pre></div>
+<p>This for loop creates a variable called <code>light</code>, and:</p>
+<ul><li><code>int light=0</code> sets the <strong>start</strong> value of the variable;</li><li><code>light&lt;5</code> tells the loop <strong>when to stop</strong>: it keeps going while this is true, so <code>light</code> is 0, 1, 2, 3, 4 (but not 5);</li><li><code>light++</code> tells the variable <strong>how to change</strong>: go up by 1 each time.</li></ul>
+<div class="q q-short" id="ard-5-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Do now #1</span></div>
+<div class="q-prompt"><p>Write a new version of the for loop above that turns the <strong>first 10</strong> lights on the strip <strong>Blue</strong>.</p></div>
+<textarea class="short-input" id="ard-5-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;light&lt;10&quot;, &quot;CRGB::Blue&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>for (int light=0; light&lt;10; light++) {
+  leds[light] = CRGB::Blue;
+}</code></pre></div><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-short" id="ard-5-q2" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Do now #2</span></div>
+<div class="q-prompt"><p>Write a new version of the for loop that sets LEDs <strong>10 to 19</strong> (not 20) to <strong>Green</strong>.</p></div>
+<textarea class="short-input" id="ard-5-q2-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;light=10&quot;, &quot;light&lt;20&quot;, &quot;CRGB::Green&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>for (int light=10; light&lt;20; light++) {
+  leds[light] = CRGB::Green;
+}</code></pre></div><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-short" id="ard-5-q3" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Do now #3</span></div>
+<div class="q-prompt"><p>Write a new version of the for loop that sets <strong>all 30</strong> LEDs on the strip to <strong>Black</strong>.</p></div>
+<textarea class="short-input" id="ard-5-q3-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;light=0&quot;, &quot;light&lt;30&quot;, &quot;CRGB::Black&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>for (int light=0; light&lt;30; light++) {
+  leds[light] = CRGB::Black;
+}</code></pre></div><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 5: Patterns using for loops</span><span class="task-count" data-total="3"></span></div><div class="task-body"><p><strong>Pattern 5A: blink the whole strip on and off</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k078-i001.gif" alt="The whole strip lit red" loading="lazy"><figcaption>The whole strip lit red</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make the whole LED strip blink on and off in at least 4 different colours, using for loops.</span></label><p><strong>Pattern 5B: 10 lights at a time</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k078-i002.gif" alt="The strip lighting up in groups of 10" loading="lazy"><figcaption>The strip lighting up in groups of 10</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Light up the first 10 lights in one colour, then the next 10 in a different colour, then the last 10 in a third colour. Then make the strip go black.</span></label><p><strong>Pattern 5C: 5 lights at a time</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k078-i003.gif" alt="The strip lighting up in groups of 5" loading="lazy"><figcaption>The strip lighting up in groups of 5</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Now light the strip up in groups of 5, in 6 different colours, and make it go black at the end.</span></label></div></div>
+<div class="task" id="ard-5-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 6: Moving across the strip</span><span class="task-count" data-total="6"></span></div><div class="task-body"><p><strong>Pattern 6A: turn on lights in order</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k079-i001.gif" alt="The lights turning on one at a time from the start of the strip" loading="lazy"><figcaption>The lights turning on one at a time from the start of the strip</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Turn on the first light, wait a second, turn on the second light, wait a second, and so on to the end of the strip. (After 10 seconds, 10 lights are on.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>At the end of the loop, turn all the lights off so it can start again.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Bonus: at the end, reverse the pattern to turn the lights off in order.</span></label><p><strong>Pattern 6B: lights in order with several colours</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/ard/k079-i002.gif" alt="The lights filling the strip in one colour, then another colour filling over the top" loading="lazy"><figcaption>The lights filling the strip in one colour, then another colour filling over the top</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Turn the lights on in order, then turn on another colour in the same pattern over the top. Try it with at least three colours.</span></label><p><strong>Pattern 6C: a single LED moving up the strip</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k079-i003.gif" alt="One light moving along the strip" loading="lazy"><figcaption>One light moving along the strip</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Make it look like a light is moving up the strip: only 1 LED is on at a time, starting at the first LED, then the second, and so on.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Bonus: at the end, reverse the pattern so the light moves back down the strip.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to write Pattern 6C (inside the starter template):</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::Red;     // turn this light on
+    FastLED.show();
+    delay(100);
+    leds[light] = CRGB::Black;   // turn it off before the next one
+  }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ard-4.html"><small>Previous</small><span>4. The LED strip</span></a><a class="pn next" href="ard-6.html"><small>Next</small><span>6. Advanced for loops</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

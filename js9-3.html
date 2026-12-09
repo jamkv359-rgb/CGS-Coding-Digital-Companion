@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using JavaScript to change HTML and CSS · JavaScript · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js9-3" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>JavaScript</summary><ol>
+<li><a href="js9-1.html" data-p="js9-1"><span class="nav-num">9</span>Intro to JavaScript</a></li>
+<li><a href="js9-2.html" data-p="js9-2"><span class="nav-num">10</span>If statements</a></li>
+<li><a href="js9-3.html" data-p="js9-3" class="current" aria-current="page"><span class="nav-num">11</span>Using JavaScript to change HTML and CSS</a></li>
+<li><a href="js9-4.html" data-p="js9-4"><span class="nav-num">12</span>Changing HTML classes with JavaScript</a></li>
+<li><a href="js9-5.html" data-p="js9-5"><span class="nav-num">13</span>Comments, console and random numbers</a></li>
+<li><a href="js9-6.html" data-p="js9-6"><span class="nav-num">P1</span>Project 1: Cookie Clicker</a></li>
+<li><a href="js9-7.html" data-p="js9-7"><span class="nav-num">Rev</span>Exam revision: Higher or Lower</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript</div>
+    <span class="ch-num">Chapter <b>11</b></span>
+    <h1>Using JavaScript to change HTML and CSS</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (6 sections)</summary><ol><li><a href="#s-step-1-a-variable-that-connects-to-an-html-element">Step 1: a variable that connects to an HTML element</a></li><li><a href="#s-step-2-a-function">Step 2: a function</a></li><li><a href="#s-step-3-set-the-onclick-property">Step 3: set the onclick property</a></li><li><a href="#s-changing-css-in-javascript">Changing CSS in JavaScript</a></li><li><a href="#s-changing-the-text">Changing the text</a></li><li><a href="#s-changing-an-image">Changing an image</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Today you will learn the <strong>3-step JavaScript set-up</strong> that changes the HTML or CSS when something is clicked.</p></div><details class="sec" id="s-step-1-a-variable-that-connects-to-an-html-element"><summary><h2>Step 1: a variable that connects to an HTML element</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let mainButton = document.querySelector(&quot;.button&quot;);</code></pre></div>
+<ul><li>The variable name is your choice, written in camelCase.</li><li>Inside <code>querySelector( )</code>, write a selector like in CSS, in quotes, e.g. <code>"body"</code>, <code>"h1"</code>, <code>".button"</code>.</li></ul>
+</div></details>
+<details class="sec" id="s-step-2-a-function"><summary><h2>Step 2: a function</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A <strong>function</strong> is code that runs when we choose. Later, this is where we put the code that changes the HTML or CSS.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function changeButton() {
+
+}</code></pre></div>
+<p>The function name is your choice, written in camelCase.</p>
+</div></details>
+<details class="sec" id="s-step-3-set-the-onclick-property"><summary><h2>Step 3: set the onclick property</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>mainButton.onclick = changeButton;</code></pre></div>
+<ul><li>First, the thing that will be clicked.</li><li>Then <code>onclick</code>, with no capitals.</li><li>Then the function's name, <strong>without</strong> <code>( )</code>.</li></ul>
+</div></details>
+<details class="sec" id="s-changing-css-in-javascript"><summary><h2>Changing CSS in JavaScript</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Put code in the function that changes the CSS, using <code>.style</code>:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function changeButton() {
+    mainButton.style.color = &quot;red&quot;;
+    mainButton.style.fontFamily = &quot;fantasy&quot;;
+}</code></pre></div>
+<p>Compared with CSS, the property name is written in <strong>camelCase</strong> (e.g. <code>fontFamily</code>, not <code>font-family</code>), and the value is in <strong>quotes</strong>.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try it: click the box</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;div class=&quot;box&quot;&gt; Click me &lt;/div&gt;
+
+&lt;script&gt;
+let box = document.querySelector(&quot;.box&quot;);
+
+function updateBoxStyle() {
+    box.style.color = &quot;blue&quot;;
+    box.style.textAlign = &quot;center&quot;;
+    box.style.fontSize = &quot;50px&quot;;
+}
+
+box.onclick = updateBoxStyle;
+&lt;/script&gt;</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Where does the JavaScript go?</div><p>In Pickcode, the JavaScript goes in <code>script.js</code>, which is linked at the end of the HTML body with <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>. In the <strong>Try it</strong> boxes here, it is written inside <code>&lt;script&gt;</code> tags at the bottom of the HTML.</p></aside>
+<div class="task" id="js9-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #1</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In HTML, make a div with the class <code>box</code> and some text inside.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In JavaScript, do steps 1 to 3 so that when the div is clicked, it turns blue, is centred, and has a font size of 50px.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-changing-the-text"><summary><h2>Changing the text</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>To change what the text says, use <code>.textContent</code> (no <code>.style</code> this time):</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>mainButton.textContent = &quot;Now I say this...&quot;;</code></pre></div>
+</div></details>
+<details class="sec" id="s-changing-an-image"><summary><h2>Changing an image</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>You can even change attributes such as an image's source:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let myPic = document.querySelector(&quot;.pic&quot;);
+
+function swapPictures() {
+    myPic.src = &quot;pika.png&quot;;
+    myPic.alt = &quot;A pikachu&quot;;
+}
+
+myPic.onclick = swapPictures;</code></pre></div>
+<div class="task" id="js9-3-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #2</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In HTML, add a new <code>h1</code> element. In CSS, give it a background colour.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In JavaScript, add a variable that refers to the <code>h1</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Make it so that clicking the heading changes its border radius and background colour.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1 style=&quot;background-color: orange;&quot;&gt;A heading&lt;/h1&gt;
+&lt;div class=&quot;box&quot;&gt;Click me&lt;/div&gt;
+
+&lt;script&gt;
+let box = document.querySelector(&quot;.box&quot;);
+let heading = document.querySelector(&quot;h1&quot;);
+
+function changeButton() {
+    box.style.color = &quot;red&quot;;
+}
+
+function changeHeading() {
+    heading.style.backgroundColor = &quot;lime&quot;;
+    heading.style.borderRadius = &quot;50%&quot;;
+}
+
+heading.onclick = changeHeading;
+box.onclick = changeButton;
+&lt;/script&gt;</code></pre></div></div></details></div>
+<div class="q q-fill" id="js9-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Complete the 3 steps so the <code>.cat</code> image becomes 300px wide when it is clicked.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let catPic = document.querySelector(&quot;.cat&quot;);
+function growCat() {
+    catPic.style.width = &quot;300px&quot;;
+}</code></pre></div>
+<p>catPic.<input class="blank" type="text" id="js9-3-q1-b0" data-answer="[&quot;=onclick&quot;]" style="width:10ch" autocomplete="off" spellcheck="false" aria-label="blank"> = <input class="blank" type="text" id="js9-3-q1-b1" data-answer="[&quot;=growCat&quot;]" style="width:10ch" autocomplete="off" spellcheck="false" aria-label="blank">;</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js9-3-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which line correctly changes the background colour of <code>heading</code> in JavaScript?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="js9-3-q2" value="0"><span><code>heading.background-color = "lime";</code></span></label>
+<label class="opt"><input type="radio" name="js9-3-q2" value="1"><span><code>heading.style.background-color = "lime";</code></span></label>
+<label class="opt"><input type="radio" name="js9-3-q2" value="2"><span><code>heading.style.backgroundColor = "lime";</code></span></label>
+<label class="opt"><input type="radio" name="js9-3-q2" value="3"><span><code>heading.style.backgroundColor = lime;</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js9-3-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What is wrong with <code>button.onclick = changeColour();</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="js9-3-q3" value="0"><span><code>onclick</code> needs a capital C.</span></label>
+<label class="opt"><input type="radio" name="js9-3-q3" value="1"><span>The function name should be written without <code>( )</code>, otherwise the function runs straight away instead of when clicked.</span></label>
+<label class="opt"><input type="radio" name="js9-3-q3" value="2"><span>There should be no semicolon.</span></label>
+<label class="opt"><input type="radio" name="js9-3-q3" value="3"><span>Nothing is wrong.</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js9-3-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 5: Website theme switcher</span><span class="task-count" data-total="9"></span></div><div class="task-body"><p>A website about the PayPal Mafia has four buttons at the top. Clicking each one should change the website's colour theme.</p>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/js9/k106-i001.png" alt="The PayPal Mafia website, with Dark mode, Stylish, Crazy and Back to normal buttons along the top" loading="lazy"><figcaption>The PayPal Mafia website, with Dark mode, Stylish, Crazy and Back to normal buttons along the top</figcaption></figure></div>
+<p><strong>Stage 1: dark mode</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In the JavaScript file, write variables set to <code>document.querySelector</code>, using the classes in the HTML. Make a variable for the <code>body</code> tag: this is what you will mostly change the style of.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Write a function, and set it as the <code>onclick</code> of the dark-mode button.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>In the function, make the text white and the background dark grey. Test it!</span></label><p><strong>Stage 2: Stylish, Crazy and Normal</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Make a new function for each of the other three buttons, and set each button's <code>onclick</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>Stylish:</strong> change the text colour, background colour and font to something more interesting than black and white, but still quite formal.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>Crazy:</strong> use bolder colours and fonts, including a background colour.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span><strong>Normal:</strong> reset the site back to how it looked originally.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Go back to the dark-mode function and reset the font to normal, now that other themes change it.</span></label><p><strong>If you finish early: two crazy modes</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Declare a variable <code>crazyMode</code> with the value <code>true</code>. In the crazy function, if <code>crazyMode</code> is true, set one version of crazy mode and change <code>crazyMode</code> to false; otherwise set a second version and change it back to true.</span></label></div></div>
+<details class="sub" id="s-code-template-if-yours-hasn-t-loaded" open><summary><h3>Code template, if yours hasn't loaded</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+  &lt;title&gt;The Paypal Mafia&lt;/title&gt;
+  &lt;link href=&quot;style.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot;&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Lato&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&#x27;preferences-bar&#x27;&gt;
+    &lt;div class=&#x27;dark-mode&#x27;&gt;
+      Dark mode
+    &lt;/div&gt;
+    &lt;div class=&#x27;stylish&#x27;&gt;
+      Stylish
+    &lt;/div&gt;
+    &lt;div class=&#x27;crazy&#x27;&gt;
+      Crazy
+    &lt;/div&gt;
+    &lt;div class=&#x27;normal&#x27;&gt;
+      Back to normal
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&#x27;main&#x27;&gt;
+    &lt;h1&gt; The Paypal Mafia &lt;/h1&gt;
+    &lt;img class=&#x27;paypal-mafia-group-pic&#x27; src=&quot;https://upload.wikimedia.org/wikipedia/en/e/ec/Paypal_Mafia_2014.jpg&quot; alt=&quot;Photo of member of the Paypal Mafia&quot;&gt;
+    &lt;p&gt; The &quot;PayPal Mafia&quot; is a group of ex-employees or founders of Paypal who went on to build other successful technology companies such as SpaceX, Tesla, LinkedIn, Yelp, Palantir, Yammer and the non-profit Kiva.&lt;/p&gt;
+    &lt;p&gt;Six members (Peter Thiel, Elon Musk, Reid Hoffman, Luke Nosek, Ken Howery, and Keith Rabois) have become billionaires. &lt;/p&gt;
+    &lt;p&gt; You can read more about them &lt;a href=&#x27;https://www.wikiwand.com/en/PayPal_Mafia&#x27;&gt;here&lt;/a&gt;.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>body {
+  margin: 0;
+  font-family: &#x27;Lato&#x27;, sans-serif;
+}
+.preferences-bar {
+  height: 60px;
+  background-color: #ddd;
+  border-bottom: 3px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.preferences-bar&gt;div {
+  margin: 0 20px;
+  width: 110px;
+  height: 35px;
+  border: 1px solid #777;
+  background-color: white;
+  border-radius: 0;
+  filter: drop-shadow(0 0 7px yellow);
+  font-size: 0.9em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: black;
+}
+.preferences-bar&gt;div:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px #e84393);
+}
+.main {
+  width: 80%;
+  margin: 0 auto;
+  font-size: 20px;
+}
+h1 {
+  text-align: center;
+}
+.paypal-mafia-group-pic {
+  float: right;
+  width: 45%;
+  margin: 15px;
+}</code></pre></div>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js9-2.html"><small>Previous</small><span>10. If statements</span></a><a class="pn next" href="js9-4.html"><small>Next</small><span>12. Changing HTML classes with JavaScript</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

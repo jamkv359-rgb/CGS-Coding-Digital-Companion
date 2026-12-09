@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening doors · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-2" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2" class="current" aria-current="page"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.2</b></span>
+    <h1>Opening doors</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-setting-up-the-scene">Part 1: setting up the scene</a></li><li><a href="#s-part-2-scripting-the-trigger">Part 2: scripting the trigger</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/esc/k010-i001.png" alt="A doorway opened into a pink-lit room" loading="lazy"><figcaption>A doorway opened into a pink-lit room</figcaption></figure></div></div><details class="sec" id="s-part-1-setting-up-the-scene"><summary><h2>Part 1: setting up the scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Make a <strong>cube</strong>: this is the trigger zone the player walks into. Move it to a good spot, e.g. in front of the door.</li><li>Untick its <strong>Mesh Renderer</strong>, so it's invisible in the game.</li><li>Tick <strong>Is Trigger</strong> in its <strong>Box Collider</strong>.</li><li>Click the Player and set its <strong>tag</strong> to <strong>Player</strong>.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/esc/k010-i002.png" alt="The invisible trigger cube in front of a closed door" loading="lazy"><figcaption>The invisible trigger cube in front of a closed door</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-part-2-scripting-the-trigger"><summary><h2>Part 2: scripting the trigger</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>We use a <strong>trigger</strong> to open the door, rather than <code>OnCollisionEnter</code>. The differences:</p>
+<div class="table-wrap"><table><thead><tr><th><code>OnTriggerEnter</code></th><th><code>OnCollisionEnter</code></th></tr></thead><tbody><tr><td>Detects when an object is <strong>inside a trigger zone</strong>.</td><td>Detects a collision between two <strong>solid</strong> objects.</td></tr><tr><td>The colliders don't collide or bounce off each other.</td><td>The colliders interact: they collide and bounce off each other.</td></tr><tr><td>Doesn't need a Rigidbody.</td><td>Needs a Rigidbody in the collision.</td></tr></tbody></table></div>
+<ul><li>Create a script called <strong>OpenDoor</strong> on the cube (for one room only), and add this code:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public class OpenDoor : MonoBehaviour
+{
+    public GameObject doorRoom1;
+    bool doorOpen = false;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == &quot;Player&quot; &amp;&amp; doorOpen == false)
+        {
+            doorRoom1.transform.Rotate(0f, 90f, 0f);
+            doorOpen = true;
+        }
+    }
+}</code></pre></div>
+<ul><li><code>OnTriggerEnter(Collider other)</code> runs when something enters the trigger. <code>other</code> is the other object.</li><li>The if statement checks that the player is the one in the trigger, <strong>and</strong> that the door is still closed.</li><li>It rotates the door 90 degrees, then records that the door is open (so it doesn't keep rotating).</li></ul>
+<p>Set the <code>doorRoom1</code> slot in Unity to the <strong>R1Door</strong> object (inside the door), and test it!</p>
+<div class="q q-mcq" id="esc-2-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why does OpenDoor have a <code>doorOpen</code> variable?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="esc-2-q1" value="0"><span>To make the door open faster</span></label>
+<label class="opt"><input type="radio" name="esc-2-q1" value="1"><span>So the door only rotates once, not every time the player walks into the trigger</span></label>
+<label class="opt"><input type="radio" name="esc-2-q1" value="2"><span>Because triggers need a bool</span></label>
+<label class="opt"><input type="radio" name="esc-2-q1" value="3"><span>To lock the door</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="esc-2-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>You want a door to open when the player walks into an invisible zone. Which should you use?</p></div>
+<div class="q-options" data-answer="[0]">
+<label class="opt"><input type="radio" name="esc-2-q2" value="0"><span><code>OnTriggerEnter</code>, with Is Trigger ticked on the zone's collider</span></label>
+<label class="opt"><input type="radio" name="esc-2-q2" value="1"><span><code>OnCollisionEnter</code>, with a solid wall the player bumps into</span></label>
+<label class="opt"><input type="radio" name="esc-2-q2" value="2"><span><code>OnMouseDown</code></span></label>
+<label class="opt"><input type="radio" name="esc-2-q2" value="3"><span><code>Update</code> with no checks</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="esc-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.2: Rolling ball puzzle</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/esc/k002-i001.png" alt="A basketball under a spotlight in a room with patterned walls" loading="lazy"><figcaption>A basketball under a spotlight in a room with patterned walls</figcaption></figure></div>
+<p>Make the rolling ball puzzle for <strong>Room 1</strong>: adapt the code from Tutorial 3.2 so the door opens when the player pushes a ball into a particular zone.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add a sphere for the player to move, with a Rigidbody, a suitable tag and a material.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Move the existing trigger cube to where the ball should go.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Update the code where needed (what tag should the trigger check for now?).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Help the player understand the puzzle: e.g. spotlights on the ball and the target zone, or instructions on the wall. (Use <strong>3D Object &rarr; Text - TextMeshPro</strong>, not UI &rarr; Text, so the text stays on the wall instead of on the Canvas.)</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="esc-1.html"><small>Previous</small><span>3.1. Lights, camera, action!</span></a><a class="pn next" href="esc-3.html"><small>Next</small><span>3.3. Glow in the dark</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

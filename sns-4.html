@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growing plants · Scythe &amp; Shield · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="sns-4" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Scythe &amp; Shield</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Scythe &amp; Shield</summary><ol>
+<li><a href="sns-1.html" data-p="sns-1"><span class="nav-num">1</span>Player movement and animations</a></li>
+<li><a href="sns-2.html" data-p="sns-2"><span class="nav-num">2</span>Inventory and item collection</a></li>
+<li><a href="sns-3.html" data-p="sns-3"><span class="nav-num">3</span>NPCs and questing</a></li>
+<li><a href="sns-4.html" data-p="sns-4" class="current" aria-current="page"><span class="nav-num">4</span>Growing plants</a></li>
+<li><a href="sns-5.html" data-p="sns-5"><span class="nav-num">5</span>Enemy combat</a></li>
+<li><a href="sns-6.html" data-p="sns-6"><span class="nav-num">6</span>Award-winning animals</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Scythe &amp; Shield</div>
+    <span class="ch-num">Chapter <b>4</b></span>
+    <h1>Growing plants</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-add-to-the-inventory">Add to the inventory</a></li><li><a href="#s-set-up-the-field">Set up the field</a></li><li><a href="#s-growing-and-harvesting">Growing and harvesting</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1dFoL185dFeVgsaQ9w-9T9hwAqdkDc5sD/view?usp=sharing" target="_blank" rel="noopener">Video: Growing plants</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/sns/k150-i001.png" alt="The player beside a pond and a field, with corn, pumpkin, water and plant counters" loading="lazy"><figcaption>The player beside a pond and a field, with corn, pumpkin, water and plant counters</figcaption></figure></div></div><details class="sec" id="s-add-to-the-inventory"><summary><h2>Add to the inventory</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add an image and text for <strong>water</strong> and <strong>plants</strong> (e.g. seed bags from the crop assets, with one recoloured blue). Update <strong>ManageInventory</strong>:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ManageInventory.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class ManageInventory : MonoBehaviour
+{
+    public TextMeshProUGUI cornText;
+    public TextMeshProUGUI pumpkinText;
+    public TextMeshProUGUI waterText;
+    public TextMeshProUGUI plantText;
+    public int cornNum;
+    public int pumpkinNum;
+    public int water;
+    public int plant;
+
+    public void UpdateScreenText()
+    {
+        cornText.text = &quot;x&quot; + cornNum.ToString();
+        pumpkinText.text = &quot;x&quot; + pumpkinNum.ToString();
+        waterText.text = &quot;x&quot; + water.ToString();
+        plantText.text = &quot;x&quot; + plant.ToString();
+    }
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-set-up-the-field"><summary><h2>Set up the field</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Download the <a href="https://drive.google.com/file/d/1lDUliuh26SgMo3nK5nhQEAPKn63xEACK/view?usp=sharing" target="_blank" rel="noopener">growing crop assets</a> into a new folder. Set them up as before (Pixels Per Unit 16) and slice them into <strong>16 × 16</strong> cells.</li><li>Add a <strong>2D sprite</strong> for a plant, with a <strong>BoxCollider2D</strong> and one of the first growth images. Move it onto a green patch.</li><li>Add a <strong>2D sprite</strong> for the <strong>pond</strong>: give it a <strong>BoxCollider2D</strong>, <strong>remove</strong> its Sprite Renderer (it's invisible), and place it over the pond. Give it a <strong>CollectItem</strong> script with Collectable Type <strong>water</strong>.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:200px"><img src="img/sns/k150-i006.png" alt="An invisible collider box over the pond" loading="lazy"><figcaption>An invisible collider box over the pond</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-growing-and-harvesting"><summary><h2>Growing and harvesting</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a script <strong>PlantGrowth</strong> to the plant. It starts growing when watered, steps through each growth image, and can be harvested when fully grown:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>PlantGrowth.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class PlantGrowth : MonoBehaviour
+{
+    public Sprite[] growthSprites;
+    int currentStage = 0;
+
+    SpriteRenderer spriteRenderer;
+    ManageInventory inventory;
+
+    void Start()
+    {
+        inventory = GameObject.Find(&quot;GameController&quot;).GetComponent&lt;ManageInventory&gt;();
+        spriteRenderer = GetComponent&lt;SpriteRenderer&gt;();
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.tag == &quot;Player&quot;)
+        {
+            if (inventory.water &gt;= 1 &amp;&amp; currentStage == 0)
+            {
+                inventory.water -= 1;
+                InvokeRepeating(&quot;NextStage&quot;, 0f, 2f);   // run NextStage now, then every 2 seconds
+            }
+            if (currentStage &gt;= growthSprites.Length - 1)
+            {
+                inventory.plant += 1;
+                Destroy(gameObject);
+            }
+            inventory.UpdateScreenText();
+        }
+    }
+
+    public void NextStage()
+    {
+        if (currentStage &lt; growthSprites.Length - 1)
+        {
+            currentStage += 1;
+            spriteRenderer.sprite = growthSprites[currentStage];
+        }
+    }
+}</code></pre></div>
+<p>In Unity, drag all of one crop's images, in order, into the <strong>Growth Sprites</strong> list.</p>
+<div class="fig-single"><figure class="fig" style="max-width:320px"><img src="img/sns/k150-i008.png" alt="The Growth Sprites list with six crop images" loading="lazy"><figcaption>The Growth Sprites list with six crop images</figcaption></figure></div>
+<p>Update <strong>CollectItem</strong> so the pond gives water. Add this <code>else if</code> after the existing if statement in <code>OnCollisionEnter2D</code>, and make the pond <strong>not</strong> destroy itself:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>else if (other.gameObject.tag == &quot;Player&quot; &amp;&amp; collectableType == &quot;water&quot;)
+{
+    inventory.water += 1;
+    inventory.UpdateScreenText();
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Keep the pond!</div><p>In CollectItem, only call <code>Destroy(gameObject)</code> for vegetables, not water, or the pond disappears after one use.</p></aside>
+<div class="q q-fill" id="sns-4-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>growthSprites</code> has 6 images. <code>currentStage</code> starts at 0 and the plant can be harvested when <code>currentStage</code> is <input class="blank" type="text" id="sns-4-q1-b0" data-answer="[&quot;5&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>The last index of an array of 6 items is <code>growthSprites.Length - 1</code>, which is 5.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="sns-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 4: more plants</span><span class="task-count" data-total="5"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/sns/k144-i001.png" alt="Three small plants in the field and an NPC asking for help growing crops" loading="lazy"><figcaption>Three small plants in the field and an NPC asking for help growing crops</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add two more plants of your choice on the other two green patches, with their images and code.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Set up a quest with a <strong>new NPC</strong> to grow and collect the three plants:</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="3"><span>the NPC has their own dialogue;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="4"><span>add the growing quest to ManageQuests;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="5"><span>update the other scripts so the quest starts, runs and ends at the right times.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="sns-3.html"><small>Previous</small><span>3. NPCs and questing</span></a><a class="pn next" href="sns-5.html"><small>Next</small><span>5. Enemy combat</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

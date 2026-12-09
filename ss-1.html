@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your first 2D project · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-1" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1" class="current" aria-current="page"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>0</b></span>
+    <h1>Set up your first 2D project</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (10 sections)</summary><ol><li><a href="#s-create-the-project">Create the project</a></li><li><a href="#s-unity-windows">Unity windows</a></li><li><a href="#s-keyboard-shortcuts">Keyboard shortcuts</a></li><li><a href="#s-assets-and-the-camera">Assets and the camera</a></li><li><a href="#s-create-the-player-sprite">Create the player sprite</a></li><li><a href="#s-create-the-background">Create the background</a></li><li><a href="#s-your-first-script">Your first script</a></li><li><a href="#s-unity-c-you-ll-use">Unity C# you'll use</a></li><li><a href="#s-moving-the-player">Moving the player</a></li><li><a href="#s-boundaries">Boundaries</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k133-i001.png" alt="A green and white spaceship at the bottom of a purple space background" loading="lazy"><figcaption>A green and white spaceship at the bottom of a purple space background</figcaption></figure></div>
+<p>In Term 3 you'll learn <strong>2D game development in Unity (C#)</strong>. In Term 4 you'll do an <strong>Independent Project</strong> in game or web development.</p>
+<div class="table-wrap"><table><thead><tr><th>Part of your grade</th><th>Weight</th></tr></thead><tbody><tr><td>Theory test</td><td>15%</td></tr><tr><td>Projects and coursework</td><td>25%</td></tr><tr><td>Independent Project</td><td>40%</td></tr><tr><td>Exam</td><td>20%</td></tr></tbody></table></div>
+<p>In this project we will create a game inspired by classic space shooters, and expand our understanding of 2D Unity with collisions, movement, effects and more.</p></div><details class="sec" id="s-create-the-project"><summary><h2>Create the project</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Open <strong>Unity Hub</strong> and create a new project.</li><li>Select <strong>Universal 2D</strong> and name it <strong>Stellar Strike</strong>. You'll use this project for the next few weeks.</li></ul>
+</div></details>
+<details class="sec" id="s-unity-windows"><summary><h2>Unity windows</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/ss/k133-i002.png" alt="The Unity editor layout: Hierarchy on the left, Scene/Game in the middle, Inspector on the right and Project/Console at the bottom" loading="lazy"><figcaption>The Unity editor layout: Hierarchy on the left, Scene/Game in the middle, Inspector on the right and Project/Console at the bottom</figcaption></figure></div>
+<div class="table-wrap"><table><thead><tr><th>Window</th><th>What it shows</th></tr></thead><tbody><tr><td><strong>Hierarchy</strong></td><td>a list of the objects in the current game</td></tr><tr><td><strong>Scene</strong></td><td>the developer's view of the game</td></tr><tr><td><strong>Game</strong></td><td>a preview of the player's view</td></tr><tr><td><strong>Inspector</strong></td><td>the settings for the selected game object</td></tr><tr><td><strong>Project (Assets)</strong></td><td>a folder of assets you can use: materials, scripts, prefabs and so on</td></tr><tr><td><strong>Console</strong></td><td>error messages, and messages you print to yourself (like the JavaScript console)</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-keyboard-shortcuts"><summary><h2>Keyboard shortcuts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Tool</th></tr></thead><tbody><tr><td><strong>Q</strong></td><td>move yourself around (hand tool)</td></tr><tr><td><strong>W</strong></td><td>move an object</td></tr><tr><td><strong>E</strong></td><td>rotate an object</td></tr><tr><td><strong>R</strong></td><td>resize an object</td></tr></tbody></table></div>
+<p>You can also type exact values into the object's <strong>Transform</strong>.</p>
+<ul><li><strong>Scroll</strong> to zoom in or out.</li><li><strong>Double-click</strong> an object in the Hierarchy to zoom to it.</li><li><strong>Ctrl+D</strong> duplicates; <strong>Ctrl+C / Ctrl+V</strong> copy and paste.</li><li><strong>Shift+click</strong> selects several objects.</li><li><strong>Ctrl+Z</strong> undoes.</li></ul>
+</div></details>
+<details class="sec" id="s-assets-and-the-camera"><summary><h2>Assets and the camera</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Download the <a href="https://drive.google.com/file/d/1RMBP8aI1AiEsWdfBgPhYhqcCErDQ5wQv/view?usp=sharing" target="_blank" rel="noopener">backgrounds</a> and <a href="https://drive.google.com/file/d/12Kdvi8OtZGvA_YRtGaxIruS6rp6gRZe8/view?usp=sharing" target="_blank" rel="noopener">space assets</a>, and drag them into your <strong>Assets</strong> folder.</li><li>Make the camera view suit a vertical shooter: in the <strong>Game</strong> tab, click <strong>Free Aspect</strong>, then <strong>+</strong>. Name it, set the type to <strong>Aspect Ratio</strong>, and set X to <strong>9</strong> and Y to <strong>16</strong>.</li></ul>
+</div></details>
+<details class="sec" id="s-create-the-player-sprite"><summary><h2>Create the player sprite</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Right-click in the Hierarchy: <strong>2D Object → Sprites → Square</strong>. Rename it <strong>Player</strong>.</li><li>In the Assets, open <strong>kenney_space-shooter-redux → PNG</strong> and choose a ship. Drag it into the <strong>Sprite</strong> slot of the <strong>Sprite Renderer</strong>.</li><li>Add a <strong>Rigidbody2D</strong>. Set <strong>Gravity Scale</strong> to <strong>0</strong> so the player doesn't fall, and in <strong>Constraints</strong> tick <strong>Freeze Rotation Z</strong> so it doesn't spin when it hits a wall.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:320px"><img src="img/ss/k133-i010.png" alt="The Rigidbody 2D component with Gravity Scale 0 and Freeze Rotation Z ticked" loading="lazy"><figcaption>The Rigidbody 2D component with Gravity Scale 0 and Freeze Rotation Z ticked</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-create-the-background"><summary><h2>Create the background</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Create another square sprite called <strong>Background</strong>, and drag a solid coloured background (from the <strong>2D Space Parallax</strong> folder) into its Sprite slot.</li><li>Resize and move it to fill the camera view.</li><li>To draw it <strong>behind</strong> the player: in its Sprite Renderer, open <strong>Sorting Layer → Add Sorting Layer</strong>. Add a layer called <strong>Background</strong> and drag it <strong>above</strong> Default in the list (layers at the top are drawn first, at the back).</li></ul>
+<div class="q q-short" id="ss-1-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Short answer</span></div>
+<div class="q-prompt"><p>Does the Background need a Rigidbody2D? Why or why not?</p></div>
+<textarea class="short-input" id="ss-1-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;no; Rigidbody is for physics/movement; background doesn&#x27;t move&quot;]"><div class="model-title">Model answer</div><p>No. A Rigidbody2D connects an object to the physics engine so it can move and react to forces and collisions. The background just sits still behind everything, so it doesn't need one.</p><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+<details class="sec" id="s-your-first-script"><summary><h2>Your first script</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Select the Player, click <strong>Add Component</strong>, search for <strong>Script</strong>, choose <strong>New Script</strong>, name it <strong>PlayerMovement</strong> (a capital at the start of each word) and click <strong>Create and Add</strong>.</li><li>Double-click the script in Assets to open it. If it doesn't open in Visual Studio, ask your teacher.</li></ul>
+<p>Every new script looks like this:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    void Start()
+    {
+        // runs once, when the script starts
+    }
+
+    void Update()
+    {
+        // runs over and over, once per frame
+    }
+}</code></pre></div>
+<ul><li>Ignore the <code>using</code> lines for now (but don't delete <code>using UnityEngine;</code>!).</li><li>The name after <code>class</code> must match the script's file name. If you rename the script, change it here too.</li></ul>
+</div></details>
+<details class="sec" id="s-unity-c-you-ll-use"><summary><h2>Unity C# you'll use</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>bool toggle = true;</code> / <code>float horizontalInput;</code></td><td>variables: type, name, then an optional value. They go between the class's <code>{</code> and <code>Start()</code></td></tr><tr><td><code>GetComponent&lt;T&gt;()</code></td><td>gets a component attached to the same object as the script</td></tr><tr><td><code>Input.GetKey(KeyCode.A)</code></td><td><code>true</code> while a key is held down (<a href="https://docs.unity3d.com/ScriptReference/KeyCode.html" target="_blank" rel="noopener">list of KeyCodes</a>)</td></tr><tr><td><code>rb.linearVelocity</code></td><td>the velocity (speed and direction) of a Rigidbody</td></tr><tr><td><code>Vector2</code></td><td>a pair of x and y values</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-moving-the-player"><summary><h2>Moving the player</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="cs"><div class="code-head"><span>PlayerMovement.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    Rigidbody2D rb;
+    SpriteRenderer sprite;
+    float horizontalInput;
+
+    void Start()
+    {
+        // Our script is on the Player, so this gets the Player&#x27;s components
+        rb = GetComponent&lt;Rigidbody2D&gt;();
+        sprite = GetComponent&lt;SpriteRenderer&gt;();
+    }
+
+    void Update()
+    {
+        if (Input.GetKey(KeyCode.A))
+        {
+            horizontalInput = -1f;
+            sprite.flipX = true;
+        }
+        else if (Input.GetKey(KeyCode.D))
+        {
+            horizontalInput = 1f;
+            sprite.flipX = false;
+        }
+        else
+        {
+            horizontalInput = 0f;
+        }
+
+        rb.linearVelocity = new Vector2(horizontalInput * 7f, 0f);
+    }
+}</code></pre></div>
+<p><code>horizontalInput</code> says which way the player is moving (-1 left, 1 right, 0 still). The sprite is flipped on the x axis when the player changes direction.</p>
+<aside class="callout callout-note"><div class="callout-title">velocity or linearVelocity?</div><p>In Unity 6, a Rigidbody's speed is <code>rb.linearVelocity</code>. Older versions of Unity (and the original handouts) call it <code>rb.velocity</code>.</p></aside>
+<div class="task" id="ss-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Student to do: vertical movement</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add code to PlayerMovement so the player can also move up and down (W and S). You don't need to flip the sprite.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Test your player movement!</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>float verticalInput;   // add this with the other variables
+
+// in Update(), after the left/right if statement:
+if (Input.GetKey(KeyCode.W))
+{
+    verticalInput = 1f;
+}
+else if (Input.GetKey(KeyCode.S))
+{
+    verticalInput = -1f;
+}
+else
+{
+    verticalInput = 0f;
+}
+
+rb.linearVelocity = new Vector2(horizontalInput * 7f, verticalInput * 7f);</code></pre></div></div></details></div>
+</div></details>
+<details class="sec" id="s-boundaries"><summary><h2>Boundaries</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Keep the player inside the camera view with invisible walls.</p>
+<ul><li>Add a <strong>Box Collider 2D</strong> to the Player. Click <strong>Edit Collider</strong> and drag the green squares so the box fits the ship.</li><li>Create an empty object called <strong>Boundaries</strong>. Inside it, make another empty object with a <strong>Box Collider 2D</strong>, and resize it to run along one edge of the screen.</li><li>Repeat for the other three edges.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k133-i019.png" alt="Four thin green collider boxes around the edges of the screen, with the ship in the middle" loading="lazy"><figcaption>Four thin green collider boxes around the edges of the screen, with the ship in the middle</figcaption></figure></div>
+<div class="q q-match" id="ss-1-q2" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each Unity window to its job.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left">Hierarchy</span><select class="blank" id="ss-1-q2-b0" data-answer="[&quot;the list of objects in the current scene&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="errors and printed messages">errors and printed messages</option><option value="the asset files you can use">the asset files you can use</option><option value="the list of objects in the current scene">the list of objects in the current scene</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Inspector</span><select class="blank" id="ss-1-q2-b1" data-answer="[&quot;the settings of the selected object&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="errors and printed messages">errors and printed messages</option><option value="the asset files you can use">the asset files you can use</option><option value="the list of objects in the current scene">the list of objects in the current scene</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Project</span><select class="blank" id="ss-1-q2-b2" data-answer="[&quot;the asset files you can use&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="errors and printed messages">errors and printed messages</option><option value="the asset files you can use">the asset files you can use</option><option value="the list of objects in the current scene">the list of objects in the current scene</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Console</span><select class="blank" id="ss-1-q2-b3" data-answer="[&quot;errors and printed messages&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="errors and printed messages">errors and printed messages</option><option value="the asset files you can use">the asset files you can use</option><option value="the list of objects in the current scene">the list of objects in the current scene</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><span class="pn prev disabled"></span><a class="pn next" href="ss-2.html"><small>Next</small><span>1. Player fire</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player health · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-6" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6" class="current" aria-current="page"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>5</b></span>
+    <h1>Player health</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-add-a-health-bar">Add a health bar</a></li><li><a href="#s-coding-across-scripts">Coding across scripts</a></li><li><a href="#s-health-text">Health text</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k138-i001.gif" alt="A health bar under the player and &quot;Health: 10&quot; at the top of the screen" loading="lazy"><figcaption>A health bar under the player and "Health: 10" at the top of the screen</figcaption></figure></div></div><details class="sec" id="s-add-a-health-bar"><summary><h2>Add a health bar</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Right-click the Player: <strong>UI → Slider</strong>. Rename it <strong>Healthbar</strong>.</li><li>Delete its <strong>Handle Slide Area</strong>.</li><li>In the <strong>Canvas</strong>, set <strong>Render Mode</strong> to <strong>World Space</strong>, then right-click the Rect Transform and choose <strong>Reset</strong>. Resize and move the slider under the player.</li><li>In the Healthbar: untick <strong>Interactable</strong>, and set <strong>Max Value</strong> to the player's maximum health. Drag the <strong>Value</strong> slider to see how it changes.</li><li>Set Value to the max, then use the Rect Tool to stretch the <strong>Fill</strong> to fill the bar. Give the Fill a colour.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k138-i005.png" alt="An orange health bar under the ship" loading="lazy"><figcaption>An orange health bar under the ship</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-coding-across-scripts"><summary><h2>Coding across scripts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>As games get bigger, scripts need to talk to each other:</p>
+<div class="table-wrap"><table><thead><tr><th>What we need</th><th>Object</th><th>Script</th></tr></thead><tbody><tr><td>store the player's health</td><td>GameController (an empty object)</td><td>ManageVariables</td></tr><tr><td>lower the health when a laser hits the player</td><td>the laser</td><td>LaserCollision</td></tr><tr><td>update the health bar</td><td>Healthbar</td><td>UpdateHealthBar</td></tr></tbody></table></div>
+<p><strong>1. Store the health.</strong> Create an empty object called <strong>GameController</strong> with a script <strong>ManageVariables</strong>:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ManageVariables.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class ManageVariables : MonoBehaviour
+{
+    public int playerHealth = 10;   // start at the max; public so other scripts can use it
+}</code></pre></div>
+<p><strong>2. Update the bar.</strong> Add a script <strong>UpdateHealthBar</strong> to the Healthbar. To use another script, the variable's type is the script's name. We find the object it's on, then get the component:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>UpdateHealthBar.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using UnityEngine.UI;
+
+public class UpdateHealthBar : MonoBehaviour
+{
+    public Slider slider;
+    ManageVariables manageVariables;
+
+    void Start()
+    {
+        GameObject manageVariablesObject = GameObject.Find(&quot;GameController&quot;);
+        manageVariables = manageVariablesObject.GetComponent&lt;ManageVariables&gt;();
+    }
+
+    public void ChangeHealthBar()
+    {
+        slider.value = manageVariables.playerHealth;
+    }
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>using UnityEngine.UI;</code></td><td>imports UI code, e.g. <code>Slider</code></td></tr><tr><td><code>ManageVariables manageVariables;</code></td><td>a variable that refers to a ManageVariables script</td></tr><tr><td><code>GameObject.Find("Name")</code></td><td>finds the game object with that name</td></tr><tr><td><code>public void ChangeHealthBar()</code></td><td>a new function that other scripts can call</td></tr><tr><td><code>slider.value</code></td><td>the slider's current value</td></tr><tr><td><code>manageVariables.playerHealth</code></td><td>the playerHealth variable in the ManageVariables script</td></tr></tbody></table></div>
+<p><strong>3. Lose health on a hit.</strong> In <strong>LaserCollision</strong>, get both scripts in <code>Start()</code>, and inside the existing if statement do different things for the Player and Enemies. The full script:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>LaserCollision.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class LaserCollision : MonoBehaviour
+{
+    public string tagName;
+    public GameObject particleSystemPrefab;
+    AudioSource audioSource;
+    ManageVariables manageVariables;
+    UpdateHealthBar updateHealthBar;
+
+    void Start()
+    {
+        audioSource = GetComponent&lt;AudioSource&gt;();
+
+        GameObject manageVariablesObject = GameObject.Find(&quot;GameController&quot;);
+        manageVariables = manageVariablesObject.GetComponent&lt;ManageVariables&gt;();
+
+        GameObject updateHealthBarObject = GameObject.Find(&quot;Healthbar&quot;);
+        updateHealthBar = updateHealthBarObject.GetComponent&lt;UpdateHealthBar&gt;();
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == tagName)
+        {
+            GameObject particleSystemObj = Instantiate(particleSystemPrefab, transform.position, transform.rotation);
+            ParticleSystem particleSystem = particleSystemObj.GetComponent&lt;ParticleSystem&gt;();
+            particleSystem.Play();
+            AudioSource.PlayClipAtPoint(audioSource.clip, transform.position);
+
+            if (tagName == &quot;Player&quot;)
+            {
+                // Decrease player health
+                manageVariables.playerHealth -= 5;
+                updateHealthBar.ChangeHealthBar();
+                if (manageVariables.playerHealth &lt;= 0)
+                {
+                    // Destroy the Player
+                    Destroy(collision.gameObject);
+                }
+                // Destroy the laser
+                Destroy(gameObject);
+            }
+            else if (tagName == &quot;Enemy&quot;)
+            {
+                // Destroy both objects
+                Destroy(collision.gameObject);
+                Destroy(gameObject);
+            }
+        }
+    }
+}</code></pre></div>
+<p>You could organise this differently, e.g. only play the particle effect when a ship is destroyed, or use a different effect for smaller hits.</p>
+</div></details>
+<details class="sec" id="s-health-text"><summary><h2>Health text</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Right-click in the Hierarchy: <strong>UI → Canvas</strong>, with Render Mode <strong>World Space</strong>.</li><li>Right-click the Canvas: <strong>UI → Text - TextMeshPro</strong> (click <strong>Import TMP Essentials</strong> if asked). Rename it <strong>HealthText</strong>.</li><li>Add a script <strong>ManageHealthText</strong> to it:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>ManageHealthText.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class ManageHealthText : MonoBehaviour
+{
+    public TextMeshProUGUI healthText;
+    ManageVariables manageVariables;
+
+    void Start()
+    {
+        GameObject manageVariablesObject = GameObject.Find(&quot;GameController&quot;);
+        manageVariables = manageVariablesObject.GetComponent&lt;ManageVariables&gt;();
+    }
+
+    void Update()
+    {
+        healthText.text = &quot;Current health: &quot; + manageVariables.playerHealth.ToString();
+    }
+}</code></pre></div>
+<p>Set <strong>Health Text</strong> in Unity before testing!</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>using TMPro;</code></td><td>imports TextMeshPro code</td></tr><tr><td><code>healthText.text</code></td><td>the words shown by the text object</td></tr><tr><td><code>.ToString()</code></td><td>converts a value into a string</td></tr></tbody></table></div>
+<div class="q q-fill" id="ss-6-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To use the ManageVariables script on the GameController from another script, first use `GameObject.<input class="blank" type="text" id="ss-6-q1-b0" data-answer="[&quot;=Find&quot;]" style="width:7ch" autocomplete="off" spellcheck="false" aria-label="blank">("GameController")<code> to get the object, then </code>.<input class="blank" type="text" id="ss-6-q1-b1" data-answer="[&quot;=GetComponent&quot;]" style="width:15ch" autocomplete="off" spellcheck="false" aria-label="blank">&lt;ManageVariables&gt;()` to get the script.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="ss-6-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why is <code>ChangeHealthBar()</code> written as <code>public void</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ss-6-q2" value="0"><span>so it runs every frame</span></label>
+<label class="opt"><input type="radio" name="ss-6-q2" value="1"><span>so other scripts, like LaserCollision, can call it</span></label>
+<label class="opt"><input type="radio" name="ss-6-q2" value="2"><span>so it returns a number</span></label>
+<label class="opt"><input type="radio" name="ss-6-q2" value="3"><span>so it appears in the Hierarchy</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ss-6-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 5: making money</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k130-i001.gif" alt="The game with &quot;Health: 10&quot; and &quot;Money: 0&quot; at the top" loading="lazy"><figcaption>The game with "Health: 10" and "Money: 0" at the top</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Move the BackgroundSounds script from the Background to the GameController.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>The player gets money when they hit an enemy.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Show the money on screen, in a new text object in the same Canvas as the health text.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Use only <strong>one</strong> new script (on the MoneyText object); build everything else into existing scripts such as ManageVariables and LaserCollision.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// ManageVariables: add
+public int playerMoney = 0;
+
+// LaserCollision: in the Enemy branch, before destroying both objects
+manageVariables.playerMoney += 10;
+
+// ManageMoneyText.cs (on the MoneyText object), like ManageHealthText:
+void Update()
+{
+    moneyText.text = &quot;Money: &quot; + manageVariables.playerMoney.ToString();
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-5.html"><small>Previous</small><span>4. Scrolling background</span></a><a class="pn next" href="ss-7.html"><small>Next</small><span>6. Waypoints and enemy waves</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

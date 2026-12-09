@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangman and quiz · Games &amp; Data Structures · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsg-4" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Games &amp; Data Structures</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>Games &amp; Data Structures</summary><ol>
+<li><a href="jsg-1.html" data-p="jsg-1"><span class="nav-num">6</span>Random numbers and user input</a></li>
+<li><a href="jsg-2.html" data-p="jsg-2"><span class="nav-num">7</span>While loops</a></li>
+<li><a href="jsg-3.html" data-p="jsg-3"><span class="nav-num">8</span>Nested arrays and objects</a></li>
+<li><a href="jsg-4.html" data-p="jsg-4" class="current" aria-current="page"><span class="nav-num">9</span>Hangman and quiz</a></li>
+<li><a href="jsg-5.html" data-p="jsg-5"><span class="nav-num">P1</span>Project 1: Text-scenario game</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Games &amp; Data Structures</div>
+    <span class="ch-num">Chapter <b>9</b></span>
+    <h1>Hangman and quiz</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  
+  <article class="chapter">
+<div class="chapter-intro"><p>Two bigger games that bring everything together. Remember: <code>console.log()</code> output may not show while a <code>prompt()</code> is waiting, so show information <em>inside</em> the prompt text. Use a template literal (backticks) or <code>\n</code> for new lines.</p>
+<div class="task" id="jsg-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 10: Hangman</span><span class="task-count" data-total="8"></span></div><div class="task-body"><p><strong>a. One guess.</strong> Make a function called <code>hangman</code> with no parameters. At the start:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Define an array of words, and pick a random one as <code>answer</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Make an array of underscores called <code>display</code>, one for each letter, to show the player what they have found so far, e.g. <code>_ _ t _ t _</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Make a variable for how many wrong guesses the player has left.</span></label><p>When the player guesses:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Use <code>prompt()</code> to ask for a letter, showing the display (join the array into a string) and the wrong guesses left.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Accept upper or lower case letters.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>If the guess is in the word, update the matching places in <code>display</code>. If not, take one off the wrong guesses left.</span></label><p><strong>b. Keep guessing.</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Add a while loop so the player keeps guessing until they make 10 wrong guesses or find the word.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span><strong>Extension:</strong> let the player guess the whole word at once.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function hangman() {
+    let words = [&quot;potato&quot;, &quot;javascript&quot;, &quot;tram&quot;, &quot;elephant&quot;, &quot;keyboard&quot;];
+    let answer = words[Math.floor(Math.random() * words.length)];
+    let display = [];
+    for (let i = 0; i &lt; answer.length; i++) {
+        display.push(&quot;_&quot;);
+    }
+    let wrongLeft = 10;
+
+    while (wrongLeft &gt; 0 &amp;&amp; display.includes(&quot;_&quot;)) {
+        let guess = prompt(`${display.join(&quot; &quot;)}\nWrong guesses left: ${wrongLeft}\nGuess a letter (or the whole word):`);
+        if (guess === null) {
+            return;   // the player pressed Cancel
+        }
+        guess = guess.toLowerCase();
+        if (guess === answer) {
+            display = answer.split(&quot;&quot;);
+        } else if (guess.length === 1 &amp;&amp; answer.includes(guess)) {
+            for (let i = 0; i &lt; answer.length; i++) {
+                if (answer[i] === guess) {
+                    display[i] = guess;
+                }
+            }
+        } else {
+            wrongLeft--;
+        }
+    }
+
+    if (display.includes(&quot;_&quot;)) {
+        alert(&quot;Out of guesses! The word was &quot; + answer);
+    } else {
+        alert(&quot;You win! The word was &quot; + answer);
+    }
+}
+
+hangman();</code></pre></div></div></details></div>
+<div class="task" id="jsg-4-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 11: Quiz</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p>Write a function called <code>quiz</code> that asks the player 4 multiple choice questions with <code>prompt()</code>. For example:</p>
+<p><strong>Question 1: What is the capital of Indonesia?</strong> A: Jakarta, B: Manila, C: Denpasar, D: Kuala Lumpur</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Each question has 4 options and 1 correct answer, on any topic you like.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Choose good data structures (arrays, objects, or both) to store the questions and answers.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Tell the player their score at the end.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>Extension:</strong> show the options in a random order.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>An array of question objects keeps each question's text, options and answer together, so one loop can ask them all:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let questions = [
+    { text: &quot;What is the capital of Indonesia?&quot;, options: [&quot;Jakarta&quot;, &quot;Manila&quot;, &quot;Denpasar&quot;, &quot;Kuala Lumpur&quot;], answer: &quot;Jakarta&quot; },
+    { text: &quot;Which keyword declares a variable?&quot;, options: [&quot;var-iable&quot;, &quot;let&quot;, &quot;function&quot;, &quot;return&quot;], answer: &quot;let&quot; },
+    { text: &quot;What does === check?&quot;, options: [&quot;assignment&quot;, &quot;greater than&quot;, &quot;equality&quot;, &quot;or&quot;], answer: &quot;equality&quot; },
+    { text: &quot;How many sides does a hexagon have?&quot;, options: [&quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;], answer: &quot;6&quot; }
+];
+
+function shuffle(list) {
+    let copy = list.slice();
+    for (let i = copy.length - 1; i &gt; 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        let temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+    }
+    return copy;
+}
+
+function quiz() {
+    let letters = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;];
+    let score = 0;
+    for (let q of questions) {
+        let options = shuffle(q.options);
+        let text = q.text;
+        for (let i = 0; i &lt; options.length; i++) {
+            text += `\n${letters[i]}: ${options[i]}`;
+        }
+        let reply = (prompt(text) || &quot;&quot;).toUpperCase();
+        let picked = options[letters.indexOf(reply)];
+        if (picked === q.answer) {
+            score++;
+        }
+    }
+    alert(`You scored ${score} out of ${questions.length}`);
+}
+
+quiz();</code></pre></div></div></details></div></div>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsg-3.html"><small>Previous</small><span>8. Nested arrays and objects</span></a><a class="pn next" href="jsg-5.html"><small>Next</small><span>P1. Project 1: Text-scenario game</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

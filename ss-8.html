@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrades and Game Over · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-8" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8" class="current" aria-current="page"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>7</b></span>
+    <h1>Upgrades and Game Over</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-create-an-upgrade">Create an upgrade</a></li><li><a href="#s-a-game-over-scene">A Game Over scene</a></li><li><a href="#s-better-collisions-with-layers">Better collisions with layers</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k140-i001.gif" alt="A health capsule drifting down towards the player" loading="lazy"><figcaption>A health capsule drifting down towards the player</figcaption></figure></div></div><details class="sec" id="s-create-an-upgrade"><summary><h2>Create an upgrade</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A simple health upgrade, which you'll improve in the exercise:</p>
+<ul><li>Create a 2D sprite, rename it, and give it an image from <strong>Power-ups</strong> in the space assets. Move and resize it.</li><li>Add a <strong>Box Collider 2D</strong>, and tag it <strong>HealthUpgrade</strong>.</li></ul>
+<p>Add a script <strong>UpgradeCollision</strong> to the Player. It needs ManageVariables and UpdateHealthBar (set up in <code>Start()</code> like before), plus:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>private void OnCollisionEnter2D(Collision2D collision)
+{
+    if (collision.gameObject.tag == &quot;HealthUpgrade&quot;)
+    {
+        manageVariables.playerHealth += 5;
+        updateHealthBar.ChangeHealthBar();
+        Destroy(collision.gameObject);
+    }
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-a-game-over-scene"><summary><h2>A Game Over scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>In the <strong>Scenes</strong> folder, create a new scene called <strong>GameOver</strong>. Make a prefab of the Background so you can reuse it there.</li><li>In the GameOver scene, add a TextMeshPro text (Canvas Render Mode <strong>World Space</strong>, Rect Transform reset), and position it.</li><li>Add a <strong>GameController</strong> object with a script <strong>ResetGame</strong>:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>ResetGame.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class ResetGame : MonoBehaviour
+{
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SceneManager.LoadScene(&quot;MainGame&quot;);   // the name of your game scene
+        }
+    }
+}</code></pre></div>
+<p>(You may want to rename SampleScene to something like MainGame.)</p>
+<ul><li>Open <strong>File → Build Settings</strong> (Build Profiles in Unity 6), click <strong>Add Open Scenes</strong>, and make sure both scenes are in the list.</li><li>In <strong>LaserCollision</strong>, add <code>using UnityEngine.SceneManagement;</code> and, where the player is destroyed, add <code>SceneManager.LoadScene("GameOver");</code>.</li></ul>
+</div></details>
+<details class="sec" id="s-better-collisions-with-layers"><summary><h2>Better collisions with layers</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Now there are lots of objects, some collisions shouldn't happen, e.g. between enemies and upgrades.</p>
+<ul><li>Open <strong>Edit → Project Settings → Tags and Layers</strong>. Under <strong>Layers</strong>, add layers such as Player, Enemy, Upgrades and Laser.</li><li>Open <strong>Physics 2D</strong> and scroll to the <strong>Layer Collision Matrix</strong>. Untick pairs of layers that shouldn't collide.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k140-i008.png" alt="The Layer Collision Matrix with some boxes unticked" loading="lazy"><figcaption>The Layer Collision Matrix with some boxes unticked</figcaption></figure></div>
+<ul><li>Give every object the correct layer.</li></ul>
+<div class="q q-mcq" id="ss-8-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which line loads a scene called GameOver?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ss-8-q1" value="0"><span><code>LoadScene.GameOver();</code></span></label>
+<label class="opt"><input type="radio" name="ss-8-q1" value="1"><span><code>SceneManager.LoadScene("GameOver");</code></span></label>
+<label class="opt"><input type="radio" name="ss-8-q1" value="2"><span><code>Instantiate("GameOver");</code></span></label>
+<label class="opt"><input type="radio" name="ss-8-q1" value="3"><span><code>GameObject.Find("GameOver");</code></span></label>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>It also needs <code>using UnityEngine.SceneManagement;</code> at the top of the script, and the scene must be in the Build Settings list.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ss-8-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 7: polish your game</span><span class="task-count" data-total="8"></span></div><div class="task-body"><p>Improve the upgrades:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>create different types of upgrade;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>decide how and when they enter the game, e.g. from the start, when an enemy is destroyed, or after a random time;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>give them movement, or make them pulse by changing their scale.</span></label><p>Then add a few features to make the game feel complete, for example:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>improve or add enemy waves;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>a title scene to start the game;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>a shop that uses the player's money;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>different levels using the different backgrounds, each with a different style of play;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>player movement that lets the ship rotate.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-7.html"><small>Previous</small><span>6. Waypoints and enemy waves</span></a><a class="pn next" href="sns-1.html"><small>Next · Scythe &amp; Shield</small><span>1. Player movement and animations</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

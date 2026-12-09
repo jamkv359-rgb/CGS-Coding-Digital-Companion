@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 1: Text-scenario game · Games &amp; Data Structures · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsg-5" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Games &amp; Data Structures</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>Games &amp; Data Structures</summary><ol>
+<li><a href="jsg-1.html" data-p="jsg-1"><span class="nav-num">6</span>Random numbers and user input</a></li>
+<li><a href="jsg-2.html" data-p="jsg-2"><span class="nav-num">7</span>While loops</a></li>
+<li><a href="jsg-3.html" data-p="jsg-3"><span class="nav-num">8</span>Nested arrays and objects</a></li>
+<li><a href="jsg-4.html" data-p="jsg-4"><span class="nav-num">9</span>Hangman and quiz</a></li>
+<li><a href="jsg-5.html" data-p="jsg-5" class="current" aria-current="page"><span class="nav-num">P1</span>Project 1: Text-scenario game</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Games &amp; Data Structures</div>
+    <span class="ch-num">Chapter <b>P1</b></span>
+    <h1>Project 1: Text-scenario game</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-getting-started">Getting started</a></li><li><a href="#s-playing-the-game">Playing the game</a></li><li><a href="#s-making-it-more-complicated">Making it more complicated</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>&gt; "Welcome, Captain, to the Stargazer. You are the captain and only passenger. Hopefully we have a pleasant journey to Alpha Centauri (20 light years away)."</p>
+<p>Make a text-based game in JavaScript: a very simple RPG or adventure game.</p></div><details class="sec" id="s-getting-started"><summary><h2>Getting started</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Set up a <strong>scenario</strong>, e.g. a wagon on a frontier trail, a character living in their house, or a spaceship travelling through space.</li><li>Give the player a specific, measurable <strong>goal</strong>, e.g. "reach the town 10 km away", "find the hidden treasure" or "get your dream job".</li><li>Decide on some <strong>resources</strong> to track, e.g. health, money, tiredness, or pieces of equipment.</li><li>Use <code>alert("Message");</code> to give the player information without them having to type.</li></ul>
+<p>A good game makes it hard to reach the goal while managing the different resources.</p>
+</div></details>
+<details class="sec" id="s-playing-the-game"><summary><h2>Playing the game</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The game runs in a <strong>while loop</strong>; each time round the loop is a <strong>turn</strong>. Each turn:</p>
+<ul><li>random events happen that change the player's resources, e.g. "You got sick, lose 20 health points";</li><li>the player chooses an action from a set of options (1, 2, 3 ...).</li></ul>
+</div></details>
+<details class="sec" id="s-making-it-more-complicated"><summary><h2>Making it more complicated</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Get a basic version working <strong>first</strong>, then expand it. Ideas:</p>
+<ul><li>more actions for the player, and more events that can happen to them;</li><li>actions that need certain resources or items;</li><li>a shop where players spend money on resources.</li></ul>
+<p>Get other students to play your game and tell you whether it is fun, and easy to play and understand.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>A tiny starting point</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function stargazer() {
+    let fuel = 100;
+    let health = 100;
+    let distance = 0;   // light years travelled
+    alert(&quot;Welcome, Captain, to the Stargazer. Reach Alpha Centauri, 20 light years away!&quot;);
+
+    while (distance &lt; 20 &amp;&amp; fuel &gt; 0 &amp;&amp; health &gt; 0) {
+        // a random event
+        let event = Math.random();
+        if (event &lt; 0.25) {
+            alert(&quot;Asteroid strike! You lose 15 health.&quot;);
+            health -= 15;
+        } else if (event &lt; 0.4) {
+            alert(&quot;You find a fuel cell. +20 fuel.&quot;);
+            fuel += 20;
+        }
+        // the player&#x27;s choice
+        let choice = prompt(`Distance: ${distance}/20  Fuel: ${fuel}  Health: ${health}\n1: Full speed (3 ly, -25 fuel)\n2: Cruise (1 ly, -10 fuel)\n3: Repair (+20 health, -5 fuel)`);
+        if (choice === &quot;1&quot;) {
+            distance += 3; fuel -= 25;
+        } else if (choice === &quot;2&quot;) {
+            distance += 1; fuel -= 10;
+        } else if (choice === &quot;3&quot;) {
+            health = Math.min(100, health + 20); fuel -= 5;
+        } else if (choice === null) {
+            return;
+        }
+    }
+    if (distance &gt;= 20) {
+        alert(&quot;You made it to Alpha Centauri!&quot;);
+    } else {
+        alert(&quot;Your journey is over. Game over!&quot;);
+    }
+}
+stargazer();</code></pre></div>
+<div class="task" id="jsg-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Marking criteria (28 marks)</span><span class="task-count" data-total="16"></span></div><div class="task-body"><p><strong>Game design</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>The game gives a clear introduction and instructions (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>The game has a clear objective (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>The game has an interesting scenario (1)</span></label><p><strong>Gameplay</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>The game is written inside a function (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>The game sets up at least 3 resources, e.g. health, money (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>The game runs as a set of turns, managed by a while loop (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Each turn, one of at least 4 things happens at random, affecting the resources (4)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>The player is given a choice in how to respond (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>The game ends when certain conditions are met or failed, e.g. out of health or objective reached (1)</span></label><p><strong>Code quality</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>The code doesn't throw errors when run (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>Appropriate lines end with semicolons, and all brackets match (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span>Appropriate data structures are used where needed, e.g. array, object (2)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="13"><span>The code has comments explaining how it works (2)</span></label><p><strong>Other</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="14"><span>One resource can only have values in a certain range (e.g. health 0 to 100), and the game checks and enforces this (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="15"><span>At least one action needs a certain amount of a resource (e.g. 1 spare part, or $100), and the game checks and enforces this (1)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="16"><span>Extra features that add complexity to the code and the game (up to 6)</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsg-4.html"><small>Previous</small><span>9. Hangman and quiz</span></a><a class="pn next" href="jsw-1.html"><small>Next · JavaScript &amp; the Web</small><span>9. Reading HTML and CSS</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

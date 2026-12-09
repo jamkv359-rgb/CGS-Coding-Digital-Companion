@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension exercises · JavaScript Foundations · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js10-8" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript Foundations</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript Foundations</summary><ol>
+<li><a href="js10-1.html" data-p="js10-1"><span class="nav-num">1.1</span>Recap: variables and if statements</a></li>
+<li><a href="js10-2.html" data-p="js10-2"><span class="nav-num">1.3</span>Functions</a></li>
+<li><a href="js10-3.html" data-p="js10-3"><span class="nav-num">1</span>Functions with input and output</a></li>
+<li><a href="js10-4.html" data-p="js10-4"><span class="nav-num">2</span>Strings</a></li>
+<li><a href="js10-5.html" data-p="js10-5"><span class="nav-num">3</span>Arrays</a></li>
+<li><a href="js10-6.html" data-p="js10-6"><span class="nav-num">4</span>For loops</a></li>
+<li><a href="js10-7.html" data-p="js10-7"><span class="nav-num">5</span>Objects</a></li>
+<li><a href="js10-8.html" data-p="js10-8" class="current" aria-current="page"><span class="nav-num">X1</span>Extension exercises</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript Foundations</div>
+    <span class="ch-num">Chapter <b>X1</b></span>
+    <h1>Extension exercises</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (1 sections)</summary><ol><li><a href="#s-local-storage">Local storage</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Some of these work best with <strong>persistent storage</strong>: data that is kept between runs of your program.</p></div><details class="sec" id="s-local-storage"><summary><h2>Local storage</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>localStorage</code> keeps data in the browser, even after the page is closed. It works like an object: each <strong>key</strong> is paired with a <strong>value</strong> (always stored as a string).</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>localStorage.setItem(&#x27;favColour&#x27;, &#x27;teal&#x27;);          // set or change a value
+let colour = localStorage.getItem(&#x27;favColour&#x27;);     // read a value
+console.log(colour);
+
+localStorage.removeItem(&#x27;favColour&#x27;);               // remove one key
+console.log(localStorage.getItem(&#x27;favColour&#x27;));     // null
+// localStorage.clear();  // removes ALL keys - careful!</code></pre></div>
+<p>To store an array or object, turn it into a string with <code>JSON.stringify()</code> and back with <code>JSON.parse()</code>:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let tasks = [&quot;Maths sheet&quot;, &quot;Read ch. 4&quot;];
+localStorage.setItem(&#x27;tasks&#x27;, JSON.stringify(tasks));
+let loaded = JSON.parse(localStorage.getItem(&#x27;tasks&#x27;));
+console.log(loaded[1]);</code></pre></div>
+<aside class="callout callout-tip"><div class="callout-title">This website uses it too</div><p>Your answers and ticked steps on this site are saved with <code>localStorage</code>.</p></aside>
+<div class="task" id="js10-8-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Homework tracker (basic)</span><span class="task-count" data-total="6"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Save a piece of homework and link it to a subject.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>List all current homework, organised by subject.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Think about how to structure your functions and data so code is reused.</span></label><p>Ideas to extend it:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Give each task an estimated time; show the total time for all tasks, or for one subject.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Add a due date (typed in, or using <code>Date()</code>); list the tasks due on a day, or this week.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Suggest a homework plan for the week based on tasks and estimated times (a harder algorithm).</span></label></div></div>
+<div class="task" id="js10-8-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Spell checker (advanced)</span><span class="task-count" data-total="2"></span></div><div class="task-body"><p>Given a misspelt word, output the most likely correct word, e.g. input <code>Computar</code>, output <code>Computer</code>.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Start by comparing letters in the same positions between the typo and each word in a dictionary array, and make a short list of similar words.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>For more accuracy, research and implement <strong>edit distance</strong>, which also counts added or removed letters.</span></label></div></div>
+<div class="task" id="js10-8-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Predictive text (basic)</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Suggest up to five words the user might be typing, based on the letters typed so far.</span></label></div></div>
+<div class="task" id="js10-8-t4"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Wordle-style game</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a word-guessing game like Wordle (or a variant such as guessing countries or prime numbers). Make it look good!</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-7.html"><small>Previous</small><span>5. Objects</span></a><a class="pn next" href="jsg-1.html"><small>Next · Games &amp; Data Structures</small><span>6. Random numbers and user input</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

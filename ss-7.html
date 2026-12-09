@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waypoints and enemy waves · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-7" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7" class="current" aria-current="page"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>6</b></span>
+    <h1>Waypoints and enemy waves</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-make-a-path-of-waypoints">Make a path of waypoints</a></li><li><a href="#s-spawn-the-enemies">Spawn the enemies</a></li><li><a href="#s-move-the-enemies-along-the-path">Move the enemies along the path</a></li><li><a href="#s-fire-at-random-times">Fire at random times</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k139-i001.gif" alt="Enemies flying in along a curving path" loading="lazy"><figcaption>Enemies flying in along a curving path</figcaption></figure></div></div><details class="sec" id="s-make-a-path-of-waypoints"><summary><h2>Make a path of waypoints</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Waypoints are points that enemies fly between, to make a path. Later, we'll make several waves with different paths.</p>
+<ul><li>Create an empty object called <strong>SidewaysWave Point (1)</strong>. In the Inspector, click the cube icon to give it a symbol, so you can see it in the Scene (it won't show in the game).</li><li>Duplicate it to make 5 points (the number in brackets goes up automatically), and move them to make a path, inside the boundaries.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:280px"><img src="img/ss/k139-i003.png" alt="Five diamond-shaped waypoint icons scattered across the scene" loading="lazy"><figcaption>Five diamond-shaped waypoint icons scattered across the scene</figcaption></figure></div>
+<ul><li>Make a folder in the Project window called <strong>SidewaysWave</strong>, and drag all the points into it to make them prefabs.</li></ul>
+</div></details>
+<details class="sec" id="s-spawn-the-enemies"><summary><h2>Spawn the enemies</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a script <strong>EnemySpawner</strong> to the GameController:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>EnemySpawner.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class EnemySpawner : MonoBehaviour
+{
+    public GameObject enemyPrefab;
+    EnemyMovement currentEnemy;
+    Vector3 startingWaypoint;
+
+    float spawnInterval = 1f;
+    int enemiesPerWave = 5;
+    int enemyCount = 0;
+    float spawnTimer;
+
+    void Start()
+    {
+        spawnTimer = spawnInterval;
+    }
+
+    void Update()
+    {
+        if (enemyCount &lt; enemiesPerWave)
+        {
+            spawnTimer -= Time.deltaTime;   // countdown timer for the next enemy
+
+            if (spawnTimer &lt;= 0f)
+            {
+                // Get the starting position for the current enemy
+                currentEnemy = enemyPrefab.GetComponent&lt;EnemyMovement&gt;();
+                startingWaypoint = currentEnemy.waypoints[0].position;
+
+                // Make a new enemy, then reset the timer and increase enemyCount
+                Instantiate(enemyPrefab, startingWaypoint, transform.rotation);
+                spawnTimer = spawnInterval;
+                enemyCount++;
+            }
+        }
+    }
+}</code></pre></div>
+<p>Each frame, the timer counts down. When it reaches 0, we find where the path starts, create an enemy there, reset the timer and count the enemy, until the wave has enough enemies.</p>
+</div></details>
+<details class="sec" id="s-move-the-enemies-along-the-path"><summary><h2>Move the enemies along the path</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Remove BaseMovement from the Enemy prefab (enemies need their own movement now) and add a script <strong>EnemyMovement</strong>:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>EnemyMovement.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections.Generic;
+using UnityEngine;
+
+public class EnemyMovement : MonoBehaviour
+{
+    public List&lt;Transform&gt; waypoints;
+    public float movementSpeed = 2f;
+
+    int currentWaypointIndex = 0;
+    float arrivalDistance = 0.3f;
+
+    void Update()
+    {
+        Transform currentWaypoint = waypoints[currentWaypointIndex];
+        Vector3 targetPosition = currentWaypoint.position;
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, movementSpeed * Time.deltaTime);
+
+        if (Vector3.Distance(transform.position, targetPosition) &lt;= arrivalDistance)
+        {
+            currentWaypointIndex++;
+            if (currentWaypointIndex &gt;= waypoints.Count)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Vector3.MoveTowards(from, to, step)</code></td><td>moves from one position towards another, by at most <code>step</code></td></tr><tr><td><code>Vector3.Distance(a, b)</code></td><td>the distance between two positions</td></tr><tr><td><code>waypoints.Count</code></td><td>how many items are in the list</td></tr></tbody></table></div>
+<p>Back in Unity: delete the enemies already in the scene, set <strong>Enemy Prefab</strong> in EnemySpawner, and drag all the waypoints into the Enemy prefab's <strong>Waypoints</strong> list.</p>
+</div></details>
+<details class="sec" id="s-fire-at-random-times"><summary><h2>Fire at random times</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The enemies all fire at the start. Update <strong>EnemySpawnLaser</strong> so each one waits a random time first:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>EnemySpawnLaser.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class EnemySpawnLaser : MonoBehaviour
+{
+    public GameObject laser;
+    AudioSource audioSource;
+    public AudioClip fireSoundEnemy;
+
+    float countdownTimer = 0f;
+    bool fired = false;
+
+    void Start()
+    {
+        countdownTimer = Random.Range(0f, 3f);
+    }
+
+    void Update()
+    {
+        countdownTimer -= Time.deltaTime;
+        if (countdownTimer &lt; 0 &amp;&amp; fired == false)
+        {
+            GameObject laserObject = Instantiate(laser, transform.position, transform.rotation);
+            audioSource = laserObject.GetComponent&lt;AudioSource&gt;();
+            audioSource.PlayOneShot(fireSoundEnemy);
+            fired = true;
+        }
+    }
+}</code></pre></div>
+<p><code>Random.Range(0f, 3f)</code> gives a random float from 0 to 3.</p>
+<div class="q q-fill" id="ss-7-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>Vector3.Distance(transform.position, targetPosition) &lt;= arrivalDistance</code> checks whether the enemy is <select class="blank" id="ss-7-q1-b0" data-answer="[&quot;close enough to&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="close enough to">close enough to</option><option value="far away from">far away from</option><option value="moving away from">moving away from</option></select> the waypoint. Then <code>currentWaypointIndex++</code> makes it head for the <select class="blank" id="ss-7-q1-b1" data-answer="[&quot;next&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="first">first</option><option value="last">last</option><option value="next">next</option></select> waypoint.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ss-7-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 6: additional paths</span><span class="task-count" data-total="12"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k131-i001.gif" alt="Several waves of enemies following different paths" loading="lazy"><figcaption>Several waves of enemies following different paths</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a new set of waypoints, in a new prefab folder.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Duplicate the enemy prefab, change its image, and drag the new waypoints into its EnemyMovement.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>In EnemySpawner (try without looking at the solution!):</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="4"><span>turn <code>enemyPrefab</code> into a <strong>list</strong> of game objects;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="5"><span>add a variable for the current index in the list;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="6"><span>update the code in <code>Update()</code> to use the list;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="7"><span>when a wave is finished, move to the next prefab, reset <code>enemyCount</code>, and loop back to the start at the end of the list.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>In Unity, drag all the enemy prefabs into the list.</span></label><p>Extension:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>adjust the max health, since the game is harder now;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>add more waves with different patterns;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>make lasers that hit enemies get destroyed;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span>make waves with several enemies spawning at once.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>EnemySpawner.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections.Generic;
+using UnityEngine;
+
+public class EnemySpawner : MonoBehaviour
+{
+    public List&lt;GameObject&gt; enemyPrefabs;
+    int currentEnemyIndex = 0;
+    EnemyMovement currentEnemy;
+    Vector3 startingWaypoint;
+
+    float spawnInterval = 1f;
+    int enemiesPerWave = 5;
+    int enemyCount = 0;
+    float spawnTimer;
+
+    void Start()
+    {
+        spawnTimer = spawnInterval;
+    }
+
+    void Update()
+    {
+        if (enemyCount &lt; enemiesPerWave)
+        {
+            spawnTimer -= Time.deltaTime;   // countdown timer for the next enemy
+
+            if (spawnTimer &lt;= 0f)
+            {
+                // Get the starting position for the current enemy
+                currentEnemy = enemyPrefabs[currentEnemyIndex].GetComponent&lt;EnemyMovement&gt;();
+                startingWaypoint = currentEnemy.waypoints[0].position;
+
+                // Make a new enemy, then reset the timer and increase enemyCount
+                Instantiate(enemyPrefabs[currentEnemyIndex], startingWaypoint, transform.rotation);
+                spawnTimer = spawnInterval;
+                enemyCount++;
+            }
+        }
+        else
+        {
+            currentEnemyIndex++;
+            enemyCount = 0;
+            if (currentEnemyIndex &gt;= enemyPrefabs.Count)
+            {
+                currentEnemyIndex = 0;
+            }
+        }
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-6.html"><small>Previous</small><span>5. Player health</span></a><a class="pn next" href="ss-8.html"><small>Next</small><span>7. Upgrades and Game Over</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piezo buzzer · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-3" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3" class="current" aria-current="page"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>3</b></span>
+    <h1>Piezo buzzer</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-the-piezo-buzzer">The piezo buzzer</a></li><li><a href="#s-pitches-h-musical-notes">pitches.h: musical notes</a></li><li><a href="#s-tone-play-a-note">tone(): play a note</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-the-piezo-buzzer"><summary><h2>The piezo buzzer</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A <strong>piezo buzzer</strong> plays buzzing sounds or music. They're used in alarms, toys and musical instruments. Fun fact: they're called <em>piezo</em> buzzers because they contain a <em>piezoelectric</em> material, which vibrates when a voltage is applied, creating sound.</p>
+<div class="fig-single"><figure class="fig" style="max-width:240px"><img src="img/ard/k064-s02_002.png" alt="Two round black piezo buzzers, one showing its two legs" loading="lazy"><figcaption>Two round black piezo buzzers, one showing its two legs</figcaption></figure></div>
+<details class="sub" id="s-connecting-a-buzzer" open><summary><h3>Connecting a buzzer</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Place the buzzer on one side of the breadboard. Connect one leg to a <strong>digital pin</strong>, and the other to <strong>GND</strong>.</p>
+<div class="task" id="ard-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #1</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Connect the piezo buzzer to the breadboard and the Arduino Nano.</span></label></div></div>
+</div></details>
+</div></details>
+<details class="sec" id="s-pitches-h-musical-notes"><summary><h2>pitches.h: musical notes</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>In your sketch, click the <strong>triangle</strong> next to the file tabs and click <strong>Add Tab</strong>.</li><li>Name the tab <code>pitches.h</code>.</li><li>Copy the pitches code your teacher gives you into <code>pitches.h</code>. It defines a name for each note, e.g. <code>NOTE_C5</code>.</li><li>Make sure your sketch has <code>#include "pitches.h"</code> at the top.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/ard/k064-s05_004.png" alt="The sketch&#x27;s tab menu, with Add Tab" loading="lazy"><figcaption>The sketch's tab menu, with Add Tab</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-tone-play-a-note"><summary><h2>tone(): play a note</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>tone(buzzerPin, note, time);</code></pre></div>
+<ul><li><strong>buzzerPin</strong>: the pin the buzzer is connected to;</li><li><strong>note</strong>: the note to play, e.g. <code>NOTE_C5</code>;</li><li><strong>time</strong>: how long to play the note, in milliseconds.</li></ul>
+<p>For example, <code>tone(5, NOTE_C5, 2000);</code> plays the note C5 for 2 seconds on a buzzer plugged into D5.</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>#include &quot;pitches.h&quot;
+
+int buzzerPin = 2; // a variable to store the buzzer&#x27;s pin
+
+void setup() {
+  // Note: pinMode is not required for a piezo buzzer
+}
+
+void loop() {
+  tone(buzzerPin, NOTE_D4, 1000); // play the note D4 for 1 second
+  delay(2000);                    // wait 1 more second after the note plays
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">tone() doesn't wait</div><p><code>tone()</code> starts the note and the program carries on straight away. That's why the delay after it is 2000: 1 second for the note, then 1 second of silence.</p></aside>
+<p>Here is an example with more than one note: the Mario coin sound.</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>#include &quot;pitches.h&quot;
+
+int buzzerPin = 2;
+
+void setup() {
+}
+
+void loop() {
+  tone(buzzerPin, NOTE_B5, 100);
+  delay(110);
+  tone(buzzerPin, NOTE_E6, 600);
+  delay(3000);
+}</code></pre></div>
+<div class="task" id="ard-3-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #2</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create a new sketch named <em>buzzer_example</em>, and add a <code>pitches.h</code> tab.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Write code to make the buzzer play 2 or 3 notes.</span></label></div></div>
+<div class="q q-fill" id="ard-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>tone(3, NOTE_A4, 500);</code> plays the note <input class="blank" type="text" id="ard-3-q1-b0" data-answer="[&quot;=NOTE_A4&quot;]" style="width:10ch" autocomplete="off" spellcheck="false" aria-label="blank"> on pin <input class="blank" type="text" id="ard-3-q1-b1" data-answer="[&quot;3&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> for <input class="blank" type="text" id="ard-3-q1-b2" data-answer="[&quot;500&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"> milliseconds.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-3-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3: Beepy song</span><span class="task-count" data-total="3"></span></div><div class="task-body"><p><strong>Goal:</strong> make a 5 to 10 second song.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a circuit with a buzzer and a button.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>When the button is pressed, play a short (5 to 10 second) song.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Use the note names from <code>pitches.h</code>, e.g. <code>NOTE_C5</code>. Ideas: <em>Für Elise</em>, <em>Take On Me</em>, <em>Never Gonna Give You Up</em>.</span></label></div></div>
+<div class="task" id="ard-3-t4"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Extension: Random sound effects</span><span class="task-count" data-total="3"></span></div><div class="task-body"><p>Apart from music, piezo buzzers make great sound effects: lots of classic arcade games used them because they were cheap and used very little power.<br><strong>Goal:</strong> when a button is pressed, play one of 3 sound effects at random.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add a button to the Arduino and breadboard.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Make 3 different sound effects. It helps to think of 3 things they represent, e.g. a player opening a door in a game: <em>success</em>, <em>locked</em>, <em>fail</em>; or poking a Pikachu: <em>scary</em>, <em>confused</em>, <em>laughing</em>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>When the button is pressed, play one at random. <code>random(min, max)</code> gives a random whole number from min up to (but not including) max, e.g. <code>random(1, 5)</code> gives 1 to 4.</span></label><p>For inspiration, here are the Mario coin and 1-up sounds, using a <code>playTone</code> function that plays a note and then waits:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// coin
+playTone(NOTE_B5, 100);
+playTone(NOTE_E6, 800);
+
+// 1-up
+playTone(NOTE_E6, 125);
+playTone(NOTE_G6, 125);
+playTone(NOTE_E7, 125);
+playTone(NOTE_C7, 125);
+playTone(NOTE_D7, 125);
+playTone(NOTE_G7, 125);</code></pre></div></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to write <code>playTone</code> and pick a random effect (with the button on pin 4 and buzzer on pin 2):</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>#include &quot;pitches.h&quot;
+
+int buzzerPin = 2;
+int buttonPin = 4;
+
+void setup() {
+  pinMode(buttonPin, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(buttonPin) == LOW) {
+    int effect = random(0, 3);   // 0, 1 or 2
+    if (effect == 0) {
+      coinSound();
+    } else if (effect == 1) {
+      oneUpSound();
+    } else {
+      failSound();
+    }
+  }
+  delay(200);
+}
+
+void playTone(int note, int length) {
+  tone(buzzerPin, note, length);
+  delay(length);
+}
+
+void coinSound() {
+  playTone(NOTE_B5, 100);
+  playTone(NOTE_E6, 800);
+}
+
+void oneUpSound() {
+  playTone(NOTE_E6, 125);
+  playTone(NOTE_G6, 125);
+  playTone(NOTE_E7, 125);
+  playTone(NOTE_C7, 125);
+  playTone(NOTE_D7, 125);
+  playTone(NOTE_G7, 125);
+}
+
+void failSound() {
+  playTone(NOTE_C4, 300);
+  playTone(NOTE_B3, 300);
+  playTone(NOTE_AS3, 600);
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ard-2.html"><small>Previous</small><span>2. Add a button</span></a><a class="pn next" href="ard-4.html"><small>Next</small><span>4. The LED strip</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and a button · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-9" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9" class="current" aria-current="page"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>9</b></span>
+    <h1>Functions and a button</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-organising-code-with-functions">Organising code with functions</a></li><li><a href="#s-adding-a-button">Adding a button</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-organising-code-with-functions"><summary><h2>Organising code with functions</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>We used functions in JavaScript. A function groups code so it can be <strong>called by name</strong> whenever we want. This is useful for avoiding repeated code, and organising our code.</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  turnAllLightsOff();
+}
+
+void turnAllLightsOff() {
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::Black;
+  }
+  FastLED.show();
+  delay(100);
+}</code></pre></div>
+<p>Remember: instead of the word <code>function</code>, C++ uses <code>void</code>.</p>
+<div class="task" id="ard-9-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #1</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In a new sketch, write a function <code>turnAllWhite()</code> that makes every LED white.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Write another function <code>turnAllBlack()</code>, and call them both in <code>loop()</code>, with a 1-second delay between them.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  turnAllWhite();
+  delay(1000);
+  turnAllBlack();
+  delay(1000);
+}
+
+void turnAllWhite() {
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::White;
+  }
+  FastLED.show();
+}
+
+void turnAllBlack() {
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::Black;
+  }
+  FastLED.show();
+}</code></pre></div></div></details></div>
+</div></details>
+<details class="sec" id="s-adding-a-button"><summary><h2>Adding a button</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Remember: place the button across the middle of the breadboard, with one leg to a digital pin and the other to GND. Set its pin mode to <code>INPUT_PULLUP</code>, and check <code>if (digitalRead(pin) == LOW)</code> to see if it's pressed, with a short delay at the end of the loop.</p>
+<div class="task" id="ard-9-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #2</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add a button to your circuit, connected to digital pin 2. (Remember <code>pinMode(2, INPUT_PULLUP);</code> in <code>setup()</code>.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>When the button is pressed, call <code>turnAllWhite()</code>. Otherwise, call <code>turnAllBlack()</code>.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  if (digitalRead(2) == LOW) {
+    turnAllWhite();
+  } else {
+    turnAllBlack();
+  }
+  delay(200);
+}
+// plus the turnAllWhite() and turnAllBlack() functions from Do now #1</code></pre></div></div></details></div>
+<div class="q q-mcq" id="ard-9-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why put a pattern in its own function?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ard-9-q1" value="0"><span>Functions make the LEDs brighter.</span></label>
+<label class="opt"><input type="radio" name="ard-9-q1" value="1"><span>You can call the pattern by name whenever you need it, which avoids repeating code and keeps the code organised.</span></label>
+<label class="opt"><input type="radio" name="ard-9-q1" value="2"><span><code>loop()</code> can only hold one line of code.</span></label>
+<label class="opt"><input type="radio" name="ard-9-q1" value="3"><span>C++ doesn't allow for loops inside <code>loop()</code>.</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-9-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 10: Triggering patterns with a button</span><span class="task-count" data-total="5"></span></div><div class="task-body"><p><strong>Pattern 10A: when the button is pressed, blink for 5 seconds</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k072-i001.gif" alt="The whole strip lit red" loading="lazy"><figcaption>The whole strip lit red</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Connect the button to digital pin 2.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>When the button is pressed, make the whole strip blink through 5 different colours, for 1 second each. Put the pattern in a function, and call it from <code>loop()</code>.</span></label><p><strong>Pattern 10B: turn on lights in order for 3 seconds</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/ard/k072-i002.gif" alt="The lights turning on in order" loading="lazy"><figcaption>The lights turning on in order</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>When the button is pressed, turn each light on in order (you can reuse your code from Pattern 6A).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>The pattern must take exactly 3 seconds: work out what the delay should be.</span></label><p><strong>Pattern 10C: blink the whole strip 6 times</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>When the button is pressed, make the strip white for half a second, then black for half a second, and repeat 5 more times, using a <strong>for loop</strong> to repeat it 6 times. (You can use <code>turnAllWhite()</code> and <code>turnAllBlack()</code>.)</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>For 10B, 30 lights in 3 seconds is 3000 ÷ 30 = <strong>100 ms</strong> per light. For 10C:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  if (digitalRead(2) == LOW) {
+    blinkSixTimes();
+  }
+  delay(200);
+}
+
+void blinkSixTimes() {
+  for (int i=0; i&lt;6; i++) {
+    turnAllWhite();
+    delay(500);
+    turnAllBlack();
+    delay(500);
+  }
+}</code></pre></div></div></details></div>
+<div class="task" id="ard-9-t4"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 11: Fading and colour gradients</span><span class="task-count" data-total="8"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:240px"><img src="img/ard/k073-i001.png" alt="An LED strip glowing in a rainbow of colours" loading="lazy"><figcaption>An LED strip glowing in a rainbow of colours</figcaption></figure></div>
+<p><strong>Challenge 11A: blink between 4 RGB colours</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Instead of a <code>CRGB</code> colour name, you can set the amount of red, green and blue yourself, each a whole number from 0 to 255: <code>leds[0].setRGB(0, 0, 255);</code></span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Pick some numbers for R, G and B and see what colour you get (or look up a colour's RGB values). Make all 30 LEDs blink in the same colour, for 4 different colours.</span></label><p><strong>Challenge 11B: fading brightness</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Set the first light to red using <code>.setRGB()</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Write a for loop with a variable called <code>timeStep</code>, going from 0 to 9 (below 10).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Inside the loop, set the light's colour to <code>.setRGB(255-25*timeStep, 0, 0)</code>, then <code>FastLED.show()</code> and a short delay (100). The LED should dim over time.</span></label><p><strong>Challenge 11C: all fading</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Add a new for loop inside the one from 11B, so <strong>all</strong> the lights fade from red to black.</span></label><p><strong>Challenge 11D: a smooth gradient from black to red</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Change the values in <code>.setRGB</code> so the first LED is black, and each LED along the strip has a bit more red, until the last LED is fully red. (It doesn't need to move yet.)</span></label><p><strong>Challenge 11E: from blue to red</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Change the values so the first LED is blue, and each LED along the strip has a bit more red and a bit less blue, until the last LED is fully red.</span></label></div></div>
+<div class="q q-fill" id="ard-9-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Check your understanding: Challenge 11B</span></div>
+<div class="q-prompt"><p>For <code>.setRGB(255-25*timeStep, 0, 0)</code> with <code>timeStep</code> from 0 to 9:</p>
+<div class="table-wrap"><table><thead><tr><th><code>timeStep</code></th><th>0</th><th>1</th><th>2</th><th>5</th><th>9</th></tr></thead><tbody><tr><td><code>25*timeStep</code></td><td><input class="blank" type="text" id="ard-9-q2-b0" data-answer="[&quot;0&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b1" data-answer="[&quot;25&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b2" data-answer="[&quot;50&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b3" data-answer="[&quot;125&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b4" data-answer="[&quot;225&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"></td></tr><tr><td><code>255-25*timeStep</code></td><td><input class="blank" type="text" id="ard-9-q2-b5" data-answer="[&quot;255&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b6" data-answer="[&quot;230&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b7" data-answer="[&quot;205&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b8" data-answer="[&quot;130&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"></td><td><input class="blank" type="text" id="ard-9-q2-b9" data-answer="[&quot;30&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"></td></tr></tbody></table></div>
+<p>With a delay of 100 ms each time, the for loop takes <input class="blank" type="text" id="ard-9-q2-b10" data-answer="[&quot;1&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> second(s) to run.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ard-8.html"><small>Previous</small><span>8. Random numbers</span></a><a class="pn next" href="ard-10.html"><small>Next</small><span>P. Fun project: Electronic light show</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

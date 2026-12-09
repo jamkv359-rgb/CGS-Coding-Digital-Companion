@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timers in JavaScript · JavaScript &amp; the Web · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsw-3" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript &amp; the Web</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript &amp; the Web</summary><ol>
+<li><a href="jsw-1.html" data-p="jsw-1"><span class="nav-num">9</span>Reading HTML and CSS</a></li>
+<li><a href="jsw-2.html" data-p="jsw-2"><span class="nav-num">10</span>Using JavaScript with HTML and CSS</a></li>
+<li><a href="jsw-3.html" data-p="jsw-3" class="current" aria-current="page"><span class="nav-num">12</span>Timers in JavaScript</a></li>
+<li><a href="jsw-4.html" data-p="jsw-4"><span class="nav-num">W</span>Web game exercises</a></li>
+<li><a href="jsw-5.html" data-p="jsw-5"><span class="nav-num">P2</span>Project 2: Pokemon-style battle</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript &amp; the Web</div>
+    <span class="ch-num">Chapter <b>12</b></span>
+    <h1>Timers in JavaScript</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-settimeout-and-setinterval">setTimeout and setInterval</a></li><li><a href="#s-stopping-a-timer-early">Stopping a timer early</a></li><li><a href="#s-bonus-passing-arguments">Bonus: passing arguments</a></li><li><a href="#s-a-countdown-on-a-page">A countdown on a page</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Wouldn't it be good if our code could wait 5 seconds and then do something, or do something every few seconds until we ask it to stop?</p></div><details class="sec" id="s-settimeout-and-setinterval"><summary><h2>setTimeout and setInterval</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Both run a function after a delay. You give them the function and how long to wait, in <strong>milliseconds</strong> (1000 ms = 1 second).</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>setTimeout(someFunction, delay)</code></td><td>runs <strong>once</strong>, after the delay</td></tr><tr><td><code>setInterval(someFunction, delay)</code></td><td>runs <strong>repeatedly</strong>, every delay</td></tr></tbody></table></div>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function sayHi() {
+    console.log(&#x27;Hi!&#x27;);
+}
+
+let sayHiOnce = setTimeout(sayHi, 1000);        // runs sayHi once, 1 s later
+let sayHiOverAndOver = setInterval(sayHi, 500); // runs sayHi every 0.5 s
+
+// stop the interval after 3 seconds
+setTimeout(function () {
+    clearInterval(sayHiOverAndOver);
+    console.log(&#x27;Stopped!&#x27;);
+}, 3000);</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Pass the function, don't call it</div><p>Write <code>setTimeout(sayHi, 1000)</code>, not <code>setTimeout(sayHi(), 1000)</code>. With the brackets, <code>sayHi</code> runs straight away.</p></aside>
+</div></details>
+<details class="sec" id="s-stopping-a-timer-early"><summary><h2>Stopping a timer early</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Storing the timer in a variable lets you cancel it:</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>clearTimeout(variableName);</code></td><td>cancels a timeout</td></tr><tr><td><code>clearInterval(variableName);</code></td><td>cancels an interval</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-bonus-passing-arguments"><summary><h2>Bonus: passing arguments</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>If the function takes parameters, add them after the delay:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function showMsg(text, num) {
+    console.log(text, num);
+}
+setTimeout(showMsg, 2000, &#x27;hello&#x27;, 42);</code></pre></div>
+</div></details>
+<details class="sec" id="s-a-countdown-on-a-page"><summary><h2>A countdown on a page</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1 id=&quot;count&quot;&gt;5&lt;/h1&gt;
+&lt;button id=&quot;start&quot;&gt;Start&lt;/button&gt;
+&lt;script&gt;
+  const countEl = document.querySelector(&quot;#count&quot;);
+  let count = 5;
+  let timer;
+  document.querySelector(&quot;#start&quot;).addEventListener(&quot;click&quot;, function () {
+      clearInterval(timer);          // don&#x27;t start two timers at once
+      count = 5;
+      countEl.textContent = count;
+      timer = setInterval(function () {
+          count--;
+          countEl.textContent = count;
+          if (count === 0) {
+              clearInterval(timer);
+              countEl.textContent = &quot;Lift off!&quot;;
+          }
+      }, 1000);
+  });
+&lt;/script&gt;</code></pre></div>
+<div class="q q-mcq" id="jsw-3-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which code runs <code>update</code> every 2 seconds?</p></div>
+<div class="q-options" data-answer="[3]">
+<label class="opt"><input type="radio" name="jsw-3-q1" value="0"><span><code>setTimeout(update, 2)</code></span></label>
+<label class="opt"><input type="radio" name="jsw-3-q1" value="1"><span><code>setTimeout(update, 2000)</code></span></label>
+<label class="opt"><input type="radio" name="jsw-3-q1" value="2"><span><code>setInterval(update, 2)</code></span></label>
+<label class="opt"><input type="radio" name="jsw-3-q1" value="3"><span><code>setInterval(update, 2000)</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="jsw-3-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To stop <code>let t = setInterval(tick, 100);</code>, call <input class="blank" type="text" id="jsw-3-q2-b0" data-answer="[&quot;=clearInterval&quot;]" style="width:16ch" autocomplete="off" spellcheck="false" aria-label="blank">(t).</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsw-2.html"><small>Previous</small><span>10. Using JavaScript with HTML and CSS</span></a><a class="pn next" href="jsw-4.html"><small>Next</small><span>W. Web game exercises</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

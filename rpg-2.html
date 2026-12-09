@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic spellcasting · RPG Game · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="rpg-2" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>RPG Game</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>RPG Game</summary><ol>
+<li><a href="rpg-1.html" data-p="rpg-1"><span class="nav-num">2.1</span>A village</a></li>
+<li><a href="rpg-2.html" data-p="rpg-2" class="current" aria-current="page"><span class="nav-num">2.2</span>Basic spellcasting</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">RPG Game</div>
+    <span class="ch-num">Chapter <b>2.2</b></span>
+    <h1>Basic spellcasting</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-part-1-an-enemy-character">Part 1: an enemy character</a></li><li><a href="#s-part-2-give-the-player-a-wand">Part 2: give the player a wand</a></li><li><a href="#s-part-3-a-fireball-that-follows-the-enemy">Part 3: a fireball that follows the enemy</a></li><li><a href="#s-part-4-casting-a-fireball-at-an-enemy">Part 4: casting a fireball at an enemy</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/rpg/k019-i001.png" alt="The player facing an eggplant enemy with &quot;HP: 20&quot; floating above it" loading="lazy"><figcaption>The player facing an eggplant enemy with "HP: 20" floating above it</figcaption></figure></div>
+<p>In Tutorial 2.2 and Exercise 2.2, we add a second quest:</p>
+<ul><li>a character in the village asks the player to defend the village from attacking enemies;</li><li>the player can cast spells to damage the enemies, but the enemies hurt the player by touching them.</li></ul></div><details class="sec" id="s-part-1-an-enemy-character"><summary><h2>Part 1: an enemy character</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>First, go to the GameController and <strong>untick</strong> the QuestSystem (QuestControl) script, to switch off the first quest.</p>
+<p>Make an enemy prefab:</p>
+<ul><li>Make an <strong>empty game object</strong> as the parent of all the enemy's parts. If you use prefabs (e.g. an eggplant!), drag them inside it.</li><li>The main body of the enemy must be at X:0 Y:0 Z:0.</li><li>Add a <strong>Rigidbody</strong> so we can push it later, but tick <strong>Is Kinematic</strong> so it doesn't fall over.</li><li>Add floating text above the enemy to show its health points (HP): right-click the enemy in the Hierarchy and choose <strong>3D Object &rarr; Text - TextMeshPro</strong>. This text isn't on the Canvas, so it floats in the world. Position it above the enemy's head, and set the size, text, alignment and colour.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:340px"><img src="img/rpg/k019-i002.png" alt="An eggplant enemy with googly eyes and &quot;HP: 20&quot; above it" loading="lazy"><figcaption>An eggplant enemy with googly eyes and "HP: 20" above it</figcaption></figure></div>
+<p>In Exercise 2.2 we add scripts so the enemy moves and attacks.</p>
+</div></details>
+<details class="sec" id="s-part-2-give-the-player-a-wand"><summary><h2>Part 2: give the player a wand</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:240px"><img src="img/rpg/k019-i006.png" alt="The player character holding a thin wand with one arm stretched out" loading="lazy"><figcaption>The player character holding a thin wand with one arm stretched out</figcaption></figure></div>
+<ul><li>Reposition the player so one arm is stretched out.</li><li>Make a thin cube, or drag a prefab onto the player, so they look like they're holding a wand. There are wands, staffs and sceptres in <strong>PolygonFantasyCharacters &rarr; Prefabs</strong>.</li><li>Create an empty game object called <strong>SpellSpawnPoint</strong> at the tip of the wand: spells come out of here.</li></ul>
+</div></details>
+<details class="sec" id="s-part-3-a-fireball-that-follows-the-enemy"><summary><h2>Part 3: a fireball that follows the enemy</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Make a sphere named <strong>Fireball</strong>, with a new script called <strong>FireballMovement</strong>. (Give it a basic colour for now: we'll add a fire effect later.)</p>
+<ul><li>Make a public GameObject variable called <code>target</code>.</li><li>Like in <em>Enemies that follow you</em>, use <code>transform.LookAt</code> and <code>Vector3.MoveTowards</code> so the fireball looks at and follows the target.</li><li>Leave the <code>target</code> slot blank, and make the Fireball a prefab.</li></ul>
+<div class="task" id="rpg-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do it yourself: FireballMovement</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Write FireballMovement so the fireball turns to face its target and moves towards it.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class FireballMovement : MonoBehaviour
+{
+    public GameObject target;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        transform.LookAt(target.transform);
+        transform.position = Vector3.MoveTowards(transform.position, target.transform.position, .2f);
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+<details class="sec" id="s-part-4-casting-a-fireball-at-an-enemy"><summary><h2>Part 4: casting a fireball at an enemy</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Now change PlayerMove so that clicking an <strong>enemy</strong> fires a fireball at it, instead of walking there.</p>
+<ul><li>Make an <strong>Enemy</strong> tag, and give it to the enemy and every object that is part of it.</li><li>If you used prefabs for the enemy, give each of those objects a <strong>Mesh Collider</strong> component, so the ray can hit them.</li><li>Replace your PlayerMove script with this, then fill the <strong>Fireball prefab</strong> and <strong>SpellSpawnPoint</strong> slots in Unity:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class PlayerMove : MonoBehaviour
+{
+    NavMeshAgent agent;
+    public GameObject fireballPrefab;
+    public GameObject spellSpawnPoint;
+
+    void Start()
+    {
+        agent = GetComponent&lt;NavMeshAgent&gt;();
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit, 100))
+            {
+                if (hit.collider.tag == &quot;Enemy&quot;)
+                {
+                    GameObject fireball = Instantiate(fireballPrefab, spellSpawnPoint.transform.position, spellSpawnPoint.transform.rotation);
+                    fireball.GetComponent&lt;FireballMovement&gt;().target = hit.collider.gameObject;
+                }
+                else
+                {
+                    agent.destination = hit.point;
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<p>What changed:</p>
+<ul><li>It checks whether the object the ray hit is tagged <strong>Enemy</strong>.</li><li>If so, it spawns a fireball at the spell spawn point, and sets the fireball's public <code>target</code> variable (in its FireballMovement script) to the enemy that was clicked.</li><li>Otherwise, as before, it sets the NavMesh destination.</li></ul>
+<p>Still to do (in the next exercise): make the enemy move and attack, make the fireball lower the enemy's health, and add fire effects.</p>
+<div class="q q-mcq" id="rpg-2-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>In the new PlayerMove script, how does the fireball know which enemy to chase?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="rpg-2-q1" value="0"><span>It chases the nearest object</span></label>
+<label class="opt"><input type="radio" name="rpg-2-q1" value="1"><span>The script sets the fireball's public <code>target</code> variable to <code>hit.collider.gameObject</code>, the enemy that was clicked</span></label>
+<label class="opt"><input type="radio" name="rpg-2-q1" value="2"><span>The enemy calls the fireball</span></label>
+<label class="opt"><input type="radio" name="rpg-2-q1" value="3"><span>The fireball uses the Enemy tag to find all enemies</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="rpg-2-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2.2: Enemy attack</span><span class="task-count" data-total="13"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/rpg/k017-i001.png" alt="Three eggplant enemies with HP labels outside the village" loading="lazy"><figcaption>Three eggplant enemies with HP labels outside the village</figcaption></figure></div>
+<p><strong>Part 1: the fireball lowers the enemy's health</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a script on the Enemy called <strong>EnemyController</strong>, with a public variable <code>myHealth</code>, and a public variable for the health text. (For text that is <em>not</em> on the Canvas, the type is <code>TextMeshPro</code>, not <code>TextMeshProUGUI</code>: <code>public TextMeshPro enemyHealthText;</code>)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In its <code>Update</code>, show the current health on the text, and destroy the enemy if its health reaches 0 or less.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Make another script on the Fireball called <strong>FireballController</strong>. Make a variable for the FireballMovement script, and set it in <code>Start</code> using <code>GetComponent</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>When the fireball gets <strong>close</strong> to the enemy (<code>OnCollisionEnter</code> won't work here, because the enemy is kinematic), find the EnemyController on the target's outermost (empty) parent object with <code>GetComponentInParent</code>:</span></label><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>EnemyController enemyScript = movementScript.target.GetComponentInParent(typeof(EnemyController)) as EnemyController;</code></pre></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Reduce the enemy's <code>myHealth</code> (you choose how much damage), and destroy the fireball.</span></label><p><strong>Part 2: the second quest</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Make the Enemy a prefab, and delete it from the Hierarchy.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>On the GameController, make a script called <strong>Quest2Control</strong>. When the player goes near an NPC in the village (not the one in the forest), the conversation says <em>"Help! Defend us from the monsters attacking the village!"</em> and the quest says <em>"Defeat the 3 enemies outside the village"</em>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Spawn 3 enemies just outside the village. To choose their position and rotation, use e.g. <code>new Vector3(0f, 0f, 0f)</code> and <code>Quaternion.Euler(new Vector3(0, 0, 0))</code> with your own values.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Quest2Control has a public int variable tracking how many enemies are left. Give EnemyController a variable for the GameController's Quest2Control script, and decrease <code>enemiesLeft</code> when an enemy is destroyed. Update the quest text as it changes.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>When all 3 enemies are defeated, the player returns to the NPC and is rewarded with money.</span></label><p><strong>Part 3: enemies attack</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>Add a script to the Player called <strong>PlayerHealth</strong>, with a public int health variable, shown on screen.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span>Add a script to the Enemy prefab called <strong>EnemyAttack</strong>. When the player gets within a certain distance, the enemy moves towards them (with <code>Vector3.MoveTowards</code>, or a NavMesh for obstacle avoidance).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="13"><span>When the player and enemy are almost touching, decrease the player's health (stored in PlayerHealth, so there is one central place that knows the player's health), and push the enemy back: reset its <code>transform.position</code> to a saved starting position, or, with a NavMesh agent, use <code>.Warp()</code>.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to write FireballController:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class FireballController : MonoBehaviour
+{
+    FireballMovement movementScript;
+    public int damage = 5;
+
+    void Start()
+    {
+        movementScript = GetComponent&lt;FireballMovement&gt;();
+    }
+
+    void Update()
+    {
+        // if the enemy has already been destroyed, remove this fireball too
+        if (movementScript.target == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        float distance = Vector3.Distance(transform.position, movementScript.target.transform.position);
+        if (distance &lt; 0.5f)
+        {
+            EnemyController enemyScript = movementScript.target.GetComponentInParent(typeof(EnemyController)) as EnemyController;
+            enemyScript.myHealth -= damage;
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div>
+<p>And EnemyController:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class EnemyController : MonoBehaviour
+{
+    public int myHealth = 20;
+    public TextMeshPro enemyHealthText;
+
+    void Update()
+    {
+        enemyHealthText.text = &quot;HP: &quot; + myHealth;
+        if (myHealth &lt;= 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="rpg-1.html"><small>Previous</small><span>2.1. A village</span></a><a class="pn next" href="esc-1.html"><small>Next · Escape Room</small><span>3.1. Lights, camera, action!</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

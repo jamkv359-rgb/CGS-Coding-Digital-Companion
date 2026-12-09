@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow in the dark · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-3" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3" class="current" aria-current="page"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.3</b></span>
+    <h1>Glow in the dark</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-part-1-toggling-lights">Part 1: toggling lights</a></li><li><a href="#s-part-2-a-crosshair">Part 2: a crosshair</a></li><li><a href="#s-part-3-making-the-switch-glow">Part 3: making the switch glow</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/esc/k011-i001.png" alt="A room lit bright red" loading="lazy"><figcaption>A room lit bright red</figcaption></figure></div></div><details class="sec" id="s-part-1-toggling-lights"><summary><h2>Part 1: toggling lights</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Let's add a light switch that turns the room's light on and off.</p>
+<ul><li>Make sure Room 2 has at least one light you can switch on and off.</li><li>Add a cube next to the door as a light switch (you can swap it for an asset later: there are some in the Smaller asset pack).</li><li>Create a script on the cube called <strong>LightSwitch</strong>.</li></ul>
+<p>We use the mouse to click the switch:</p>
+<div class="table-wrap"><table><thead><tr><th><code>OnMouseDown</code></th><th><code>OnMouseUp</code></th></tr></thead><tbody><tr><td>Runs when the left mouse button is <strong>pressed down</strong> on the object.</td><td>Runs when the left mouse button is <strong>released</strong>.</td></tr></tbody></table></div>
+<p>This script switches the light on or off when the cube is clicked, and hides the mouse again for the first-person camera when the button is released:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public class LightSwitch : MonoBehaviour
+{
+    public Light pointLight;
+    bool isLightOn = true;
+
+    private void OnMouseDown()
+    {
+        isLightOn = !isLightOn;
+        pointLight.enabled = isLightOn;
+    }
+
+    private void OnMouseUp()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+}</code></pre></div>
+<ul><li><code>public Light pointLight;</code> is a variable of type <strong>Light</strong>: the light we switch.</li><li><code>isLightOn = !isLightOn;</code> flips the bool (<code>!</code> means <em>not</em>), so true becomes false and false becomes true.</li><li><code>pointLight.enabled = isLightOn;</code> turns the light on or off to match.</li><li><code>OnMouseUp</code> locks and hides the mouse cursor again, for the first-person camera.</li></ul>
+<p>Set the <code>pointLight</code> slot to Room 2's light, then test!</p>
+<aside class="callout callout-note"><div class="callout-title">Name the script LightSwitch</div><p>The original tutorial says to name the script <em>SwitchLight</em>, but the code's class is <code>LightSwitch</code>. The file name and class name must match, so call the script <strong>LightSwitch</strong>.</p></aside>
+</div></details>
+<details class="sec" id="s-part-2-a-crosshair"><summary><h2>Part 2: a crosshair</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>To make it easier to click on things, add a crosshair:</p>
+<ul><li>Right-click in the Hierarchy and add <strong>UI &rarr; Text - TextMeshPro</strong>. Change the text to a <strong>+</strong>.</li><li>Make the text's yellow outline the same size as the white Canvas box, and centre the text vertically and horizontally, so it sits in the middle of the screen.</li></ul>
+</div></details>
+<details class="sec" id="s-part-3-making-the-switch-glow"><summary><h2>Part 3: making the switch glow</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>When the light is off, we want the switch to glow in the dark using an <strong>emission</strong> material.</p>
+<ul><li>Create 2 materials for the switch: a regular one, and one with emission (there are some in the Smaller asset pack). On the emission material, tick <strong>Emission</strong> and choose a colour.</li><li>Add two public Material variables (e.g. <code>normalMaterial</code> and <code>emissionMaterial</code>), and in <code>OnMouseDown</code>, swap the material:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (isLightOn == true)
+{
+    gameObject.GetComponent&lt;MeshRenderer&gt;().material = normalMaterial;
+}
+else
+{
+    gameObject.GetComponent&lt;MeshRenderer&gt;().material = emissionMaterial;
+}</code></pre></div>
+<p>Set the two material slots in Unity, then test!</p>
+<details class="sub" id="s-optional-darker-environment-lighting" open><summary><h3>Optional: darker environment lighting</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Make the default lighting darker so your lights stand out more (this affects the whole scene). Go to <strong>Window &rarr; Rendering &rarr; Lighting</strong>, set <strong>Skybox Material</strong> to None, <strong>Source</strong> to Color, and <strong>Ambient Color</strong> to black.</p>
+<div class="q q-fill" id="esc-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>If <code>isLightOn</code> is <code>true</code>, then after <code>isLightOn = !isLightOn;</code> it is <select class="blank" id="esc-3-q1-b0" data-answer="[&quot;false&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="false">false</option><option value="true">true</option></select>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="esc-3-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>When does <code>OnMouseDown()</code> run?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="esc-3-q2" value="0"><span>Every frame</span></label>
+<label class="opt"><input type="radio" name="esc-3-q2" value="1"><span>When the left mouse button is pressed down on the object the script is on</span></label>
+<label class="opt"><input type="radio" name="esc-3-q2" value="2"><span>When the mouse moves</span></label>
+<label class="opt"><input type="radio" name="esc-3-q2" value="3"><span>When the player walks into the object</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="esc-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.3: Light up puzzle</span><span class="task-count" data-total="6"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/esc/k003-i001.png" alt="A dark room with glowing red and green blocks on the floor" loading="lazy"><figcaption>A dark room with glowing red and green blocks on the floor</figcaption></figure></div>
+<p>Complete the light-up puzzle in Room 2. Adapt the code from Tutorial 3.3 so that when the light is switched off, several cubes glow, and the player must walk into the right one to open the door. Walking into a wrong one changes its material, e.g. to glowing red.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add a cube (the <strong>correct</strong> one) with <strong>Is Trigger</strong> ticked, and give it the tag <strong>Correct</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Create a script (like Exercise 3.2) so that when the player walks into the cube, it changes to a material of your choice (e.g. green if correct, red if not), and if it is correct, opens the door. (<code>gameObject.tag</code> is the tag of the object the script is on.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Set the public variables.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Duplicate the cube, and change its tag and public variables for an <strong>incorrect</strong> cube. Make as many as you need and place them around the room.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Extension: the correct box only works when the light is off.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Extension: make several boxes correct, count how many the player has walked into, and open the door when they've all been triggered (this needs variables across scripts).</span></label></div></div>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="esc-2.html"><small>Previous</small><span>3.2. Opening doors</span></a><a class="pn next" href="esc-4.html"><small>Next</small><span>3.4. Managing puzzles</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

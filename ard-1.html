@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to the Arduino Nano · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-1" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1" class="current" aria-current="page"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>1</b></span>
+    <h1>Intro to the Arduino Nano</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (5 sections)</summary><ol><li><a href="#s-the-arduino-nano-is-a-microcontroller">The Arduino Nano is a microcontroller</a></li><li><a href="#s-leds-and-resistors">LEDs and resistors</a></li><li><a href="#s-our-first-circuit-an-led">Our first circuit: an LED</a></li><li><a href="#s-code-to-turn-the-led-on-and-off">Code to turn the LED on and off</a></li><li><a href="#s-running-code-on-the-nano">Running code on the Nano</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/ard/k062-s01_001.jpg" alt="An Arduino project glowing with coloured LEDs and wires on a breadboard" loading="lazy"><figcaption>An Arduino project glowing with coloured LEDs and wires on a breadboard</figcaption></figure></div>
+<p>In this lesson you will learn what an Arduino Nano is, make your first circuit with a Nano, an LED and a resistor, set up your computer to run code on the Nano, and use code to turn an LED on and off.</p></div><details class="sec" id="s-the-arduino-nano-is-a-microcontroller"><summary><h2>The Arduino Nano is a microcontroller</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The Arduino Nano has a very small computer chip that can run a small amount of code. It can:</p>
+<ul><li><strong>control</strong> other electronics, such as lights, speakers and motors, and</li><li><strong>read input</strong> from sensors, such as buttons, dials, light and temperature sensors.</li></ul>
+<details class="sub" id="s-digital-pins" open><summary><h3>Digital pins</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<ul><li>Digital pins are marked <strong>D2, D3</strong> and so on. Most of the pins along the top are digital pins.</li><li>A digital pin can send out electricity or not, depending on whether we set it to a <strong>HIGH</strong> or <strong>LOW</strong> state.</li><li>(Later we also use a digital pin to <em>read</em> information coming from a button.)</li></ul>
+</div></details>
+<details class="sub" id="s-ground-gnd" open><summary><h3>Ground (GND)</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<ul><li><strong>GND</strong> (ground) completes an electrical circuit.</li><li>There are 2 GND pins on the Arduino. They are the same, so you can use either one.</li></ul>
+</div></details>
+</div></details>
+<details class="sec" id="s-leds-and-resistors"><summary><h2>LEDs and resistors</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>![An LED](ard/k062-s07_005.png){90}</td><td>The <strong>LED</strong> (light emitting diode) is a small light. It has two wires: the <strong>anode</strong> is the positive side (the long or bent wire), which connects to the digital pin; the <strong>cathode</strong> is the negative side, which connects to ground.</td></tr><tr><td>![A resistor](ard/k062-s07_006.png){80}</td><td>An Arduino gives too much power to an LED. Put a <strong>resistor</strong> anywhere in the circuit when you use an LED, so the LED doesn't burn out.</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-our-first-circuit-an-led"><summary><h2>Our first circuit: an LED</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:440px"><img src="img/ard/k062-s08_007.png" alt="An Arduino Nano with a wire from digital pin D6 through a resistor to an LED, and a wire from the LED back to a GND pin" loading="lazy"><figcaption>An Arduino Nano with a wire from digital pin D6 through a resistor to an LED, and a wire from the LED back to a GND pin</figcaption></figure></div>
+<div class="task" id="ard-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #1</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a circuit with the Arduino Nano, a breadboard, an LED and a resistor, like the picture above.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-code-to-turn-the-led-on-and-off"><summary><h2>Code to turn the LED on and off</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>For the Arduino Nano, we write code in <strong>C++</strong>. This code makes the LED blink on and off:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void setup() {
+  pinMode(6, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(6, HIGH);
+  delay(200);
+  digitalWrite(6, LOW);
+  delay(200);
+}</code></pre></div>
+<p>Let's work out how it works.</p>
+<details class="sub" id="s-the-setup-and-loop-functions" open><summary><h3>The setup() and loop() functions</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Every Arduino program has these two functions. Just like functions for onclicks in JavaScript, they hold code that runs at certain times:</p>
+<ul><li><strong><code>setup()</code> runs once</strong>, when the Arduino turns on.</li><li><strong><code>loop()</code> runs over and over again</strong>, straight after setup, for as long as the Arduino is on.</li></ul>
+<aside class="callout callout-note"><div class="callout-title">A note on void</div><p>Instead of the word <code>function</code>, C++ uses <code>void</code>. (We'll explain why later.)</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function functionName() {
+}</code></pre></div>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void functionName() {
+}</code></pre></div></aside>
+</div></details>
+<details class="sub" id="s-pinmode-pin-mode" open><summary><h3>pinMode(pin, mode)</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>When we use a digital pin, we need to tell the Arduino what the pin is for. Add a <code>pinMode()</code> line for each pin you use. It always goes in <code>setup()</code>:</p>
+<ul><li><strong>pin</strong> = the number of the pin you are using;</li><li><strong>mode</strong> = what the pin does. For now this is always <code>OUTPUT</code>: ready to send out electricity (e.g. to turn on an LED).</li></ul>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void setup() {
+  pinMode(2, OUTPUT);
+  pinMode(3, OUTPUT);
+}</code></pre></div>
+</div></details>
+<details class="sub" id="s-digitalwrite-pin-value" open><summary><h3>digitalWrite(pin, value)</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>This turns the electricity <strong>on</strong> (<code>HIGH</code>) or <strong>off</strong> (<code>LOW</code>) for a pin:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  digitalWrite(2, HIGH);
+  digitalWrite(5, LOW);
+}</code></pre></div>
+</div></details>
+<details class="sub" id="s-delay-milliseconds" open><summary><h3>delay(milliseconds)</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p><code>delay()</code> pauses the program. The time is in <strong>milliseconds</strong>: <code>delay(2000);</code> pauses for 2 seconds, and <code>delay(500);</code> for half a second.</p>
+</div></details>
+<details class="sub" id="s-comments" open><summary><h3>Comments</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Just like in JavaScript, <code>//</code> starts a comment, which the computer ignores. Use comments to explain your code, and to plan what you want to write before you write it.</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// this line is ignored</code></pre></div>
+</div></details>
+</div></details>
+<details class="sec" id="s-running-code-on-the-nano"><summary><h2>Running code on the Nano</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="task" id="ard-1-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now #2: get the LED flashing</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p><strong>1. Sign up for the Arduino Web Editor</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Go to the <a href="https://create.arduino.cc/editor" target="_blank" rel="noopener">Arduino Web Editor</a> and create an account (sign in with Google). This is where you write the code.</span></label><p><strong>2. Install the Arduino plugin</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Install the <a href="https://create.arduino.cc/getting-started/plugin/welcome" target="_blank" rel="noopener">Arduino plugin</a>. It lets the Arduino talk to your laptop, and needs to be running every time you use the Arduino. (If your computer can't find the Arduino, see <em>Arduino drivers</em> in <a href="start-1.html">Getting Started</a>.)</span></label><p><strong>3. Upload code to the Arduino</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Click <strong>New Sketch</strong> to create a new code file. Click the name at the top (e.g. <em>sketch_oct23a</em>) and change it to something meaningful, e.g. <em>LED_blink_on_off</em>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Click the board dropdown at the top and choose <strong>Select Other Board &amp; Port</strong>. Search for "Nano" and pick <strong>Arduino Nano</strong> (not Nano 33 BLE or anything else). Click OK.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Copy and paste the blink code above into your sketch.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Connect your Arduino to the computer with the blue USB cable.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Click the <strong>arrow</strong> (Upload) to run the code on the Nano.</span></label></div></div>
+<details class="sub" id="s-troubleshooting" open><summary><h3>Troubleshooting</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>If you get this error:</p>
+<div class="code" data-lang="text"><div class="code-head"><span>Output</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>avrdude: stk500_recv(): programmer is not responding
+avrdude: stk500_getsync(): attempt 1 of 10: not in sync: resp=0x00
+...
+avrdude: stk500_getsync(): attempt 10 of 10: not in sync: resp=0x00</code></pre></div>
+<p>set the board's <strong>Flavour</strong> (processor) to <strong>ATmega328P (Old Bootloader)</strong>.</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/ard/k062-s22_012.png" alt="The Flavours menu for the Arduino Nano, with the processor options ATmega328P, ATmega328P (Old Bootloader) and ATmega168" loading="lazy"><figcaption>The Flavours menu for the Arduino Nano, with the processor options ATmega328P, ATmega328P (Old Bootloader) and ATmega168</figcaption></figure></div>
+<div class="q q-match" id="ard-1-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each function to what it does.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left"><code>setup()</code></span><select class="blank" id="ard-1-q1-b0" data-answer="[&quot;runs once, when the Arduino turns on&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="gets pin 6 ready to send out electricity">gets pin 6 ready to send out electricity</option><option value="pauses for half a second">pauses for half a second</option><option value="runs once, when the Arduino turns on">runs once, when the Arduino turns on</option><option value="runs over and over, while the Arduino is on">runs over and over, while the Arduino is on</option><option value="turns pin 6 on">turns pin 6 on</option></select></div>
+<div class="match-row"><span class="match-left"><code>loop()</code></span><select class="blank" id="ard-1-q1-b1" data-answer="[&quot;runs over and over, while the Arduino is on&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="gets pin 6 ready to send out electricity">gets pin 6 ready to send out electricity</option><option value="pauses for half a second">pauses for half a second</option><option value="runs once, when the Arduino turns on">runs once, when the Arduino turns on</option><option value="runs over and over, while the Arduino is on">runs over and over, while the Arduino is on</option><option value="turns pin 6 on">turns pin 6 on</option></select></div>
+<div class="match-row"><span class="match-left"><code>pinMode(6, OUTPUT)</code></span><select class="blank" id="ard-1-q1-b2" data-answer="[&quot;gets pin 6 ready to send out electricity&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="gets pin 6 ready to send out electricity">gets pin 6 ready to send out electricity</option><option value="pauses for half a second">pauses for half a second</option><option value="runs once, when the Arduino turns on">runs once, when the Arduino turns on</option><option value="runs over and over, while the Arduino is on">runs over and over, while the Arduino is on</option><option value="turns pin 6 on">turns pin 6 on</option></select></div>
+<div class="match-row"><span class="match-left"><code>digitalWrite(6, HIGH)</code></span><select class="blank" id="ard-1-q1-b3" data-answer="[&quot;turns pin 6 on&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="gets pin 6 ready to send out electricity">gets pin 6 ready to send out electricity</option><option value="pauses for half a second">pauses for half a second</option><option value="runs once, when the Arduino turns on">runs once, when the Arduino turns on</option><option value="runs over and over, while the Arduino is on">runs over and over, while the Arduino is on</option><option value="turns pin 6 on">turns pin 6 on</option></select></div>
+<div class="match-row"><span class="match-left"><code>delay(500)</code></span><select class="blank" id="ard-1-q1-b4" data-answer="[&quot;pauses for half a second&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="gets pin 6 ready to send out electricity">gets pin 6 ready to send out electricity</option><option value="pauses for half a second">pauses for half a second</option><option value="runs once, when the Arduino turns on">runs once, when the Arduino turns on</option><option value="runs over and over, while the Arduino is on">runs over and over, while the Arduino is on</option><option value="turns pin 6 on">turns pin 6 on</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="ard-1-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>delay(3000);</code> pauses the program for <input class="blank" type="text" id="ard-1-q2-b0" data-answer="[&quot;3&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> seconds. The LED's longer leg, the <select class="blank" id="ard-1-q2-b1" data-answer="[&quot;anode&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="anode">anode</option><option value="cathode">cathode</option></select>, connects to the digital pin.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="ard-1-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why does an LED circuit need a resistor?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ard-1-q3" value="0"><span>To make the LED brighter</span></label>
+<label class="opt"><input type="radio" name="ard-1-q3" value="1"><span>Because the Arduino gives too much power, which would burn the LED out</span></label>
+<label class="opt"><input type="radio" name="ard-1-q3" value="2"><span>To change the LED's colour</span></label>
+<label class="opt"><input type="radio" name="ard-1-q3" value="3"><span>Resistors are only needed for buttons</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-1-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1: A pattern with 3 LEDs</span><span class="task-count" data-total="3"></span></div><div class="task-body"><p><strong>Goal:</strong> make at least 3 LEDs turn on and off in an interesting way.</p>
+<div class="fig-single"><figure class="fig" style="max-width:200px"><img src="img/ard/k074-i003.png" alt="Three LEDs: red, green and red" loading="lazy"><figcaption>Three LEDs: red, green and red</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Repeat what you have done so far with 2 more LEDs, using 3 different digital pins so you can control them separately. (The circuits can all end at the same GND pin.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Remember the resistors, and that the <strong>anode</strong> (longer or bent leg) goes towards the digital pin.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Write code to turn them on and off in a sequence you design, including a <code>pinMode</code> for each pin.</span></label></div></div>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js9-7.html"><small>Previous · JavaScript</small><span>Rev. Exam revision: Higher or Lower</span></a><a class="pn next" href="ard-2.html"><small>Next</small><span>2. Add a button</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

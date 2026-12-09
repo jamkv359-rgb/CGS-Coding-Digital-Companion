@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays and functions · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-6" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6" class="current" aria-current="page"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.6</b></span>
+    <h1>Arrays and functions</h1>
+    <div class="ch-progress" data-total="5"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-arrays">Part 1: arrays</a></li><li><a href="#s-part-2-using-functions-from-other-scripts">Part 2: using functions from other scripts</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-part-1-arrays"><summary><h2>Part 1: arrays</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>An <strong>array</strong> stores a collection of elements in a list. For example, a game inventory is much easier to manage as one array than as separate variables:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// individual variables
+string firstItem = &quot;sword&quot;;
+string secondItem = &quot;coin&quot;;
+string thirdItem = &quot;sapphire&quot;;
+
+// an array
+string[] inventory = { &quot;sword&quot;, &quot;coin&quot;, &quot;sapphire&quot; };</code></pre></div>
+<p>Just like in Arduino code, the first position in an array is <strong>0</strong>, the second is 1, and so on:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public int[] playerScores = { 3, 4, 8 };
+
+// Access the first score, 3
+playerScores[0]
+
+// Add one to the second score, 4
+playerScores[1] += 1;
+
+// Set a new value for the third score, 8
+playerScores[2] = 10;</code></pre></div>
+<p>Given these arrays, write code for each question:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public string[] inventory = { &quot;sword&quot;, &quot;coin&quot;, &quot;sapphire&quot; };
+public int[] playerScores = { 3, 4, 8 };
+public bool[] lightStatus = { true, true, false };</code></pre></div>
+<div class="q q-fill" id="esc-6-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Change the coin in the inventory to a potion</span></div>
+<div class="q-prompt"><p><code>inventory[</code><input class="blank" type="text" id="esc-6-q1-b0" data-answer="[&quot;1&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>] = "potion";</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="esc-6-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Add 3 to the third player's score (currently 8)</span></div>
+<div class="q-prompt"><p><code>playerScores[</code><input class="blank" type="text" id="esc-6-q2-b0" data-answer="[&quot;2&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>] += </code><input class="blank" type="text" id="esc-6-q2-b1" data-answer="[&quot;3&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>;</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="esc-6-q3" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Change the status of the first light to false</span></div>
+<div class="q-prompt"><p><code>lightStatus[</code><input class="blank" type="text" id="esc-6-q3-b0" data-answer="[&quot;0&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>] = false;</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-short" id="esc-6-q4" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">If the second player's score is less than 10, set the second light's status to true</span></div>
+<div class="q-prompt"></div>
+<textarea class="short-input" id="esc-6-q4-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;playerScores[1] &lt; 10&quot;, &quot;lightStatus[1] = true&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (playerScores[1] &lt; 10)
+{
+    lightStatus[1] = true;
+}</code></pre></div><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+<details class="sec" id="s-part-2-using-functions-from-other-scripts"><summary><h2>Part 2: using functions from other scripts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Just as we can use variables in other scripts, we can run their <strong>functions</strong>. Define a public function in a script called <strong>PuzzleController</strong>:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public void UpdateText()
+{
+
+}</code></pre></div>
+<p>Then run it from another script (with a <code>puzzleController</code> variable pointing to that script):</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>puzzleController.UpdateText();</code></pre></div>
+<p>Functions can also have <strong>parameters</strong>: inputs to the function. This is useful for the next puzzle, where several buttons run similar code, but each changes a different number, or goes up or down:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public void UpdateText(string newValue)
+{
+    mainText.text = newValue;
+}</code></pre></div>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>puzzleController.UpdateText(&quot;Player One&quot;);</code></pre></div>
+<p>Here, running the function makes <code>mainText</code> say "Player One".</p>
+<div class="q q-mcq" id="esc-6-q5" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What does <code>int[] scores = { 5, 9, 2 };</code> followed by <code>scores[1] = 0;</code> do?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="esc-6-q5" value="0"><span>Sets the first score to 0</span></label>
+<label class="opt"><input type="radio" name="esc-6-q5" value="1"><span>Sets the second score (9) to 0</span></label>
+<label class="opt"><input type="radio" name="esc-6-q5" value="2"><span>Adds 0 to every score</span></label>
+<label class="opt"><input type="radio" name="esc-6-q5" value="3"><span>Removes the second score</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="esc-5.html"><small>Previous</small><span>3.5. Sound effects</span></a><a class="pn next" href="esc-7.html"><small>Next</small><span>3.7. Copycat puzzle</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

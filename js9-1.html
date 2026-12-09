@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to JavaScript · JavaScript · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js9-1" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>JavaScript</summary><ol>
+<li><a href="js9-1.html" data-p="js9-1" class="current" aria-current="page"><span class="nav-num">9</span>Intro to JavaScript</a></li>
+<li><a href="js9-2.html" data-p="js9-2"><span class="nav-num">10</span>If statements</a></li>
+<li><a href="js9-3.html" data-p="js9-3"><span class="nav-num">11</span>Using JavaScript to change HTML and CSS</a></li>
+<li><a href="js9-4.html" data-p="js9-4"><span class="nav-num">12</span>Changing HTML classes with JavaScript</a></li>
+<li><a href="js9-5.html" data-p="js9-5"><span class="nav-num">13</span>Comments, console and random numbers</a></li>
+<li><a href="js9-6.html" data-p="js9-6"><span class="nav-num">P1</span>Project 1: Cookie Clicker</a></li>
+<li><a href="js9-7.html" data-p="js9-7"><span class="nav-num">Rev</span>Exam revision: Higher or Lower</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript</div>
+    <span class="ch-num">Chapter <b>9</b></span>
+    <h1>Intro to JavaScript</h1>
+    <div class="ch-progress" data-total="4"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (6 sections)</summary><ol><li><a href="#s-why-javascript">Why JavaScript?</a></li><li><a href="#s-console-log-prints-a-message">console.log() prints a message</a></li><li><a href="#s-variables-store-information">Variables store information</a></li><li><a href="#s-strings">Strings</a></li><li><a href="#s-changing-a-variable-s-value">Changing a variable's value</a></li><li><a href="#s-use-camelcase-for-names">Use camelCase for names</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Today you will learn what JavaScript is, how to use <code>console.log()</code>, how to do maths, and how to use variables.</p></div><details class="sec" id="s-why-javascript"><summary><h2>Why JavaScript?</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>HTML gives a website its structure and CSS gives it style. <strong>JavaScript</strong> makes it <em>do</em> things:</p>
+<ul><li>responding to <strong>events</strong>, e.g. when a user clicks on something;</li><li><strong>changing the HTML and CSS</strong> on the page;</li><li>doing <strong>calculations</strong> and "thinking" behind the scenes.</li></ul>
+<p>In Pickcode, your JavaScript goes in the <code>script.js</code> file.</p>
+</div></details>
+<details class="sec" id="s-console-log-prints-a-message"><summary><h2>console.log() prints a message</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>console.log()</code> prints a message to the <strong>console</strong>: a panel just for developers, which normal users don't see. In Pickcode, click the cog and set the <strong>JavaScript console</strong> to <em>Shown</em>.</p>
+<p>You can do maths with the four basic operators: <code>+</code>, <code>-</code>, <code>*</code> (times) and <code>/</code> (divide). Press <strong>Try it</strong>, then <strong>Run</strong>:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>console.log(&quot;Hello!&quot;);
+console.log(2 * 3);
+console.log(10 / 2);
+console.log(7 + 5 - 1);</code></pre></div>
+<p>Code runs <strong>line by line</strong>, in order, one line at a time:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>console.log(&quot;Hello Alex!&quot;);
+console.log(&quot;Alex, your age is 16&quot;);
+console.log(&quot;Your favourite animal is a dodo&quot;);</code></pre></div>
+<p>What information is repeated in this code? What would change for another person?</p>
+</div></details>
+<details class="sec" id="s-variables-store-information"><summary><h2>Variables store information</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Like in maths, we can use <strong>variables</strong> to store information. Unlike in maths:</p>
+<ul><li>variables have descriptive names, not just <code>x</code> or <code>y</code>;</li><li>we can store things other than numbers.</li></ul>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let name = &quot;Alex&quot;;
+let x = 3;
+let age = 16;</code></pre></div>
+<p>To <strong>declare</strong> (make) a variable:</p>
+<ul><li>start with the keyword <code>let</code>;</li><li>then the <strong>name</strong> of the variable;</li><li>then <code>=</code>, which <strong>assigns</strong> the value on the right to the variable on the left;</li><li>then the <strong>value</strong>.</li></ul>
+<p>Here is the code from earlier with variables. It's a bit longer, but easier to understand, update and maintain. Using <code>+</code>, you can join values of variables and text together:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let name = &quot;Alex&quot;;
+let age = 16;
+
+console.log(&quot;Hello &quot; + name + &quot;!&quot;);
+console.log(name + &quot;, your age is &quot; + age);</code></pre></div>
+</div></details>
+<details class="sec" id="s-strings"><summary><h2>Strings</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Text is stored in <strong>strings</strong>, which have quotes around them. Single or double quotes are both fine:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let greeting = &quot;Hello, how are you?&quot;;
+let room = &#x27;W216&#x27;;</code></pre></div>
+<p>Words <em>without</em> quotes are used as part of the program, e.g. <code>console</code> or the name of a variable.</p>
+<div class="task" id="js9-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: variables</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Define at least 1 number variable and 1 string variable.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Use the number variable to do some maths.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Print some messages to the console, including a variable's value joined to some text with <code>+</code>.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-changing-a-variable-s-value"><summary><h2>Changing a variable's value</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>First you declare a variable with <code>let</code>. After that, you change its value with just <code>=</code> (no <code>let</code>):</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 5;
+let name = &quot;Alex&quot;;
+
+score = 10;
+name = &quot;Pandaman&quot;;
+console.log(name + &quot; has &quot; + score + &quot; points&quot;);</code></pre></div>
+<p>You can update a value using the variable's current value:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 0;
+score = score + 5;   // add 5 to score
+score += 5;          // a shorter way to write the same thing
+score = score - 2;   // reduce score by 2
+score -= 2;          // the shorter way
+console.log(score);</code></pre></div>
+</div></details>
+<details class="sec" id="s-use-camelcase-for-names"><summary><h2>Use camelCase for names</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>In JavaScript, when a name has several words, start each new word with a capital letter. This is <strong>camelCase</strong>. (In HTML and CSS we use kebab-case instead.)</p>
+<div class="table-wrap"><table><thead><tr><th>JavaScript (camelCase)</th><th>HTML or CSS (kebab-case)</th></tr></thead><tbody><tr><td><code>firstName</code></td><td><code>first-name</code></td></tr><tr><td><code>mainButton</code></td><td><code>main-button</code></td></tr><tr><td><code>verySpecialThing</code></td><td><code>very-special-thing</code></td></tr></tbody></table></div>
+<div class="task" id="js9-1-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: changing variables</span><span class="task-count" data-total="4"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>At the bottom of your script.js file, define two more variables: one text and one number.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Reset the value in the text variable to "BOO!".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Make the value in the number variable go up by 1,000,000.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Print the value of both variables to the console.</span></label></div></div>
+<div class="q q-fill" id="js9-1-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>What does this code print?</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 10;
+score += 5;
+score = score * 2;
+console.log(score);</code></pre></div>
+<p>It prints <input class="blank" type="text" id="js9-1-q1-b0" data-answer="[&quot;30&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js9-1-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which line <strong>declares</strong> a new variable called <code>lives</code> with the value 3?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="js9-1-q2" value="0"><span><code>lives === 3;</code></span></label>
+<label class="opt"><input type="radio" name="js9-1-q2" value="1"><span><code>let lives = 3;</code></span></label>
+<label class="opt"><input type="radio" name="js9-1-q2" value="2"><span><code>let 3 = lives;</code></span></label>
+<label class="opt"><input type="radio" name="js9-1-q2" value="3"><span><code>lives(3);</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js9-1-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which variable name is written in camelCase?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="js9-1-q3" value="0"><span><code>player-score</code></span></label>
+<label class="opt"><input type="radio" name="js9-1-q3" value="1"><span><code>playerScore</code></span></label>
+<label class="opt"><input type="radio" name="js9-1-q3" value="2"><span><code>PlayerScore</code></span></label>
+<label class="opt"><input type="radio" name="js9-1-q3" value="3"><span><code>player_score</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="js9-1-q4" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Strings must have <select class="blank" id="js9-1-q4-b0" data-answer="[&quot;quotes&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="brackets">brackets</option><option value="quotes">quotes</option><option value="semicolons">semicolons</option></select> around them. Without them, JavaScript thinks the word is a <select class="blank" id="js9-1-q4-b1" data-answer="[&quot;variable name&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="number">number</option><option value="string">string</option><option value="variable name">variable name</option></select>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-10.html"><small>Previous · HTML &amp; CSS</small><span>PP. Practice project: Landing page</span></a><a class="pn next" href="js9-2.html"><small>Next</small><span>10. If statements</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

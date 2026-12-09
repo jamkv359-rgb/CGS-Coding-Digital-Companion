@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objects · JavaScript Foundations · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js10-7" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript Foundations</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript Foundations</summary><ol>
+<li><a href="js10-1.html" data-p="js10-1"><span class="nav-num">1.1</span>Recap: variables and if statements</a></li>
+<li><a href="js10-2.html" data-p="js10-2"><span class="nav-num">1.3</span>Functions</a></li>
+<li><a href="js10-3.html" data-p="js10-3"><span class="nav-num">1</span>Functions with input and output</a></li>
+<li><a href="js10-4.html" data-p="js10-4"><span class="nav-num">2</span>Strings</a></li>
+<li><a href="js10-5.html" data-p="js10-5"><span class="nav-num">3</span>Arrays</a></li>
+<li><a href="js10-6.html" data-p="js10-6"><span class="nav-num">4</span>For loops</a></li>
+<li><a href="js10-7.html" data-p="js10-7" class="current" aria-current="page"><span class="nav-num">5</span>Objects</a></li>
+<li><a href="js10-8.html" data-p="js10-8"><span class="nav-num">X1</span>Extension exercises</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript Foundations</div>
+    <span class="ch-num">Chapter <b>5</b></span>
+    <h1>Objects</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-objects-store-paired-data">Objects store paired data</a></li><li><a href="#s-for-in-loops-over-an-object">for...in loops over an object</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-objects-store-paired-data"><summary><h2>Objects store paired data</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Look at all these variables. It gets very messy if we need them for many players or enemies:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let playerLevel = 5;
+let playerName = &quot;Ava&quot;;
+let playerHealth = 100;
+let playerInventory = [&quot;map&quot;, &quot;sword&quot;];</code></pre></div>
+<p>An <strong>object</strong> keeps them together. Each piece of data has its own label:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let player = {
+    level: 5,
+    firstName: &quot;Ava&quot;,
+    health: 100,
+    inventory: [&quot;map&quot;, &quot;sword&quot;]
+};
+
+console.log(player[&quot;level&quot;]);       // 5
+console.log(player[&quot;firstName&quot;]);   // &quot;Ava&quot;
+console.log(player.health);         // 100 (dot notation also works)
+
+player[&quot;level&quot;] = 6;                // change a value
+player[&quot;score&quot;] = 0;                // add a new property
+console.log(player);
+
+console.log(player.hasOwnProperty(&quot;age&quot;));   // false</code></pre></div>
+<ul><li>The labels (<code>level</code>, <code>firstName</code> ...) are <strong>properties</strong>; the data paired with each is its <strong>value</strong>.</li><li>To add a property, just set it (the object must already exist).</li><li><code>.hasOwnProperty()</code> checks whether a property exists.</li></ul>
+</div></details>
+<details class="sec" id="s-for-in-loops-over-an-object"><summary><h2>for...in loops over an object</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let player = { level: 5, firstName: &quot;Ava&quot;, health: 100 };
+
+for (let property in player) {
+    console.log(property + &quot; is &quot; + player[property]);
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">in vs of</div><p><code>for...in</code> goes through the <strong>properties of an object</strong>. <code>for...of</code> goes through the <strong>items of an array</strong> or string.</p></aside>
+<div class="q q-match" id="js10-7-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each loop to what it goes through.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left"><code>for (let x of [1, 2, 3])</code></span><select class="blank" id="js10-7-q1-b0" data-answer="[&quot;each item of an array&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="0; i &lt; 3; i++)` = the numbers 0, 1 and 2">0; i &lt; 3; i++)` = the numbers 0, 1 and 2</option><option value="each character of a string">each character of a string</option><option value="each item of an array">each item of an array</option><option value="each property name of an object">each property name of an object</option></select></div>
+<div class="match-row"><span class="match-left"><code>for (let x in { a: 1, b: 2 })</code></span><select class="blank" id="js10-7-q1-b1" data-answer="[&quot;each property name of an object&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="0; i &lt; 3; i++)` = the numbers 0, 1 and 2">0; i &lt; 3; i++)` = the numbers 0, 1 and 2</option><option value="each character of a string">each character of a string</option><option value="each item of an array">each item of an array</option><option value="each property name of an object">each property name of an object</option></select></div>
+<div class="match-row"><span class="match-left"><code>for (let x of "hey")</code></span><select class="blank" id="js10-7-q1-b2" data-answer="[&quot;each character of a string&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="0; i &lt; 3; i++)` = the numbers 0, 1 and 2">0; i &lt; 3; i++)` = the numbers 0, 1 and 2</option><option value="each character of a string">each character of a string</option><option value="each item of an array">each item of an array</option><option value="each property name of an object">each property name of an object</option></select></div>
+<div class="match-row"><span class="match-left">`for (let i</span><select class="blank" id="js10-7-q1-b3" data-answer="[&quot;0; i &lt; 3; i++)` = the numbers 0, 1 and 2&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="0; i &lt; 3; i++)` = the numbers 0, 1 and 2">0; i &lt; 3; i++)` = the numbers 0, 1 and 2</option><option value="each character of a string">each character of a string</option><option value="each item of an array">each item of an array</option><option value="each property name of an object">each property name of an object</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="js10-7-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>let car = { make: "Ford", year: 2019 };</code> Then <code>car["make"]</code> is <input class="blank" type="text" id="js10-7-q2-b0" data-answer="[&quot;=Ford&quot;]" style="width:7ch" autocomplete="off" spellcheck="false" aria-label="blank">, and after <code>car.year = 2020;</code> the value of <code>car.year</code> is <input class="blank" type="text" id="js10-7-q2-b1" data-answer="[&quot;2020&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js10-7-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 5: working with objects</span><span class="task-count" data-total="6"></span></div><div class="task-body"><p>Make up at least two tests for each function.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>hasNameAndAge</code></strong>: returns <code>true</code> if an object has both a "name" and an "age" property, otherwise <code>false</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>sumValues</code></strong>: given an object with only number values, use for...in to return the sum of the values.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>numProps</code></strong>: use for...in to count the properties in an object.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>d. <code>updateFirstName</code></strong>: takes a name (string) and an object. If the object has a "firstName" property and the name is at least 2 letters long, set <code>firstName</code> to the new name; otherwise return "error".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>e. <code>totalScores</code></strong>: takes an array of 1s (CGS wins) and 0s (losses) and returns an object counting them, e.g. <code>[1,1,0,0,0]</code> gives <code>{ wins: 2, losses: 3 }</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>f. <code>countLetters</code></strong> (harder): returns an object recording how many of each letter are in a string, e.g. "banana" gives <code>{ b: 1, a: 3, n: 2 }</code>. Start with an empty object; for each letter, add a new property or update the count.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function hasNameAndAge(obj) {
+    return obj.hasOwnProperty(&quot;name&quot;) &amp;&amp; obj.hasOwnProperty(&quot;age&quot;);
+}
+
+function sumValues(obj) {
+    let total = 0;
+    for (let prop in obj) {
+        total += obj[prop];
+    }
+    return total;
+}
+
+function numProps(obj) {
+    let count = 0;
+    for (let prop in obj) {
+        count++;
+    }
+    return count;
+}
+
+function updateFirstName(name, obj) {
+    if (obj.hasOwnProperty(&quot;firstName&quot;) &amp;&amp; name.length &gt;= 2) {
+        obj.firstName = name;
+        return obj;
+    }
+    return &quot;error&quot;;
+}
+
+function totalScores(results) {
+    let tally = { wins: 0, losses: 0 };
+    for (let r of results) {
+        if (r === 1) {
+            tally.wins++;
+        } else {
+            tally.losses++;
+        }
+    }
+    return tally;
+}
+
+function countLetters(text) {
+    let counts = {};
+    for (let letter of text) {
+        if (counts.hasOwnProperty(letter)) {
+            counts[letter]++;
+        } else {
+            counts[letter] = 1;
+        }
+    }
+    return counts;
+}
+
+console.log(hasNameAndAge({ name: &quot;Li&quot;, age: 15 }));    // true
+console.log(sumValues({ a: 2, b: 5 }));                 // 7
+console.log(numProps({ x: 1, y: 2, z: 3 }));            // 3
+console.log(updateFirstName(&quot;Jo&quot;, { firstName: &quot;Al&quot; })); // { firstName: &#x27;Jo&#x27; }
+console.log(updateFirstName(&quot;J&quot;, { firstName: &quot;Al&quot; }));  // error
+console.log(totalScores([1, 1, 0, 0, 0]));              // { wins: 2, losses: 3 }
+console.log(countLetters(&quot;banana&quot;));                    // { b: 1, a: 3, n: 2 }</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-6.html"><small>Previous</small><span>4. For loops</span></a><a class="pn next" href="js10-8.html"><small>Next</small><span>X1. Extension exercises</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

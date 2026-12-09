@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrolling background · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-5" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5" class="current" aria-current="page"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>4</b></span>
+    <h1>Scrolling background</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (1 sections)</summary><ol><li><a href="#s-parallax-scrolling">Parallax scrolling</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k137-i001.gif" alt="Stars and dust scrolling down behind the ships" loading="lazy"><figcaption>Stars and dust scrolling down behind the ships</figcaption></figure></div></div><details class="sec" id="s-parallax-scrolling"><summary><h2>Parallax scrolling</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>We'll put <strong>transparent layers</strong> on top of the background and move them, at different speeds, to make it look like the ship is flying through space.</p>
+<ul><li>In the background assets, pick two <strong>transparent</strong> images. For each, set <strong>Wrap Mode</strong> to <strong>Repeat</strong> and <strong>Mesh Type</strong> to <strong>Full Rect</strong>, then click <strong>Apply</strong>.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k137-i002.png" alt="The texture import settings with Wrap Mode set to Repeat" loading="lazy"><figcaption>The texture import settings with Wrap Mode set to Repeat</figcaption></figure></div>
+<ul><li>Drag both images into the Background game object. Set their <strong>Sorting Layer</strong> and <strong>Order in Layer</strong> so they sit in the Background layer, on top of each other.</li><li>Create a <strong>material</strong> with the shader <strong>Unlit → Transparent</strong>, and drag it onto both layers.</li></ul>
+<p>Add a script called <strong>ScrollingBackground</strong> to both layers:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>ScrollingBackground.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class ScrollingBackground : MonoBehaviour
+{
+    public Vector2 moveSpeed;
+    Vector2 offset;
+    Material material;
+
+    void Start()
+    {
+        material = GetComponent&lt;SpriteRenderer&gt;().material;
+    }
+
+    void Update()
+    {
+        offset = moveSpeed * Time.deltaTime;
+        material.mainTextureOffset += offset;
+    }
+}</code></pre></div>
+<p>Because the Wrap Mode is Repeat, the image wraps around by itself. Give each layer a different speed (e.g. Y 0.05 and 0.1).</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Time.deltaTime</code></td><td>the time since the last frame. Multiplying by it makes movement the same speed on fast and slow computers</td></tr><tr><td><code>mainTextureOffset</code></td><td>how far the material's image is shifted</td></tr></tbody></table></div>
+<div class="q q-mcq" id="ss-5-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why multiply <code>moveSpeed</code> by <code>Time.deltaTime</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ss-5-q1" value="0"><span>to make the background scroll faster</span></label>
+<label class="opt"><input type="radio" name="ss-5-q1" value="1"><span>so it moves at the same speed whatever the frame rate</span></label>
+<label class="opt"><input type="radio" name="ss-5-q1" value="2"><span>to stop the image repeating</span></label>
+<label class="opt"><input type="radio" name="ss-5-q1" value="3"><span>because Vector2 needs it</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ss-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 4: catch up and extra effects</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make sure you've finished all the previous tutorials and exercises.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Then add new effects, for example: more particles or sounds; ships breaking apart when hit; meteors to avoid; screen shake.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-4.html"><small>Previous</small><span>3. Enhancing with effects</span></a><a class="pn next" href="ss-6.html"><small>Next</small><span>5. Player health</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

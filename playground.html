@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code playground · Coding Digital Companion</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="playground-page" data-page="playground">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  
+  <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>CGS Coding<small>Digital Companion</small></span></a>
+  <div class="crumbs"><span>Code playground</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<main id="main" class="content">
+<div class="pg">
+  <div class="pg-head">
+    <p class="hero-kicker"><a href="index.html">Home</a> &rsaquo; Code playground</p>
+    <h1>Code playground</h1>
+    <p>Build your own websites with HTML, CSS and JavaScript and see them run as you type. Make as many projects as you like: they are saved in this browser, so you can come back to them later.</p>
+  </div>
+  <div class="pg-app">
+    <aside class="pg-side" aria-label="My projects">
+      <div class="pg-side-head"><h2>My projects <span class="pg-count"></span></h2><button type="button" class="pg-new">+ New</button></div>
+      <form class="pg-newbox" hidden>
+        <label>Project name<input type="text" maxlength="60" placeholder="My project"></label>
+        <label>Start from<select>
+          <option value="starter">Starter web page</option>
+          <option value="flex">Flexbox cards</option>
+          <option value="blank">Blank project</option>
+        </select></label>
+        <div><button type="submit">Create</button><button type="button" class="pg-newcancel">Cancel</button></div>
+      </form>
+      <ul class="pg-list"></ul>
+      <label class="pg-import">Open an .html file<input type="file" accept=".html,.htm,text/html" hidden></label>
+      <p class="pg-side-note">Projects are saved on this device only. Use <b>Download</b> to keep a copy, or export your whole profile from <a href="index.html#progress">Profiles and saved progress</a>.</p>
+    </aside>
+    <section class="pg-main" aria-label="Editor">
+      <div class="pg-bar">
+        <button type="button" class="pg-listtoggle">Projects</button>
+        <input class="pg-name" type="text" maxlength="60" aria-label="Project name" title="Rename this project">
+        <span class="pg-saved" role="status" aria-live="polite"></span>
+        <div class="pg-actions">
+          <button type="button" class="pg-run" title="Run (Ctrl+Enter)">&#9654; Run</button>
+          <label class="pg-autolab"><input type="checkbox" class="pg-auto"> Auto-run</label>
+          <button type="button" class="pg-full">Full screen</button>
+          <button type="button" class="pg-dup">Duplicate</button>
+          <button type="button" class="pg-download" title="Download as one .html file">Download</button>
+          <button type="button" class="pg-clearstore" title="Clear the localStorage data this project has saved">Clear saved data</button>
+          <button type="button" class="pg-del">Delete</button>
+        </div>
+      </div>
+      <div class="pg-work">
+        <div class="pg-code"><div class="pg-tabs" role="tablist" aria-label="Files"></div><div class="pg-editors"></div></div>
+        <div class="pg-split" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+        <div class="pg-view">
+          <div class="pg-view-head">Preview</div>
+          <iframe class="pg-frame" title="Preview of your project" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+          <details class="pg-console" open>
+            <summary>Console <span class="pg-console-count"></span></summary>
+            <div class="pg-console-tools"><button type="button" class="pg-clearlog">Clear</button></div>
+            <div class="pg-console-out" role="log"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details class="pg-help callout callout-tip"><summary><b>Tips</b></summary>
+    <ul>
+      <li>Each project has three files: <code>index.html</code>, <code>style.css</code> and <code>script.js</code>. Link them as usual with <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> and <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>. If you leave the links out, they are added for you.</li>
+      <li>With <b>Auto-run</b> on, the preview updates as you type. Press <b>Ctrl+Enter</b> to run at any time.</li>
+      <li><b>Tab</b> and <b>Shift+Tab</b> indent and unindent; new lines keep your indenting.</li>
+      <li><code>console.log()</code> output and errors (with line numbers) appear in the Console under the preview.</li>
+      <li><code>localStorage</code> works in your projects, and each project keeps its own saved data. <b>Clear saved data</b> wipes it.</li>
+      <li>Images need a full web address (starting with <code>https://</code>). Links to other pages don't open inside the preview.</li>
+      <li><b>Download</b> saves the project as one <code>.html</code> file you can open in any browser or hand in. <b>Open an .html file</b> brings one back in.</li>
+    </ul>
+  </details>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</div>
+</main>
+<script src="assets/app.js"></script>
+<script src="assets/playground.js"></script>
+</body>
+</html>

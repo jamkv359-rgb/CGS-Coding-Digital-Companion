@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A village · RPG Game · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="rpg-1" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>RPG Game</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>RPG Game</summary><ol>
+<li><a href="rpg-1.html" data-p="rpg-1" class="current" aria-current="page"><span class="nav-num">2.1</span>A village</a></li>
+<li><a href="rpg-2.html" data-p="rpg-2"><span class="nav-num">2.2</span>Basic spellcasting</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">RPG Game</div>
+    <span class="ch-num">Chapter <b>2.1</b></span>
+    <h1>A village</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-part-1-download-the-assets">Part 1: download the assets</a></li><li><a href="#s-part-2-make-a-player">Part 2: make a player</a></li><li><a href="#s-how-the-playermove-script-works">How the PlayerMove script works</a></li><li><a href="#s-part-3-a-village-and-forest">Part 3: a village and forest</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/rpg/k018-i001.png" alt="A low-poly fantasy village with timber houses surrounded by pine trees" loading="lazy"><figcaption>A low-poly fantasy village with timber houses surrounded by pine trees</figcaption></figure></div>
+<p>For the next few weeks, we'll make a small RPG-type game, with ideas such as a <strong>quest system</strong> and a system to manage the player's <strong>health and money</strong>.</p>
+<p>Today you'll download some assets and build a level with a village, a forest and NPC (non-player) characters. We'll make a basic player and, just like the Swarm project, use mouse clicks and a <strong>NavMesh</strong> to move them around the level.</p></div><details class="sec" id="s-part-1-download-the-assets"><summary><h2>Part 1: download the assets</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Make a new project! Download these zipped folders, unzip them, and drag them into your Assets folder:</p>
+<ul><li><a href="https://drive.google.com/file/d/1wX0Ot8CVYJ-vPbPgQ_nIBn-NzyAB-uxR/view?usp=sharing" target="_blank" rel="noopener">Village assets</a></li><li><a href="https://drive.google.com/file/d/11cVndjuv0zxSebgN9vVwvdYTvIV_zCbL/view?usp=sharing" target="_blank" rel="noopener">Character assets</a></li><li>the <a href="https://drive.google.com/file/d/1HF7aIviuLirFDTsoX9X0wKeTMYbShEMW/view?usp=sharing" target="_blank" rel="noopener">PlayerMove script</a> (really just the SwarmMove script again).</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-make-a-player"><summary><h2>Part 2: make a player</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Make a cube at 0, 0, 0 called <strong>Floor</strong>, scaled to X:100 Y:1 Z:100. The other assets sit on this. (A large cube like this makes the NavMesh reliable.)</li><li>In the Assets folder, open <strong>PolygonFantasyCharacters &rarr; Prefab</strong>, and drag any character model into the Scene. Rename it <strong>Player</strong>.</li><li>If you like, open the player's child objects (Root &rarr; Hips &rarr; Spine...) and rotate <strong>Shoulder_L</strong> and <strong>Shoulder_R</strong> so it isn't stuck in a T-pose.</li><li>Drag the <strong>PlayerMove</strong> script onto the Player.</li><li>Add a <strong>NavMeshAgent</strong> component. Change its Speed and Acceleration to e.g. 15 and 30, so it moves faster.</li><li>Drag the <strong>Main Camera</strong> onto the Player, and position it to look from behind the player. Making the camera a child of the player is another way to make it follow the player (instead of a CameraFollow script).</li><li>Go to <strong>Window &rarr; AI &rarr; Navigation</strong>. Make the floor <strong>Navigation Static</strong>, and <strong>bake</strong> a NavMesh.</li></ul>
+<p>Press Play and check you can click to move the player.</p>
+</div></details>
+<details class="sec" id="s-how-the-playermove-script-works"><summary><h2>How the PlayerMove script works</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class PlayerMove : MonoBehaviour
+{
+    NavMeshAgent agent;
+
+    void Start()
+    {
+        agent = GetComponent&lt;NavMeshAgent&gt;();
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit, 100))
+            {
+                agent.destination = hit.point;
+            }
+        }
+    }
+}</code></pre></div>
+<ul><li><code>using UnityEngine.AI;</code> imports the code for NavMesh, and <code>Start</code> gets the player's <strong>NavMeshAgent</strong> component.</li><li><code>Input.GetMouseButtonDown(0)</code> checks if the user clicked the <strong>left</strong> mouse button.</li><li><code>RaycastHit hit;</code> defines a variable for what a ray hits. A <strong>raycast</strong> is a line (ray) shot through the scene; when it hits an object, the information is recorded in a RaycastHit.</li><li><code>Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit, 100)</code> shoots a ray from the camera through the mouse position, up to 100 units. <code>out hit</code> means information about what it hits is stored in <code>hit</code>.</li><li><code>agent.destination = hit.point;</code> tells the NavMesh agent to walk to where the ray hit. (It's <code>hit.point</code>, not <code>hit.position</code>.)</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>Physics.Raycast(ray, out hitInfo, maxDistance)</code></td><td>Casts a ray up to <code>maxDistance</code> long. If it hits something, the information is stored in <code>hitInfo</code>.</td></tr><tr><td><code>hit.point</code></td><td>The Vector3 position where the ray hit something.</td></tr><tr><td><code>hit.collider</code></td><td>What the ray hit. Use e.g. <code>hit.collider.gameObject</code> or <code>hit.collider.tag</code> to check or change the object.</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-part-3-a-village-and-forest"><summary><h2>Part 3: a village and forest</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/rpg/k018-i004.png" alt="A village corner with houses, a fence and a forest behind" loading="lazy"><figcaption>A village corner with houses, a fence and a forest behind</figcaption></figure></div>
+<ul><li>In Assets, open <strong>Tarbo-FantasyVillage &rarr; Prefabs</strong>: lots of folders of assets ready to drag into your game.</li><li>Start in <strong>Grounds</strong>: drag one of the <strong>TB_Env_Tile...</strong> prefabs into the scene. These are flat surfaces of dirt, grass or water. Place several over the white floor, and add other items from Grounds (avoid the Lake and Lakeside for now). Mounds (or later, buildings) can hide where the tiles change from dirt to grass.</li><li>Look through the <strong>Trees</strong> and <strong>Buildings_Sets</strong> folders, and build a village with a forest nearby.</li><li>Add finishing touches from <strong>Buildings_Parts</strong>, <strong>Props</strong>, <strong>RocksStones</strong> and <strong>Vegetation</strong>.</li></ul>
+<div class="task" id="rpg-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Your village</span><span class="task-count" data-total="3"></span></div><div class="task-body"><p>Your village should include at least:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>4 buildings;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>a nearby forest of 30+ trees, with a walkable path to an obvious clearing;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>4 other characters, who will become NPCs (non-player characters) that give and complete quests: 3 in the village, and 1 in the forest clearing.</span></label></div></div>
+<div class="q q-mcq" id="rpg-1-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What does <code>agent.destination = hit.point;</code> do?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="rpg-1-q1" value="0"><span>Teleports the player to where you clicked</span></label>
+<label class="opt"><input type="radio" name="rpg-1-q1" value="1"><span>Makes the NavMesh agent walk to the point where the ray hit</span></label>
+<label class="opt"><input type="radio" name="rpg-1-q1" value="2"><span>Destroys the object you clicked</span></label>
+<label class="opt"><input type="radio" name="rpg-1-q1" value="3"><span>Moves the camera</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="rpg-1-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>Input.GetMouseButtonDown(</code><input class="blank" type="text" id="rpg-1-q2-b0" data-answer="[&quot;0&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>)</code> checks for a click of the <strong>left</strong> mouse button. A <select class="blank" id="rpg-1-q2-b1" data-answer="[&quot;raycast&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="collider">collider</option><option value="prefab">prefab</option><option value="raycast">raycast</option></select> shoots a line through the scene to find what the mouse is over.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="rpg-1-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2.1: First quest (get me some carrots)</span><span class="task-count" data-total="8"></span></div><div class="task-body"><p><strong>Part 1: show health, money, quests and conversations on screen</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/rpg/k016-i001.png" alt="The game with Health: 100 and Money: 0 in the top left, a conversation panel in the bottom left and a quest panel in the bottom right" loading="lazy"><figcaption>The game with Health: 100 and Money: 0 in the top left, a conversation panel in the bottom left and a quest panel in the bottom right</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add two text objects to the Canvas for <strong>Health</strong> and <strong>Money</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Right-click in the Hierarchy and choose <strong>UI &rarr; Panel</strong> (a flat background for text). Add a <strong>Text - TextMeshPro</strong> inside it for conversations.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Make 2 panels: one anchored to the left for <strong>conversations</strong> with NPCs, and one to the right for <strong>quests</strong>.</span></label><p><strong>Part 2: start a quest</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Make an empty game object called <strong>GameController</strong>, with a new script called <strong>QuestSystem</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>When the player goes within a certain distance of the character in the forest, the conversation panel says something like <em>Strange man: "Hiya there, I can give you a reward if you fetch me 3 carrots!"</em>, and the quest panel says <em>Current quest: "Find 3 more carrots and return to the strange man."</em></span></label><p><strong>Part 3: complete the quest</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Put 3 carrots around the village, tagged <strong>Carrot</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>When the player goes close to any carrot, update the quest panel (e.g. "Find 1 more carrot") and destroy that carrot.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>When the player returns to the man after "picking up" 3 carrots, change the conversation (e.g. "Thank you! Here is 20 monies!"), change the quest to "-", and update Money to 20.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One possible QuestSystem script. <code>Vector3.Distance(a, b)</code> gives the distance between two positions, and <code>FindGameObjectsWithTag</code> gives a list of all the carrots still in the game.</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class QuestSystem : MonoBehaviour
+{
+    public GameObject player;
+    public GameObject strangeMan;
+    public TextMeshProUGUI convoText;
+    public TextMeshProUGUI questText;
+    public TextMeshProUGUI moneyText;
+
+    bool questStarted = false;
+    bool questFinished = false;
+    int carrotsFound = 0;
+    int money = 0;
+
+    void Update()
+    {
+        float distanceToMan = Vector3.Distance(player.transform.position, strangeMan.transform.position);
+
+        // start the quest
+        if (distanceToMan &lt; 5f &amp;&amp; questStarted == false)
+        {
+            questStarted = true;
+            convoText.text = &quot;Strange man: \&quot;Hiya there, I can give you a reward if you fetch me 3 carrots!\&quot;&quot;;
+            questText.text = &quot;Current quest: Find 3 more carrots and return to the strange man.&quot;;
+        }
+
+        // pick up carrots
+        if (questStarted &amp;&amp; questFinished == false)
+        {
+            foreach (GameObject carrot in GameObject.FindGameObjectsWithTag(&quot;Carrot&quot;))
+            {
+                if (Vector3.Distance(player.transform.position, carrot.transform.position) &lt; 2f)
+                {
+                    carrotsFound += 1;
+                    questText.text = &quot;Current quest: Find &quot; + (3 - carrotsFound) + &quot; more carrots.&quot;;
+                    Destroy(carrot);
+                }
+            }
+        }
+
+        // finish the quest
+        if (carrotsFound &gt;= 3 &amp;&amp; distanceToMan &lt; 5f &amp;&amp; questFinished == false)
+        {
+            questFinished = true;
+            convoText.text = &quot;Strange man: \&quot;Thank you! Here is 20 monies!\&quot;&quot;;
+            questText.text = &quot;Current quest: -&quot;;
+            money += 20;
+            moneyText.text = &quot;Money: &quot; + money;
+        }
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tank-7.html"><small>Previous · Tank Wars (Paint Wars)</small><span>P. Practice project: Paint Wars!</span></a><a class="pn next" href="rpg-2.html"><small>Next</small><span>2.2. Basic spellcasting</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

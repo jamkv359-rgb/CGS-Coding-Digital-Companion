@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated mini-patterns · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-7" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7" class="current" aria-current="page"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>7</b></span>
+    <h1>Repeated mini-patterns</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-lighting-two-places-at-once">Lighting two places at once</a></li><li><a href="#s-making-lights-move-backwards">Making lights move backwards</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Now let's make patterns where several LEDs turn on at once, creating little patterns across the strip.</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/ard/k069-s02_002.gif" alt="A pattern repeating in several places along the strip" loading="lazy"><figcaption>A pattern repeating in several places along the strip</figcaption></figure></div></div><details class="sec" id="s-lighting-two-places-at-once"><summary><h2>Lighting two places at once</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>We want to turn on lights 0 and 5, then lights 1 and 6, then 2 and 7, then 3 and 8, then 4 and 9. This code only does the first part. What is missing?</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;5; light++) {
+    leds[light] = CRGB::Red;
+    FastLED.show();
+    delay(1000);
+  }
+}</code></pre></div>
+<p>Here is our first repeated "mini-pattern":</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;5; light++) {
+    leds[light] = CRGB::Red;
+    leds[5+light] = CRGB::Red;
+    FastLED.show();
+    delay(1000);
+  }
+}</code></pre></div>
+<ul><li><code>leds[light]</code> sets the LEDs <strong>0, 1, 2, 3, 4</strong>;</li><li><code>leds[5+light]</code> sets the LEDs <strong>5, 6, 7, 8, 9</strong>.</li></ul>
+<details class="sub" id="s-walkthrough-tracing-the-loop" open><summary><h3>Walkthrough: tracing the loop</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<div class="table-wrap"><table><thead><tr><th>Iteration</th><th><code>light</code></th><th><code>light &lt; 5</code>?</th><th><code>leds[light]</code></th><th><code>leds[5+light]</code></th></tr></thead><tbody><tr><td>1st</td><td>0</td><td>true</td><td>0</td><td>5</td></tr><tr><td>2nd</td><td>1</td><td>true</td><td>1</td><td>6</td></tr><tr><td>3rd</td><td>2</td><td>true</td><td>2</td><td>7</td></tr><tr><td>4th</td><td>3</td><td>true</td><td>3</td><td>8</td></tr><tr><td>5th</td><td>4</td><td>true</td><td>4</td><td>9</td></tr><tr><td>6th</td><td>5</td><td><strong>false</strong>: the loop stops</td><td></td><td></td></tr></tbody></table></div>
+<p>After each iteration, <code>FastLED.show()</code> shows the lights, <code>delay(1000)</code> waits, and <code>light++</code> adds 1.</p>
+</div></details>
+</div></details>
+<details class="sec" id="s-making-lights-move-backwards"><summary><h2>Making lights move backwards</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>What could you put in the blank so the strip fills up from the <strong>end</strong> instead of the start?</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;30; light++) {
+    leds[_____] = CRGB::Red;
+    FastLED.show();
+    delay(1000);
+  }
+}</code></pre></div>
+<div class="q q-fill" id="ard-7-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Fill in the blank: <code>leds[</code><input class="blank" type="text" id="ard-7-q1-b0" data-answer="[&quot;29-light&quot;, &quot;29 - light&quot;]" style="width:12ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>] = CRGB::Red;</code></p></div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p><code>leds[29-light]</code> counts 29, 28, 27, 26 and so on, all the way down to 0.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-7-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 8: Patterns at multiple points on the strip</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p><strong>Pattern 8A: a different colour in each third</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make each third of the strip a different colour, with one light in each third turning on together, one at a time. Try to use just one for loop.</span></label><p><strong>Pattern 8B: from both ends into the middle</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Turn on the first and last lights, wait a second, then the second and second-last lights, and so on, until all the lights are on.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>At the end of the loop, turn all the lights off so it can start again.</span></label><p><strong>Pattern 8C: from the middle outwards</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Start in the middle of the strip and turn the lights on one at a time, moving outwards, until all the lights are on.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to write Pattern 8A, with thirds starting at LEDs 0, 10 and 20:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;10; light++) {
+    leds[light] = CRGB::Red;
+    leds[10+light] = CRGB::Green;
+    leds[20+light] = CRGB::Blue;
+    FastLED.show();
+    delay(500);
+  }
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::Black;
+  }
+  FastLED.show();
+  delay(500);
+}</code></pre></div>
+<p>And Pattern 8B: <code>leds[light]</code> and <code>leds[29-light]</code> meet in the middle after 15 steps.</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int light=0; light&lt;15; light++) {
+    leds[light] = CRGB::Purple;
+    leds[29-light] = CRGB::Purple;
+    FastLED.show();
+    delay(1000);
+  }
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::Black;
+  }
+  FastLED.show();
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ard-6.html"><small>Previous</small><span>6. Advanced for loops</span></a><a class="pn next" href="ard-8.html"><small>Next</small><span>8. Random numbers</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

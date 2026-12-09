@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copycat puzzle · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-7" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7" class="current" aria-current="page"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.7</b></span>
+    <h1>Copycat puzzle</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-part-1-set-up-the-scene">Part 1: set up the scene</a></li><li><a href="#s-part-2-create-a-light-sequence">Part 2: create a light sequence</a></li><li><a href="#s-part-3-repeating-the-sequence">Part 3: repeating the sequence</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/esc/k015-i001.gif" alt="A wall with four light panels, and the panels lighting up one after another" loading="lazy"><figcaption>A wall with four light panels, and the panels lighting up one after another</figcaption></figure></div>
+<p>In this puzzle, a light sequence plays, and the player must click the lights in the same order to open the door!</p></div><details class="sec" id="s-part-1-set-up-the-scene"><summary><h2>Part 1: set up the scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Place in the scene at least:</p>
+<ul><li>a <strong>button</strong> that starts the light sequence;</li><li><strong>four cubes</strong> to light up, with materials.</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-create-a-light-sequence"><summary><h2>Part 2: create a light sequence</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>When the button is pressed, the lights should flash one by one in a sequence. Before looking at the code, plan it: <em>What is the objective of the script? How will it be achieved in code?</em></p>
+<p>Make a script on the button called <strong>LightSequence</strong>, with these variables:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public GameObject[] lights;
+public Material[] materials;
+
+float timer = 0f;
+float totalTimer = 4f;
+
+bool sequenceRunning = false;</code></pre></div>
+<ul><li><code>lights</code> is a list of the lights;</li><li><code>materials</code> is a list of materials, including the "off" material;</li><li><code>timer</code> and <code>totalTimer</code> time the sequence;</li><li><code>sequenceRunning</code> says whether the lights are flashing right now.</li></ul>
+<p>Put this code in <code>Update</code> to flash the lights. It assumes the lights flash one by one in order (you can change this), and there are two materials: <code>materials[0]</code> is <strong>off</strong> and <code>materials[1]</code> is <strong>on</strong>.</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (sequenceRunning)
+{
+    timer -= Time.deltaTime;
+    if (timer &lt; 4f &amp;&amp; timer &gt; 3f)
+    {
+        lights[0].GetComponent&lt;MeshRenderer&gt;().material = materials[1];
+    }
+    else if (timer &lt; 3f &amp;&amp; timer &gt; 2f)
+    {
+        lights[0].GetComponent&lt;MeshRenderer&gt;().material = materials[0];
+        lights[1].GetComponent&lt;MeshRenderer&gt;().material = materials[1];
+    }
+    else if (timer &lt; 2f &amp;&amp; timer &gt; 1f)
+    {
+        lights[1].GetComponent&lt;MeshRenderer&gt;().material = materials[0];
+        lights[2].GetComponent&lt;MeshRenderer&gt;().material = materials[1];
+    }
+    else if (timer &lt; 1f &amp;&amp; timer &gt; 0f)
+    {
+        lights[2].GetComponent&lt;MeshRenderer&gt;().material = materials[0];
+        lights[3].GetComponent&lt;MeshRenderer&gt;().material = materials[1];
+    }
+    else if (timer &lt; 0f)
+    {
+        lights[3].GetComponent&lt;MeshRenderer&gt;().material = materials[0];
+        sequenceRunning = false;
+        timer = totalTimer;
+    }
+}</code></pre></div>
+<p>When the player clicks the button, start the sequence and reset the timer:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>private void OnMouseDown()
+{
+    sequenceRunning = true;
+    timer = totalTimer;
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-part-3-repeating-the-sequence"><summary><h2>Part 3: repeating the sequence</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>After the sequence, the player clicks the lights in order to open the door. Add to <strong>LightSequence</strong>: a function that checks whether the light pressed is the correct next light, and opening the door if the whole sequence is entered correctly. Again, plan it first!</p>
+<p>These are the extra variables: an array of the lights in the <strong>correct order</strong>, and an int for where the player is up to in the sequence:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public GameObject[] correctSequence;
+public int currentLight;
+
+public GameObject doorRoom6;
+bool doorOpen = false;
+public AudioClip doorSound;</code></pre></div>
+<p>This function runs each time the player presses a light, to check whether it was the right one:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public void CheckLight(GameObject pressedLight)
+{
+    if (!sequenceRunning &amp;&amp; doorOpen == false)
+    {
+        if (pressedLight == correctSequence[currentLight])
+        {
+            currentLight++;
+            if (currentLight == 4)
+            {
+                AudioSource.PlayClipAtPoint(doorSound, transform.position);
+                doorRoom6.transform.Rotate(0f, 90f, 0f);
+                doorOpen = true;
+            }
+        }
+        else
+        {
+            currentLight = 0;
+        }
+    }
+}</code></pre></div>
+<p>Now run this function from the lights themselves. Create a script on a light called <strong>LightPress</strong>:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public LightSequence lightSequence;
+
+private void OnMouseDown()
+{
+    lightSequence.CheckLight(gameObject);
+}</code></pre></div>
+<p>Add this script to the other lights, and set the public variables!</p>
+<div class="q q-fill" id="esc-7-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>In <code>CheckLight</code>, the player has entered the whole sequence when <code>currentLight</code> equals <input class="blank" type="text" id="esc-7-q1-b0" data-answer="[&quot;4&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">. A wrong light sets <code>currentLight</code> back to <input class="blank" type="text" id="esc-7-q1-b1" data-answer="[&quot;0&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="esc-7-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>In <code>LightPress</code>, what does <code>lightSequence.CheckLight(gameObject);</code> send to the function?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="esc-7-q2" value="0"><span>The button</span></label>
+<label class="opt"><input type="radio" name="esc-7-q2" value="1"><span>The light that was clicked (the object this script is on)</span></label>
+<label class="opt"><input type="radio" name="esc-7-q2" value="2"><span>The door</span></label>
+<label class="opt"><input type="radio" name="esc-7-q2" value="3"><span>The whole list of lights</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="esc-7-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.6: Combination lock puzzle</span><span class="task-count" data-total="9"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/esc/k006-i001.png" alt="A combination lock on a wall: four numbers (4, 5, 2, 6) with an up button above and a down button below each" loading="lazy"><figcaption>A combination lock on a wall: four numbers (4, 5, 2, 6) with an up button above and a down button below each</figcaption></figure></div>
+<p>Make a combination lock: the player finds the right combination to open the door.</p>
+<p><strong>Part 1: set up the puzzle</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Download the <a href="https://drive.google.com/file/d/19bHTX3f2Y_gdBpwtIxXdWCWBJxNX32FN/view?usp=sharing" target="_blank" rel="noopener">arrow button asset</a>, drag in the button, and add a <strong>Mesh Collider</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Put the button where the lock should be (e.g. next to the door). Duplicate it, so one points up and one points down.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add text for the first number, using <strong>3D Object &rarr; Text - TextMeshPro</strong> so it sits on the wall.</span></label><p><strong>Part 2: the scripts</strong> (get the first number working, then duplicate)</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Create an empty object called <strong>ComboLock</strong> with a <strong>ComboLockController</strong> script. It needs: an array of the lock's current numbers; an array of the number texts (to update them); the usual door variables (door object and bool); and optional door audio.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>In <code>Update</code>, if the door isn't open and the digits are the correct combination, open the door.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Write a function <strong>ChangeValue</strong> with two parameters: whether it's an <strong>up</strong> or <strong>down</strong> button, and <strong>which number</strong> in the lock it changes. If up, add 1 (but if it reaches 10, keep it at 9); if down, subtract 1 (but if it reaches -1, keep it at 0). Then update the text on screen.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>On the buttons, create a <strong>ChangeNumber</strong> script with: a reference to the ComboLockController; a variable for up or down; and a variable for which number it changes. In <code>OnMouseDown</code>, run <code>ChangeValue</code> with the two variables.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Assign all the public variables, and test the buttons.</span></label><p><strong>Part 3: expand the lock</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Duplicate the working text and buttons for more digits, updating the public variables and adding any extra code.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to write the two scripts (for a 4-digit lock with the combination 4, 5, 2, 6):</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+using TMPro;
+
+public class ComboLockController : MonoBehaviour
+{
+    public int[] numbers = { 0, 0, 0, 0 };
+    public int[] combination = { 4, 5, 2, 6 };
+    public TextMeshPro[] numberTexts;
+
+    public GameObject door;
+    bool doorOpen = false;
+
+    void Update()
+    {
+        if (doorOpen == false &amp;&amp;
+            numbers[0] == combination[0] &amp;&amp; numbers[1] == combination[1] &amp;&amp;
+            numbers[2] == combination[2] &amp;&amp; numbers[3] == combination[3])
+        {
+            door.transform.Rotate(0f, 90f, 0f);
+            doorOpen = true;
+        }
+    }
+
+    public void ChangeValue(bool isUp, int index)
+    {
+        if (isUp)
+        {
+            numbers[index] += 1;
+            if (numbers[index] == 10) numbers[index] = 9;
+        }
+        else
+        {
+            numbers[index] -= 1;
+            if (numbers[index] == -1) numbers[index] = 0;
+        }
+        numberTexts[index].text = numbers[index].ToString();
+    }
+}</code></pre></div>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class ChangeNumber : MonoBehaviour
+{
+    public ComboLockController comboLock;
+    public bool isUp;
+    public int index;
+
+    private void OnMouseDown()
+    {
+        comboLock.ChangeValue(isUp, index);
+    }
+}</code></pre></div></div></details></div>
+<div class="task" id="esc-7-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.7: Light improvement</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:440px"><img src="img/esc/k007-i001.png" alt="The four light panels, three lit green" loading="lazy"><figcaption>The four light panels, three lit green</figcaption></figure></div>
+<p><strong>Part 1: improve the copycat puzzle.</strong> At the moment the player gets no feedback when they click the lights, so they don't know if they were right, or if the sequence restarted.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Give feedback when the <strong>correct</strong> light is clicked, e.g. turn it green (permanently, or for a second).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Give feedback when a <strong>wrong</strong> light is clicked, e.g. turn it, or all the lights, red to show the puzzle has restarted.</span></label><p><strong>Extension: more puzzles</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add more light sequences of increasing difficulty (3 lights, then 4, and so on).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Add a separate puzzle that is triggered once the light puzzle is solved.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="esc-6.html"><small>Previous</small><span>3.6. Arrays and functions</span></a><a class="pn next" href="esc-8.html"><small>Next</small><span>P. Major project: Escape room</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>While loops · Games &amp; Data Structures · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsg-2" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Games &amp; Data Structures</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>Games &amp; Data Structures</summary><ol>
+<li><a href="jsg-1.html" data-p="jsg-1"><span class="nav-num">6</span>Random numbers and user input</a></li>
+<li><a href="jsg-2.html" data-p="jsg-2" class="current" aria-current="page"><span class="nav-num">7</span>While loops</a></li>
+<li><a href="jsg-3.html" data-p="jsg-3"><span class="nav-num">8</span>Nested arrays and objects</a></li>
+<li><a href="jsg-4.html" data-p="jsg-4"><span class="nav-num">9</span>Hangman and quiz</a></li>
+<li><a href="jsg-5.html" data-p="jsg-5"><span class="nav-num">P1</span>Project 1: Text-scenario game</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Games &amp; Data Structures</div>
+    <span class="ch-num">Chapter <b>7</b></span>
+    <h1>While loops</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-intro-to-while-loops">Intro to while loops</a></li><li><a href="#s-while-loops-vs-for-loops">While loops vs for loops</a></li><li><a href="#s-examples">Examples</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-intro-to-while-loops"><summary><h2>Intro to while loops</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A <strong>while loop</strong> checks a condition at the top. If it is true, it runs the code inside, then checks again. It keeps going as long as the condition is true, so the code inside usually changes something so the condition eventually becomes false.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 1;
+while (score &lt; 5) {
+    console.log(&quot;score is &quot; + score);
+    score++;     // without this, the loop would never end!
+}
+console.log(&quot;Finished with score &quot; + score);</code></pre></div>
+<aside class="callout callout-warn"><div class="callout-title">Infinite loops</div><p>If the condition never becomes false, the loop runs forever and the page freezes. If that happens in <strong>Try it</strong>, reload the page.</p></aside>
+</div></details>
+<details class="sec" id="s-while-loops-vs-for-loops"><summary><h2>While loops vs for loops</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Loop</th><th>Runs</th><th>Use it when</th></tr></thead><tbody><tr><td>for</td><td>a set number of times</td><td>you know how many times (e.g. 3 times), or you're going through an array or string</td></tr><tr><td>while</td><td>usually an unknown number of times</td><td>you keep going until something happens, e.g. the player guesses correctly or runs out of health</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-examples"><summary><h2>Examples</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><strong>Example 1</strong> keeps flipping a coin until it lands on Tails, and returns how many flips it took. The variables are made <em>before</em> the loop, because the condition checks <code>coin</code>:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function dontGetTails() {
+    let numTries = 0;
+    let coin = &quot;&quot;;
+    while (coin !== &quot;Tails&quot;) {
+        numTries += 1;
+        if (Math.random() &lt; 0.5) {
+            coin = &quot;Tails&quot;;
+        } else {
+            coin = &quot;Heads&quot;;
+        }
+    }
+    return numTries;
+}
+console.log(dontGetTails());</code></pre></div>
+<p><strong>Example 2</strong> makes the user keep guessing a colour until they get it right:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function guessTheColour() {
+    let answer = &quot;red&quot;;
+    let guess = &quot;&quot;;
+    while (answer !== guess) {
+        guess = prompt(&quot;Choose a colour:&quot;);
+    }
+    console.log(&quot;You got it right!&quot;);
+}
+guessTheColour();</code></pre></div>
+<div class="q q-mcq" id="jsg-2-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which is the best loop for "keep asking until the player types <em>quit</em>"?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="jsg-2-q1" value="0"><span>a for loop that runs 10 times</span></label>
+<label class="opt"><input type="radio" name="jsg-2-q1" value="1"><span>a while loop</span></label>
+<label class="opt"><input type="radio" name="jsg-2-q1" value="2"><span>a for...of loop</span></label>
+<label class="opt"><input type="radio" name="jsg-2-q1" value="3"><span>a for...in loop</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="jsg-2-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>let n = 1;
+while (n &lt; 20) {
+    n = n * 2;
+}</code></pre></div>
+<p>After this code, <code>n</code> is <input class="blank" type="text" id="jsg-2-q2-b0" data-answer="[&quot;32&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>n goes 1, 2, 4, 8, 16, 32. When n is 32 the condition <code>n &lt; 20</code> is false, so the loop stops.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="jsg-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 8: games with loops</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p>Check each function as you go, with <code>console.log()</code> or by playing it.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>healUntilHealthIsFull</code></strong>: set <code>health</code> to 20. In a while loop, add 10 until health is 100 or more, printing e.g. "health is 20" at each step.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>getToTwenty</code></strong>: using <code>dieRoll()</code> from Exercise 6, roll until the total is 20 or more. Keep track of the total and the number of rolls, and print how many rolls it took.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>guessTheRandomColour</code></strong>: like <code>guessTheColour</code>, but pick the answer randomly from a list of 5 colours. Make it not case-sensitive (Red, red and RED all count).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>d. <code>guessTheNumber2</code></strong>: like <code>guessTheNumber</code> from Exercise 7, but the player keeps guessing until they're right. Then tell them how many guesses it took.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function dieRoll() {
+    return Math.floor(Math.random() * 6) + 1;
+}
+
+function healUntilHealthIsFull() {
+    let health = 20;
+    while (health &lt; 100) {
+        console.log(&quot;health is &quot; + health);
+        health += 10;
+    }
+    console.log(&quot;health is &quot; + health + &quot; - full!&quot;);
+}
+
+function getToTwenty() {
+    let total = 0;
+    let rolls = 0;
+    while (total &lt; 20) {
+        total += dieRoll();
+        rolls++;
+    }
+    console.log(`It took ${rolls} rolls to reach ${total}`);
+}
+
+function guessTheRandomColour() {
+    let colours = [&quot;red&quot;, &quot;blue&quot;, &quot;green&quot;, &quot;yellow&quot;, &quot;purple&quot;];
+    let answer = colours[Math.floor(Math.random() * colours.length)];
+    let guess = &quot;&quot;;
+    while (guess !== answer) {
+        guess = prompt(&quot;Guess the colour: red, blue, green, yellow or purple&quot;).toLowerCase();
+    }
+    console.log(&quot;You got it right!&quot;);
+}
+
+function guessTheNumber2() {
+    let randNum = Math.floor(Math.random() * 100) + 1;
+    let guesses = 0;
+    let guess = 0;
+    while (guess !== randNum) {
+        guess = parseInt(prompt(&quot;Guess a number between 1 and 100&quot;));
+        guesses++;
+        if (guess &gt; randNum) {
+            alert(&quot;Lower!&quot;);
+        } else if (guess &lt; randNum) {
+            alert(&quot;Higher!&quot;);
+        }
+    }
+    console.log(`You got it in ${guesses} guesses!`);
+}
+
+healUntilHealthIsFull();
+getToTwenty();
+// guessTheRandomColour();   // remove the // to play
+// guessTheNumber2();</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsg-1.html"><small>Previous</small><span>6. Random numbers and user input</span></a><a class="pn next" href="jsg-3.html"><small>Next</small><span>8. Nested arrays and objects</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

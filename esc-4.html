@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing puzzles · Escape Room · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="esc-4" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Escape Room</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Escape Room</summary><ol>
+<li><a href="esc-1.html" data-p="esc-1"><span class="nav-num">3.1</span>Lights, camera, action!</a></li>
+<li><a href="esc-2.html" data-p="esc-2"><span class="nav-num">3.2</span>Opening doors</a></li>
+<li><a href="esc-3.html" data-p="esc-3"><span class="nav-num">3.3</span>Glow in the dark</a></li>
+<li><a href="esc-4.html" data-p="esc-4" class="current" aria-current="page"><span class="nav-num">3.4</span>Managing puzzles</a></li>
+<li><a href="esc-5.html" data-p="esc-5"><span class="nav-num">3.5</span>Sound effects</a></li>
+<li><a href="esc-6.html" data-p="esc-6"><span class="nav-num">3.6</span>Arrays and functions</a></li>
+<li><a href="esc-7.html" data-p="esc-7"><span class="nav-num">3.7</span>Copycat puzzle</a></li>
+<li><a href="esc-8.html" data-p="esc-8"><span class="nav-num">P</span>Major project: Escape room</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Escape Room</div>
+    <span class="ch-num">Chapter <b>3.4</b></span>
+    <h1>Managing puzzles</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (1 sections)</summary><ol><li><a href="#s-part-1-set-up-the-scene">Part 1: set up the scene</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/esc/k012-i001.png" alt="A blue key lying on a patterned rug" loading="lazy"><figcaption>A blue key lying on a patterned rug</figcaption></figure></div></div><details class="sec" id="s-part-1-set-up-the-scene"><summary><h2>Part 1: set up the scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Download <a href="https://drive.google.com/file/d/1_KWKyoXyruVMp1832fmXltdlpdVA0_LR/view?usp=sharing" target="_blank" rel="noopener">these keys</a> and add them to Room 3.</li><li>Add a key, and give it a <strong>Box Collider</strong> with <strong>Is Trigger</strong> ticked. Edit the collider to fit the key.</li><li>Add a small panel near the door with a box inside: it shows the player when they've collected the key.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:320px"><img src="img/esc/k012-i003.png" alt="A grey panel on the wall with a dark square in the middle" loading="lazy"><figcaption>A grey panel on the wall with a dark square in the middle</figcaption></figure></div>
+<ul><li>Create an empty object called <strong>LightPuzzle</strong>, with a new script called <strong>LightPuzzleController</strong>. Its job is to count how many keys have been collected, and so when the door should open:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public class LightPuzzleController : MonoBehaviour
+{
+    public int numKeys = 0;
+
+    public GameObject doorRoom3;
+    bool doorOpen = false;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (doorOpen == false &amp;&amp; numKeys == 1)
+        {
+            doorRoom3.transform.Rotate(0f, 90f, 0f);
+            doorOpen = true;
+        }
+    }
+}</code></pre></div>
+<ul><li>On the <strong>Key</strong>, add a new script called <strong>CollectKey</strong>. Its job is to add to the key count when the player walks into the key:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public class CollectKey : MonoBehaviour
+{
+    public LightPuzzleController lightPuzzleController;
+    public GameObject panel;
+    public Material foundMaterial;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == &quot;Player&quot;)
+        {
+            lightPuzzleController.numKeys += 1;
+            panel.GetComponent&lt;MeshRenderer&gt;().material = foundMaterial;
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div>
+<ul><li>Back in Unity, set the public variables: drag the <strong>LightPuzzle</strong> object into the <code>lightPuzzleController</code> slot, drag in the panel and a material of your choice, and drag the door into LightPuzzleController's <code>doorRoom3</code> slot.</li></ul>
+<div class="q q-short" id="esc-4-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Short answer</span></div>
+<div class="q-prompt"><p>Why keep the key count in a separate <strong>LightPuzzleController</strong> object, instead of in each key's script?</p></div>
+<textarea class="short-input" id="esc-4-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;keys destroyed&quot;, &quot;one central count&quot;, &quot;several keys&quot;]"><div class="model-title">Model answer</div><p>Each key is destroyed when it is collected, and there will be several keys. One central controller keeps a single count that all the keys add to, and decides when the door opens.</p><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="esc-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3.4: Collecting keys puzzle</span><span class="task-count" data-total="4"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/esc/k004-i001.png" alt="A doorway beside a wall panel with four coloured squares: red, green, blue and yellow" loading="lazy"><figcaption>A doorway beside a wall panel with four coloured squares: red, green, blue and yellow</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add another three keys around the scene for the player to find.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Expand the panel next to the door to four panels, one per key.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Set each key's panel and material.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Change LightPuzzleController so it waits for four keys instead of one.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="esc-3.html"><small>Previous</small><span>3.3. Glow in the dark</span></a><a class="pn next" href="esc-5.html"><small>Next</small><span>3.5. Sound effects</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

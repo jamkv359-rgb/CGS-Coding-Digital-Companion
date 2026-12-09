@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions · JavaScript Foundations · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js10-2" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript Foundations</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript Foundations</summary><ol>
+<li><a href="js10-1.html" data-p="js10-1"><span class="nav-num">1.1</span>Recap: variables and if statements</a></li>
+<li><a href="js10-2.html" data-p="js10-2" class="current" aria-current="page"><span class="nav-num">1.3</span>Functions</a></li>
+<li><a href="js10-3.html" data-p="js10-3"><span class="nav-num">1</span>Functions with input and output</a></li>
+<li><a href="js10-4.html" data-p="js10-4"><span class="nav-num">2</span>Strings</a></li>
+<li><a href="js10-5.html" data-p="js10-5"><span class="nav-num">3</span>Arrays</a></li>
+<li><a href="js10-6.html" data-p="js10-6"><span class="nav-num">4</span>For loops</a></li>
+<li><a href="js10-7.html" data-p="js10-7"><span class="nav-num">5</span>Objects</a></li>
+<li><a href="js10-8.html" data-p="js10-8"><span class="nav-num">X1</span>Extension exercises</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript Foundations</div>
+    <span class="ch-num">Chapter <b>1.3</b></span>
+    <h1>Functions</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-repetitive-code-is-a-problem">Repetitive code is a problem</a></li><li><a href="#s-functions-are-named-blocks-of-code">Functions are named blocks of code</a></li><li><a href="#s-why-use-functions">Why use functions?</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-repetitive-code-is-a-problem"><summary><h2>Repetitive code is a problem</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Look at this code. It is repetitive, hard to read, and it would be easy to make a mistake when updating it:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 0;
+score = score + 1;
+console.log(&quot;The current value of score is &quot; + score);
+score = score + 1;
+console.log(&quot;The current value of score is &quot; + score);
+score = score - 1;
+console.log(&quot;The current value of score is &quot; + score);
+score = score + 1;
+console.log(&quot;The current value of score is &quot; + score);</code></pre></div>
+</div></details>
+<details class="sec" id="s-functions-are-named-blocks-of-code"><summary><h2>Functions are named blocks of code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>function subtractOne() {
+    score = score - 1;
+    console.log(&quot;The current value of score is &quot; + score);
+}
+
+subtractOne();</code></pre></div>
+<ul><li><strong>Define</strong> the function: the keyword <code>function</code>, a name (in camelCase), <code>()</code> and the code to run inside <code>{ }</code>. The definition sits <em>above</em> where it is used.</li><li><strong>Call</strong> the function: write its name and <code>()</code> to run the code inside it.</li></ul>
+<p>Here is the code from before, using functions:</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 0;
+
+function addOne() {
+    score = score + 1;
+    console.log(&quot;The current value of score is &quot; + score);
+}
+
+function subtractOne() {
+    score = score - 1;
+    console.log(&quot;The current value of score is &quot; + score);
+}
+
+addOne();
+addOne();
+subtractOne();
+addOne();</code></pre></div>
+</div></details>
+<details class="sec" id="s-why-use-functions"><summary><h2>Why use functions?</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>The code is easier to read, because it is more descriptive.</li><li>There is less repeated code, which is easier to understand and has fewer errors: a change only needs to be made in one place.</li></ul>
+<p>Use a function whenever you need to run the same code more than once.</p>
+<div class="task" id="js10-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: score functions</span><span class="task-count" data-total="4"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Declare a <code>score</code> variable with a starting value of your choice.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Define a function that multiplies <code>score</code> by 5 and prints the result.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Define a function that divides <code>score</code> by 2 and prints the result.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Call each function at least once.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let score = 10;
+
+function multiply() {
+    score *= 5;
+    console.log(&quot;The current value of score is &quot; + score);
+}
+
+function divide() {
+    score /= 2;
+    console.log(&quot;The current value of score is &quot; + score);
+}
+
+multiply();
+divide();</code></pre></div></div></details></div>
+<div class="q q-fill" id="js10-2-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>In <code>function addOne() { ... }</code>, the line <code>addOne();</code> <select class="blank" id="js10-2-q1-b0" data-answer="[&quot;calls&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="calls">calls</option><option value="defines">defines</option><option value="deletes">deletes</option></select> the function. The function must be <select class="blank" id="js10-2-q1-b1" data-answer="[&quot;defined&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="called">called</option><option value="defined">defined</option><option value="returned">returned</option></select> before it can be used.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js10-2-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Worksheet 2: functions</span><span class="task-count" data-total="10"></span></div><div class="task-body"><p>Write each function in <code>script.js</code>, one under the other. Put <code>//</code> in front of a call to stop it running.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>1.</strong> <code>squared</code>: squares the value of a number variable and prints the result.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>2.</strong> <code>calculate</code>: takes a number variable, adds 2, multiplies by 12, then divides by 3. If the result is less than 100, print a message.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>3.</strong> <code>convertSecondsToMinutes</code>: converts a number of seconds (in a variable) to minutes and prints it.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>4.</strong> <code>grade</code>: prints a letter grade (A, B or C) based on a number variable. You decide the range for each grade.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>5.</strong> <code>updateScore</code>: make <code>playerName</code>, <code>score</code>, <code>hit</code> and <code>maxScore</code> variables. In the function:</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="6"><span>report every action to the console, using the player's name;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="7"><span>if <code>hit</code> is true, add 5 to the score, but never go over <code>maxScore</code> (if adding 5 would, set it to <code>maxScore</code> instead);</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="8"><span>if <code>hit</code> is false, take 10 off the score;</span></label><label class="task-step" style="margin-left:1.2em"><input type="checkbox" data-step="9"><span>if the score is below 0, tell the player the game is over.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span><strong>Extension:</strong> learn about <code>switch</code> statements, and the array functions <code>map</code>, <code>reduce</code> and <code>filter</code>.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let num = 7;
+function squared() {
+    console.log(num * num);
+}
+
+function calculate() {
+    let answer = (num + 2) * 12 / 3;
+    if (answer &lt; 100) {
+        console.log(&quot;The answer &quot; + answer + &quot; is less than 100&quot;);
+    }
+}
+
+let seconds = 150;
+function convertSecondsToMinutes() {
+    console.log(seconds + &quot; seconds is &quot; + seconds / 60 + &quot; minutes&quot;);
+}
+
+let mark = 72;
+function grade() {
+    if (mark &gt;= 80) {
+        console.log(&quot;A&quot;);
+    } else if (mark &gt;= 60) {
+        console.log(&quot;B&quot;);
+    } else {
+        console.log(&quot;C&quot;);
+    }
+}
+
+let playerName = &quot;Sam&quot;;
+let score = 18;
+let hit = true;
+let maxScore = 20;
+function updateScore() {
+    if (hit) {
+        if (score + 5 &gt; maxScore) {
+            score = maxScore;
+            console.log(playerName + &quot; hit! Score is now the max: &quot; + score);
+        } else {
+            score += 5;
+            console.log(playerName + &quot; hit! Score went up by 5 to &quot; + score);
+        }
+    } else {
+        score -= 10;
+        console.log(playerName + &quot; missed. Score went down by 10 to &quot; + score);
+    }
+    if (score &lt; 0) {
+        console.log(&quot;Game over, &quot; + playerName + &quot;!&quot;);
+    }
+}
+
+squared();
+calculate();
+convertSecondsToMinutes();
+grade();
+updateScore();</code></pre></div></div></details></div>
+<div class="task" id="js10-2-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 0: Ad libs and fortune teller</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p><strong>Part 1: ad libs.</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create at least three string variables for your ad lib, e.g. a noun, a verb and a place.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Write a function called <code>generateAdLibs</code> that uses them to print an ad lib, e.g. "Be kind to your Pea-footed Sneaker", where "Pea" and "Sneaker" come from variables.</span></label><p><strong>Part 2: fortune teller.</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Create at least three variables to decide a fortune, e.g. birthday, favourite colour, weather or number.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Write a function called <code>generateFortune</code> that makes decisions using these variables. Use some conditions that combine variables with <code>&amp;&amp;</code> or <code>||</code>.</span></label><p>For example: "Based on your number, you will get a place at the start of the canteen line", or "Based on your year, you will see the tram leaving without you today".</p>
+<p><strong>Part 3: improve them.</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Make <code>generateAdLibs</code> print more than one ad lib.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Print a different ad lib depending on a variable's value.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span><strong>Extension:</strong> use <code>prompt()</code> to get input from the user instead of fixed variables, and <code>alert()</code> for a pop-up. Use <code>\n</code> to start a new line in your messages.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let food = &quot;Pea&quot;;
+let thing = &quot;Sneaker&quot;;
+let place = &quot;the library&quot;;
+
+function generateAdLibs() {
+    console.log(&quot;Be kind to your &quot; + food + &quot;-footed &quot; + thing + &quot;.&quot;);
+    console.log(&quot;Never take a &quot; + thing + &quot; to &quot; + place + &quot;.&quot;);
+    if (food === &quot;Pea&quot;) {
+        console.log(&quot;Peas are the best food in &quot; + place + &quot;.&quot;);
+    }
+}
+
+let favNumber = 7;
+let birthMonth = &quot;March&quot;;
+let colour = &quot;green&quot;;
+
+function generateFortune() {
+    if (favNumber &gt; 5 &amp;&amp; colour === &quot;green&quot;) {
+        console.log(&quot;Based on your number, you will get a place at the start of the canteen line.&quot;);
+    } else if (birthMonth === &quot;December&quot; || colour === &quot;red&quot;) {
+        console.log(&quot;You will find a lost sock this week.&quot;);
+    } else {
+        console.log(&quot;You will see the tram leaving without you today.&quot;);
+    }
+}
+
+generateAdLibs();
+generateFortune();</code></pre></div></div></details></div>
+<div class="task" id="js10-2-t4"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Extension: password generator</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p><strong>Part 1.</strong> Create a password from rules the user types in, for example:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>at least two numbers;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>one special character;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>one upper case letter;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>no repeated characters;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>at least 8 characters.</span></label><p><strong>Part 2: strength indicator.</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Tell the user how strong the password is, i.e. how easy it would be to crack. Decide how you will measure strength (length, and the kinds of characters used, both matter).</span></label><p><strong>Part 3: random passwords.</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Let the user either give a set of rules plus a minimum strength, or generate a random password with a set strength.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-1.html"><small>Previous</small><span>1.1. Recap: variables and if statements</span></a><a class="pn next" href="js10-3.html"><small>Next</small><span>1. Functions with input and output</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

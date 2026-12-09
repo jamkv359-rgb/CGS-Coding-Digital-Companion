@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using JavaScript with HTML and CSS · JavaScript &amp; the Web · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsw-2" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript &amp; the Web</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript &amp; the Web</summary><ol>
+<li><a href="jsw-1.html" data-p="jsw-1"><span class="nav-num">9</span>Reading HTML and CSS</a></li>
+<li><a href="jsw-2.html" data-p="jsw-2" class="current" aria-current="page"><span class="nav-num">10</span>Using JavaScript with HTML and CSS</a></li>
+<li><a href="jsw-3.html" data-p="jsw-3"><span class="nav-num">12</span>Timers in JavaScript</a></li>
+<li><a href="jsw-4.html" data-p="jsw-4"><span class="nav-num">W</span>Web game exercises</a></li>
+<li><a href="jsw-5.html" data-p="jsw-5"><span class="nav-num">P2</span>Project 2: Pokemon-style battle</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript &amp; the Web</div>
+    <span class="ch-num">Chapter <b>10</b></span>
+    <h1>Using JavaScript with HTML and CSS</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (1 sections)</summary><ol><li><a href="#s-quick-summary">Quick summary</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>This tutorial revises two Year 9 lessons. Read through them and do their Do Now tasks:</p>
+<ul><li><a href="js9-3.html">Using JavaScript to change HTML and CSS</a></li><li><a href="js9-4.html">Changing HTML classes with JavaScript</a></li></ul></div><details class="sec" id="s-quick-summary"><summary><h2>Quick summary</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1 id=&quot;title&quot;&gt;Hello&lt;/h1&gt;
+&lt;p class=&quot;msg&quot;&gt;Click the button.&lt;/p&gt;
+&lt;input id=&quot;name-box&quot; placeholder=&quot;Your name&quot;&gt;
+&lt;button id=&quot;go&quot;&gt;Go&lt;/button&gt;
+&lt;style&gt;
+  .big { font-size: 40px; color: teal; }
+&lt;/style&gt;
+&lt;script&gt;
+  // 1. get elements
+  const title = document.querySelector(&quot;#title&quot;);
+  const msg = document.querySelector(&quot;.msg&quot;);
+  const nameBox = document.querySelector(&quot;#name-box&quot;);
+  const button = document.querySelector(&quot;#go&quot;);
+
+  // 2. react to an event
+  button.addEventListener(&quot;click&quot;, function () {
+      title.textContent = &quot;Hello &quot; + nameBox.value;   // change the text
+      msg.style.color = &quot;crimson&quot;;                      // change one style
+      title.classList.toggle(&quot;big&quot;);                    // add/remove a class
+  });
+&lt;/script&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it does</th></tr></thead><tbody><tr><td><code>document.querySelector("#id")</code></td><td>gets the first element matching a CSS selector</td></tr><tr><td><code>document.querySelectorAll(".class")</code></td><td>gets all matching elements (loop over them with for...of)</td></tr><tr><td><code>el.addEventListener("click", fn)</code></td><td>runs <code>fn</code> when <code>el</code> is clicked</td></tr><tr><td><code>el.textContent = "..."</code></td><td>changes the text inside an element</td></tr><tr><td><code>input.value</code></td><td>the text typed into an input (always a string)</td></tr><tr><td><code>el.style.color = "red"</code></td><td>changes one CSS property</td></tr><tr><td><code>el.classList.add / remove / toggle("x")</code></td><td>adds, removes or toggles a class</td></tr><tr><td><code>el.style.display = "none"</code></td><td>hides an element (<code>"block"</code> or <code>"flex"</code> shows it again)</td></tr></tbody></table></div>
+<div class="q q-fill" id="jsw-2-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To get what the user typed into <code>&lt;input id="age"&gt;</code>, use `document.querySelector("#age").<input class="blank" type="text" id="jsw-2-q1-b0" data-answer="[&quot;=value&quot;]" style="width:8ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>. To change the words inside </code>&lt;p id="out"&gt;`, set its <input class="blank" type="text" id="jsw-2-q1-b1" data-answer="[&quot;=textContent&quot;]" style="width:14ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsw-1.html"><small>Previous</small><span>9. Reading HTML and CSS</span></a><a class="pn next" href="jsw-3.html"><small>Next</small><span>12. Timers in JavaScript</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

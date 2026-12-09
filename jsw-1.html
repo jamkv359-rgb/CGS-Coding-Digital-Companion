@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading HTML and CSS · JavaScript &amp; the Web · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="jsw-1" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript &amp; the Web</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript &amp; the Web</summary><ol>
+<li><a href="jsw-1.html" data-p="jsw-1" class="current" aria-current="page"><span class="nav-num">9</span>Reading HTML and CSS</a></li>
+<li><a href="jsw-2.html" data-p="jsw-2"><span class="nav-num">10</span>Using JavaScript with HTML and CSS</a></li>
+<li><a href="jsw-3.html" data-p="jsw-3"><span class="nav-num">12</span>Timers in JavaScript</a></li>
+<li><a href="jsw-4.html" data-p="jsw-4"><span class="nav-num">W</span>Web game exercises</a></li>
+<li><a href="jsw-5.html" data-p="jsw-5"><span class="nav-num">P2</span>Project 2: Pokemon-style battle</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript &amp; the Web</div>
+    <span class="ch-num">Chapter <b>9</b></span>
+    <h1>Reading HTML and CSS</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-three-languages-three-files">Three languages, three files</a></li><li><a href="#s-html">HTML</a></li><li><a href="#s-css">CSS</a></li><li><a href="#s-ids-and-classes">IDs and classes</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>In this subject you don't have to write HTML and CSS from scratch: you can use AI to generate it. But you <strong>do</strong> need to read it, spot obvious errors and make small tweaks. AI can do the heavy lifting, but it needs a human to guide and correct it. That's you.</p></div><details class="sec" id="s-three-languages-three-files"><summary><h2>Three languages, three files</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Language</th><th>Usual file</th><th>Job</th></tr></thead><tbody><tr><td>HTML</td><td><code>index.html</code></td><td>the <strong>structure and content</strong> of the page</td></tr><tr><td>CSS</td><td><code>index.css</code> or <code>style.css</code></td><td>the <strong>style</strong>: colours, fonts, spacing</td></tr><tr><td>JavaScript</td><td><code>script.js</code></td><td>the <strong>logic and data</strong>: what the page does</td></tr></tbody></table></div>
+<p>Here is a starter HTML file that links the other two. Everything the user sees goes inside <code>&lt;body&gt;</code>, and the link to the JavaScript goes <strong>last</strong> in the body:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;html&gt;
+    &lt;head&gt;
+        &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;index.css&quot; /&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+</div></details>
+<details class="sec" id="s-html"><summary><h2>HTML</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>An <strong>element</strong> is usually an opening tag, some content and a closing tag, e.g. <code>&lt;p&gt;My cat is very grumpy&lt;/p&gt;</code>. Extra information goes in <strong>attributes</strong> inside the opening tag, e.g. <code>href</code> in <code>&lt;a href='https://www.google.com'&gt;link&lt;/a&gt;</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Use</th></tr></thead><tbody><tr><td><code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></td><td>the page template; <code>&lt;head&gt;</code> holds information about the page (like the CSS link), <code>&lt;body&gt;</code> holds what the user sees</td></tr><tr><td><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></td><td>headings</td></tr><tr><td><code>&lt;p&gt;</code></td><td>paragraphs: the default for any text that isn't a heading</td></tr><tr><td><code>&lt;a href="..."&gt;</code></td><td>links</td></tr><tr><td><code>&lt;img src="..." alt="..."&gt;</code></td><td>images; <code>src</code> is where the image is, <code>alt</code> is a text description shown if it fails to load (and read by screen readers)</td></tr><tr><td><code>&lt;div&gt;</code></td><td>a rectangle, used as a container to organise other elements, or as a box such as a button</td></tr><tr><td><code>&lt;span&gt;</code></td><td>a specific part of some text, e.g. inside a paragraph</td></tr><tr><td><code>&lt;input&gt;</code></td><td>a place for users to type information</td></tr></tbody></table></div>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt;This is a level 1 heading&lt;/h1&gt;
+&lt;h2&gt;This is a level 2 heading&lt;/h2&gt;
+&lt;p&gt;This is a paragraph, where we generally put text. Some of the text might have links which have &lt;a href=&quot;https://www.example.com&quot;&gt;a or &quot;anchor&quot; tags&lt;/a&gt;.&lt;/p&gt;
+&lt;img src=&quot;https://placehold.co/160x90&quot; alt=&quot;A grey placeholder picture&quot;&gt;
+&lt;div style=&quot;background: #def; padding: 8px&quot;&gt;A div is a box. &lt;span style=&quot;color: crimson&quot;&gt;This span is red.&lt;/span&gt;&lt;/div&gt;
+&lt;input placeholder=&quot;Type here&quot;&gt;</code></pre></div>
+</div></details>
+<details class="sec" id="s-css"><summary><h2>CSS</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A CSS <strong>ruleset</strong> has a selector, then properties and values inside <code>{ }</code>:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>h1 {
+    text-align: center;
+}
+p {
+    font-family: monospace;
+    color: blue;
+}
+.box {
+    width: 100px;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 2px;
+    text-align: center;
+    background: gold;
+}</code></pre></div>
+<p><strong>Selectors:</strong> an element name like <code>h1</code>, <code>p</code> or <code>div</code> selects every element of that type (<code>body</code> or <code>html</code> selects the whole page, to set a default font or background). A <code>.</code> selects a <strong>class</strong>; a <code>#</code> selects an <strong>ID</strong>.</p>
+<p><strong>Common properties:</strong> <code>color</code>, <code>background-color</code>, <code>font-size</code>, <code>font-family</code>, <code>text-align</code>, <code>margin</code> (space <em>outside</em> the border), <code>padding</code> (space <em>inside</em> the border), <code>border</code> and <code>border-radius</code>.</p>
+</div></details>
+<details class="sec" id="s-ids-and-classes"><summary><h2>IDs and classes</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th></th><th>ID</th><th>Class</th></tr></thead><tbody><tr><td>Targets</td><td><strong>one</strong> specific element</td><td>a group of elements that share something, e.g. buttons</td></tr><tr><td>Rules</td><td>used once per page; an element has one ID</td><td>reusable; an element can have several classes</td></tr><tr><td>In HTML</td><td><code>&lt;div id="main-content"&gt;Hello&lt;/div&gt;</code></td><td><code>&lt;div class="fancy-button"&gt;Click me&lt;/div&gt;</code></td></tr><tr><td>In CSS</td><td><code>#main-content { color: red; }</code></td><td><code>.fancy-button { background-color: pink; font-weight: bold; }</code></td></tr><tr><td>In JS</td><td><code>document.getElementById("main-content")</code></td><td><code>document.querySelectorAll(".fancy-button")</code></td></tr></tbody></table></div>
+<aside class="callout callout-tip"><div class="callout-title">Need a refresher?</div><p>The Year 9 lessons cover all of this in more depth: <a href="web-1.html">Intro to HTML</a>, <a href="web-2.html">Intro to CSS</a>, <a href="web-3.html">Lists and colour</a>, <a href="web-4.html">Images and divs</a>, <a href="web-5.html">Making them look good</a>, <a href="web-6.html">Flexbox</a>, <a href="web-7.html">Google Fonts and gradients</a> and <a href="web-8.html">Hover and click</a>.</p></aside>
+<div class="q q-match" id="jsw-1-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each symbol in a CSS selector to what it selects.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left"><code>p</code></span><select class="blank" id="jsw-1-q1-b0" data-answer="[&quot;every paragraph element&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="every element with the class card">every element with the class card</option><option value="every paragraph element">every paragraph element</option><option value="the one element with the ID score">the one element with the ID score</option></select></div>
+<div class="match-row"><span class="match-left"><code>.card</code></span><select class="blank" id="jsw-1-q1-b1" data-answer="[&quot;every element with the class card&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="every element with the class card">every element with the class card</option><option value="every paragraph element">every paragraph element</option><option value="the one element with the ID score">the one element with the ID score</option></select></div>
+<div class="match-row"><span class="match-left"><code>#score</code></span><select class="blank" id="jsw-1-q1-b2" data-answer="[&quot;the one element with the ID score&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="every element with the class card">every element with the class card</option><option value="every paragraph element">every paragraph element</option><option value="the one element with the ID score">the one element with the ID score</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="jsw-1-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which is the space <strong>inside</strong> an element's border, between the border and the content?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="jsw-1-q2" value="0"><span>margin</span></label>
+<label class="opt"><input type="radio" name="jsw-1-q2" value="1"><span>padding</span></label>
+<label class="opt"><input type="radio" name="jsw-1-q2" value="2"><span>border-radius</span></label>
+<label class="opt"><input type="radio" name="jsw-1-q2" value="3"><span>text-align</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-short" id="jsw-1-q3" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Short answer</span></div>
+<div class="q-prompt"><p>Look at this CSS:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.button {
+    color: purple;
+    background-color: red;
+    width: 100px;
+}</code></pre></div>
+<p>How can you tell it is CSS and not HTML, and what does it do?</p></div>
+<textarea class="short-input" id="jsw-1-q3-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;selector and braces&quot;, &quot;property: value; no tags; purple text&quot;, &quot;red background&quot;, &quot;100px wide; elements with class button&quot;]"><div class="model-title">Model answer</div><p>It has a selector followed by <code>{ }</code> with <code>property: value;</code> pairs, and no <code>&lt; &gt;</code> tags, so it is CSS. It makes every element with the class <code>button</code> have purple text, a red background and a width of 100 pixels.</p><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="jsw-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Worksheet: interpreting HTML and CSS</span><span class="task-count" data-total="12"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>1.</strong> What is the purpose of HTML on a website? What is the purpose of CSS?</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>2.</strong> Look at the <code>.button</code> CSS above. How do we know it's CSS, and what does it do?</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>3.</strong> Look at this HTML:</span></label><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;div class=&quot;image-column&quot;&gt;
+  &lt;img src=&quot;dog.jpg&quot; alt=&quot;Golden retriever playing&quot; /&gt;
+&lt;/div&gt;</code></pre></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>a.</strong> How do we know it is HTML and not CSS?</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>b.</strong> What does the <code>img</code> element do, and what are <code>src=</code> and <code>alt=</code> for?</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span><strong>c.</strong> What does the <code>div</code> do? What does it look like on the website? (Trick question?)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span><strong>4.</strong> Write some HTML that creates (a) a level 1 heading and (b) a link to another website.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span><strong>5.</strong> What do <code>margin</code> and <code>padding</code> do?</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span><strong>6.</strong> Look at this CSS:</span></label><div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>body {
+  font-family: &quot;Arial&quot;;
+  text-align: center;
+}</code></pre></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span><strong>a.</strong> What does this ruleset do?</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span><strong>b.</strong> Write CSS that changes the font size of all paragraphs to 24px, and their text-align to left.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="12"><span><strong>7.</strong> What is the difference between an ID and a class?</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><ol><li>HTML gives a page its structure and content; CSS sets how it looks (colours, fonts, spacing).</li><li>See the question above.</li><li>(a) It uses tags in <code>&lt; &gt;</code>. (b) <code>img</code> shows a picture: <code>src</code> is the image file to show, <code>alt</code> is a text description shown if it can't load (and read out by screen readers). (c) A <code>div</code> is a container that groups elements, here the image. On its own it is invisible: it has no look unless CSS styles it.</li></ol>
+<p>4.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt;My page&lt;/h1&gt;
+&lt;a href=&quot;https://www.example.com&quot;&gt;Visit Example&lt;/a&gt;</code></pre></div>
+<ol start="5"><li><code>margin</code> is space <strong>outside</strong> an element's border, pushing other elements away; <code>padding</code> is space <strong>inside</strong> the border, around the content.</li><li>(a) It sets the font for the whole page to Arial and centres all the text.</li></ol>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>p {
+  font-size: 24px;
+  text-align: left;
+}</code></pre></div>
+<ol start="7"><li>An ID is unique (one element per page, <code>#</code> in CSS); a class can be shared by many elements, and an element can have several classes (<code>.</code> in CSS).</li></ol></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="jsg-5.html"><small>Previous · Games &amp; Data Structures</small><span>P1. Project 1: Text-scenario game</span></a><a class="pn next" href="jsw-2.html"><small>Next</small><span>10. Using JavaScript with HTML and CSS</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

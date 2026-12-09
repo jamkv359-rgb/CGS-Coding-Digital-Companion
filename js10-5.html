@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays · JavaScript Foundations · Year 10 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="js10-5" data-course="icou">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icou.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>JavaScript Foundations</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icou.html">Year 10 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 1</div><details class="nav-topic" open><summary>JavaScript Foundations</summary><ol>
+<li><a href="js10-1.html" data-p="js10-1"><span class="nav-num">1.1</span>Recap: variables and if statements</a></li>
+<li><a href="js10-2.html" data-p="js10-2"><span class="nav-num">1.3</span>Functions</a></li>
+<li><a href="js10-3.html" data-p="js10-3"><span class="nav-num">1</span>Functions with input and output</a></li>
+<li><a href="js10-4.html" data-p="js10-4"><span class="nav-num">2</span>Strings</a></li>
+<li><a href="js10-5.html" data-p="js10-5" class="current" aria-current="page"><span class="nav-num">3</span>Arrays</a></li>
+<li><a href="js10-6.html" data-p="js10-6"><span class="nav-num">4</span>For loops</a></li>
+<li><a href="js10-7.html" data-p="js10-7"><span class="nav-num">5</span>Objects</a></li>
+<li><a href="js10-8.html" data-p="js10-8"><span class="nav-num">X1</span>Extension exercises</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">JavaScript Foundations</div>
+    <span class="ch-num">Chapter <b>3</b></span>
+    <h1>Arrays</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-intro-to-arrays">Intro to arrays</a></li><li><a href="#s-array-methods">Array methods</a></li><li><a href="#s-converting-between-strings-and-arrays">Converting between strings and arrays</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-intro-to-arrays"><summary><h2>Intro to arrays</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A variable stores one value; an <strong>array</strong> stores a list of values. Long arrays can have each item on a new line.</p>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let pets = [&quot;cat&quot;, &quot;dog&quot;, &quot;spider&quot;];
+let classes = [
+    &quot;English&quot;,
+    &quot;Art&quot;,
+    &quot;French&quot;,
+    &quot;Computing&quot;
+];
+
+console.log(pets.length);        // 3
+console.log(pets[0]);            // &#x27;cat&#x27;
+console.log(pets.slice(1, 2));   // [&#x27;dog&#x27;]
+console.log(pets.slice(1));      // [&#x27;dog&#x27;, &#x27;spider&#x27;] (no 2nd number: to the end)
+console.log(classes.slice(-1));  // [&#x27;Computing&#x27;]
+
+pets[2] = &#x27;ant&#x27;;                 // unlike strings, you can change one item
+console.log(pets);               // [&#x27;cat&#x27;, &#x27;dog&#x27;, &#x27;ant&#x27;]</code></pre></div>
+</div></details>
+<details class="sec" id="s-array-methods"><summary><h2>Array methods</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let scores = [1, 2, 4, 5];
+let pets = [&quot;cat&quot;, &quot;dog&quot;, &quot;spider&quot;];
+
+scores.push(10);      // adds to the end: [1, 2, 4, 5, 10]
+scores.pop();         // removes from the end: [1, 2, 4, 5]
+console.log(pets.indexOf(&quot;dog&quot;));   // 1
+scores.splice(2, 1);  // at position 2, remove 1 item: [1, 2, 5]
+console.log(scores);
+
+pets.splice(pets.indexOf(&quot;dog&quot;), 1);   // remove a specific item
+console.log(pets);                     // [&#x27;cat&#x27;, &#x27;spider&#x27;]
+console.log(scores.includes(5));       // true</code></pre></div>
+<aside class="callout callout-warn"><div class="callout-title">Array methods change the array</div><p>Unlike string methods, <code>push</code>, <code>pop</code> and <code>splice</code> change the array itself, so you don't reassign it. <code>scores.push(10)</code> is fine; <code>scores = scores.push(10)</code> and <code>return scores.push(10)</code> are both wrong. Do the action, then <code>return scores</code>.</p></aside>
+</div></details>
+<details class="sec" id="s-converting-between-strings-and-arrays"><summary><h2>Converting between strings and arrays</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li><code>.split()</code> breaks a string into an array. What you put inside says where to break it: <code>.split(' ')</code> makes a new item at every space; <code>.split('')</code> makes every character an item.</li><li><code>.join()</code> combines an array into one string. What you put inside goes between the items.</li></ul>
+<div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>let word = &#x27;abcd&#x27;;
+let sentence = &#x27;Once upon a time&#x27;;
+console.log(sentence.split(&#x27; &#x27;));   // [&#x27;Once&#x27;, &#x27;upon&#x27;, &#x27;a&#x27;, &#x27;time&#x27;]
+console.log(word.split(&#x27;&#x27;));        // [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;]
+
+let pets = [&quot;cat&quot;, &quot;dog&quot;, &quot;spider&quot;];
+console.log(pets.join(&#x27;&#x27;));         // &#x27;catdogspider&#x27;
+console.log(pets.join(&#x27; &#x27;));        // &#x27;cat dog spider&#x27;</code></pre></div>
+<p>A handy trick: <code>word.split('').reverse().join('')</code> reverses a string.</p>
+<div class="q q-fill" id="js10-5-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>let a = [3, 6, 9];</code> After <code>a.push(12);</code>, <code>a.length</code> is <input class="blank" type="text" id="js10-5-q1-b0" data-answer="[&quot;4&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">. Then after <code>a.splice(0, 1);</code>, <code>a[0]</code> is <input class="blank" type="text" id="js10-5-q1-b1" data-answer="[&quot;6&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="js10-5-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which line correctly turns <code>"red,green,blue"</code> into the array <code>["red", "green", "blue"]</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="js10-5-q2" value="0"><span><code>"red,green,blue".join(",")</code></span></label>
+<label class="opt"><input type="radio" name="js10-5-q2" value="1"><span><code>"red,green,blue".split(",")</code></span></label>
+<label class="opt"><input type="radio" name="js10-5-q2" value="2"><span><code>"red,green,blue".slice(",")</code></span></label>
+<label class="opt"><input type="radio" name="js10-5-q2" value="3"><span><code>"red,green,blue".push(",")</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="js10-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3: functions with arrays</span><span class="task-count" data-total="5"></span></div><div class="task-body"><p>Make up at least two tests for each function.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span><strong>a. <code>findPaper</code></strong>: takes an array; prints the array if it contains 'paper', otherwise prints "This list does not contain paper".</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span><strong>b. <code>addToList</code></strong>: takes a string and an array. If the array contains "happy", add the string to the end; otherwise delete the last element. Return the changed array.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span><strong>c. <code>checkIfInBackHalf</code></strong>: takes a string and an array. Return <code>true</code> if the string is one of the items in the back half of the array, otherwise <code>false</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><strong>d. <code>compareLength</code></strong>: takes two arrays. Return <code>true</code> if the first is shorter than the second, otherwise <code>false</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span><strong>e. <code>doubleCheck</code></strong>: takes two arrays. Return <code>true</code> if both contain "mouse", otherwise <code>false</code>.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="js"><div class="code-head"><span>JavaScript</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>function findPaper(list) {
+    if (list.includes(&#x27;paper&#x27;)) {
+        console.log(list);
+    } else {
+        console.log(&#x27;This list does not contain paper&#x27;);
+    }
+}
+
+function addToList(text, list) {
+    if (list.includes(&quot;happy&quot;)) {
+        list.push(text);
+    } else {
+        list.pop();
+    }
+    return list;
+}
+
+function checkIfInBackHalf(text, list) {
+    let backHalf = list.slice(Math.floor(list.length / 2));
+    return backHalf.includes(text);
+}
+
+function compareLength(list1, list2) {
+    return list1.length &lt; list2.length;
+}
+
+function doubleCheck(list1, list2) {
+    return list1.includes(&quot;mouse&quot;) &amp;&amp; list2.includes(&quot;mouse&quot;);
+}
+
+findPaper([&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;]);
+findPaper([&quot;pen&quot;]);
+console.log(addToList(&quot;sunny&quot;, [&quot;happy&quot;, &quot;sad&quot;]));       // [&#x27;happy&#x27;, &#x27;sad&#x27;, &#x27;sunny&#x27;]
+console.log(addToList(&quot;sunny&quot;, [&quot;grumpy&quot;, &quot;sad&quot;]));      // [&#x27;grumpy&#x27;]
+console.log(checkIfInBackHalf(&quot;d&quot;, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;])); // true
+console.log(compareLength([1], [1, 2]));                 // true
+console.log(doubleCheck([&quot;mouse&quot;], [&quot;cat&quot;, &quot;mouse&quot;]));   // true</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="js10-4.html"><small>Previous</small><span>2. Strings</span></a><a class="pn next" href="js10-6.html"><small>Next</small><span>4. For loops</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

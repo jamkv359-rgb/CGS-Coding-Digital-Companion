@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random numbers · Arduino Electronics · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ard-8" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Arduino Electronics</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>Arduino Electronics</summary><ol>
+<li><a href="ard-1.html" data-p="ard-1"><span class="nav-num">1</span>Intro to the Arduino Nano</a></li>
+<li><a href="ard-2.html" data-p="ard-2"><span class="nav-num">2</span>Add a button</a></li>
+<li><a href="ard-3.html" data-p="ard-3"><span class="nav-num">3</span>Piezo buzzer</a></li>
+<li><a href="ard-4.html" data-p="ard-4"><span class="nav-num">4</span>The LED strip</a></li>
+<li><a href="ard-5.html" data-p="ard-5"><span class="nav-num">5</span>For loops</a></li>
+<li><a href="ard-6.html" data-p="ard-6"><span class="nav-num">6</span>Advanced for loops</a></li>
+<li><a href="ard-7.html" data-p="ard-7"><span class="nav-num">7</span>Repeated mini-patterns</a></li>
+<li><a href="ard-8.html" data-p="ard-8" class="current" aria-current="page"><span class="nav-num">8</span>Random numbers</a></li>
+<li><a href="ard-9.html" data-p="ard-9"><span class="nav-num">9</span>Functions and a button</a></li>
+<li><a href="ard-10.html" data-p="ard-10"><span class="nav-num">P</span>Fun project: Electronic light show</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Arduino Electronics</div>
+    <span class="ch-num">Chapter <b>8</b></span>
+    <h1>Random numbers</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-random-min-max">random(min, max)</a></li><li><a href="#s-doing-something-a-number-of-times">Doing something a number of times</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-random-min-max"><summary><h2>random(min, max)</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>random(min, max)</code> generates a random <strong>whole</strong> number from the first number up to (<strong>but not including</strong>) the second number:</p>
+<ul><li><code>random(0, 3)</code> generates 0, 1 or 2;</li><li><code>random(0, 5)</code> generates 0, 1, 2, 3 or 4;</li><li><code>random(20, 25)</code> generates 20, 21, 22, 23 or 24.</li></ul>
+<p>This randomly chooses one of the first 5 lights and turns it on:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  int randomNumber = random(0, 5);
+  leds[randomNumber] = CRGB::Red;
+  FastLED.show();
+  delay(1000);
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-doing-something-a-number-of-times"><summary><h2>Doing something a number of times</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Because a for loop repeats things, you can use one to "do something ___ times". For loops like this often use a variable called <code>i</code>:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int i=0; i&lt;8; i++) {
+    // do this 8 times
+  }
+}</code></pre></div>
+<p>This randomly chooses one of the first 5 lights and turns it on, 3 times (it might pick the same LED more than once):</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int i=0; i&lt;3; i++) {
+    int randomNumber = random(0, 5);
+    leds[randomNumber] = CRGB::Red;
+  }
+  FastLED.show();
+  delay(1000);
+}</code></pre></div>
+<div class="q q-mcq" id="ard-8-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which numbers can <code>random(10, 13)</code> give?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ard-8-q1" value="0"><span>10, 11, 12, 13</span></label>
+<label class="opt"><input type="radio" name="ard-8-q1" value="1"><span>10, 11, 12</span></label>
+<label class="opt"><input type="radio" name="ard-8-q1" value="2"><span>11, 12, 13</span></label>
+<label class="opt"><input type="radio" name="ard-8-q1" value="3"><span>Any decimal between 10 and 13</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="ard-8-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To choose a random LED anywhere on the 30-LED strip, use <code>random(</code><input class="blank" type="text" id="ard-8-q2-b0" data-answer="[&quot;0&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>, </code><input class="blank" type="text" id="ard-8-q2-b1" data-answer="[&quot;30&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>)</code>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ard-8-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 9: Patterns with randomness</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p><strong>Pattern 9A: one random light</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Use <code>random()</code> to choose the <strong>number</strong> of the LED that turns on.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Turn the randomly chosen light off before the next one is chosen.</span></label><p><strong>Pattern 9B: 10 random lights</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Use a for loop with the code from 9A, so that 10 random lights are turned on before <code>FastLED.show()</code> is called.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Choose a small delay (e.g. 100, but not too small please) for a flickering effect, and turn all the lights off at the end of <code>loop()</code>.</span></label><p><strong>Pattern 9C: a random colour</strong></p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/ard/k082-i003.gif" alt="Random lights flickering red" loading="lazy"><figcaption>Random lights flickering red</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Add an if statement inside the for loop from 9B. Generate a random number, and depending on it, set each light to red, white or blue. Now the strip flickers random lights in random colours.</span></label><p><strong>Pattern 9D: a random pattern</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Choose a random light and make it red, and up to 5 random lights after it (within the next 10 lights) blue.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Bonus: make sure you never try to set a non-existent LED (greater than 29), or set an LED that is already blue.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to write Pattern 9C:</p>
+<div class="code" data-lang="cpp"><div class="code-head"><span>C++ (Arduino)</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void loop() {
+  for (int i=0; i&lt;10; i++) {
+    int light = random(0, 30);
+    int colour = random(0, 3);
+    if (colour == 0) {
+      leds[light] = CRGB::Red;
+    } else if (colour == 1) {
+      leds[light] = CRGB::White;
+    } else {
+      leds[light] = CRGB::Blue;
+    }
+  }
+  FastLED.show();
+  delay(100);
+  for (int light=0; light&lt;30; light++) {
+    leds[light] = CRGB::Black;
+  }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ard-7.html"><small>Previous</small><span>7. Repeated mini-patterns</span></a><a class="pn next" href="ard-9.html"><small>Next</small><span>9. Functions and a button</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

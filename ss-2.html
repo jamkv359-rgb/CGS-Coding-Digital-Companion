@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player fire · Stellar Strike · Year 10 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="ss-2" data-course="icor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icor.html"><span class="brand-mark">10</span><span>Year 10 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Stellar Strike</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icor.html">Year 10 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 10 Sem 2</div><details class="nav-topic" open><summary>Stellar Strike</summary><ol>
+<li><a href="ss-1.html" data-p="ss-1"><span class="nav-num">0</span>Set up your first 2D project</a></li>
+<li><a href="ss-2.html" data-p="ss-2" class="current" aria-current="page"><span class="nav-num">1</span>Player fire</a></li>
+<li><a href="ss-3.html" data-p="ss-3"><span class="nav-num">2</span>Creating collisions</a></li>
+<li><a href="ss-4.html" data-p="ss-4"><span class="nav-num">3</span>Enhancing with effects</a></li>
+<li><a href="ss-5.html" data-p="ss-5"><span class="nav-num">4</span>Scrolling background</a></li>
+<li><a href="ss-6.html" data-p="ss-6"><span class="nav-num">5</span>Player health</a></li>
+<li><a href="ss-7.html" data-p="ss-7"><span class="nav-num">6</span>Waypoints and enemy waves</a></li>
+<li><a href="ss-8.html" data-p="ss-8"><span class="nav-num">7</span>Upgrades and Game Over</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Stellar Strike</div>
+    <span class="ch-num">Chapter <b>1</b></span>
+    <h1>Player fire</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-create-the-laser">Create the laser</a></li><li><a href="#s-fire-the-laser">Fire the laser</a></li><li><a href="#s-move-and-destroy-the-laser">Move and destroy the laser</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k134-i001.png" alt="The ship firing blue lasers up the screen" loading="lazy"><figcaption>The ship firing blue lasers up the screen</figcaption></figure></div></div><details class="sec" id="s-create-the-laser"><summary><h2>Create the laser</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>In the space assets, open <strong>PNG → Lasers</strong> and pick a laser.</li><li>Create a square sprite with that laser image, called <strong>PlayerLaser</strong>. When you're happy with it, drag it from the Hierarchy into the Assets folder to make a <strong>prefab</strong>, then delete it from the Hierarchy.</li></ul>
+</div></details>
+<details class="sec" id="s-fire-the-laser"><summary><h2>Fire the laser</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Inside the Player, create an empty object called <strong>FirePoint</strong>, placed near the nose of the ship. Lasers will be created here.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/ss/k134-i003.png" alt="The FirePoint&#x27;s move arrows just above the nose of the ship" loading="lazy"><figcaption>The FirePoint's move arrows just above the nose of the ship</figcaption></figure></div>
+<ul><li>Add a script called <strong>SpawnLaser</strong> to the <strong>FirePoint</strong>.</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>SpawnLaser.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class SpawnLaser : MonoBehaviour
+{
+    public GameObject laser;   // public, so you can set it in Unity
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Instantiate(laser, transform.position, transform.rotation);
+        }
+    }
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Correction</div><p>The original handout says to put SpawnLaser on the Player. Put it on the <strong>FirePoint</strong> instead (as Tutorial 3 assumes): <code>transform.position</code> is the position of the object the script is on, so on the Player the lasers would appear in the middle of the ship.</p></aside>
+<p>Drag the PlayerLaser prefab into the <strong>Laser</strong> slot of SpawnLaser.</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Input.GetKeyDown</code></td><td><code>true</code> only on the <strong>first frame</strong> a key is pressed</td></tr><tr><td><code>Instantiate</code></td><td>creates a game object</td></tr><tr><td><code>transform.position</code>, <code>transform.rotation</code></td><td>the position and rotation of the object this script is on</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-move-and-destroy-the-laser"><summary><h2>Move and destroy the laser</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The lasers appear, but don't move yet. Select the <strong>PlayerLaser prefab</strong>:</p>
+<ul><li>Add a <strong>Rigidbody2D</strong>; set Gravity Scale to 0 and freeze rotation Z.</li><li>Add a script called <strong>BaseMovement</strong>. It needs a public float <code>moveSpeed</code>, a public float <code>destroyTime</code>, and a Rigidbody2D <code>rb</code>. It should move the object up the screen and destroy it after a few seconds.</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>BaseMovement.cs</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class BaseMovement : MonoBehaviour
+{
+    public float moveSpeed;
+    public float destroyTime;
+    Rigidbody2D rb;
+
+    void Start()
+    {
+        rb = GetComponent&lt;Rigidbody2D&gt;();
+        Destroy(gameObject, destroyTime);
+    }
+
+    void Update()
+    {
+        rb.linearVelocity = new Vector2(0f, moveSpeed);
+    }
+}</code></pre></div>
+<p>Set <code>moveSpeed</code> and <code>destroyTime</code> in Unity (e.g. 10 and 5) before testing!</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Destroy(object, seconds)</code></td><td>destroys an object after a number of seconds</td></tr><tr><td><code>gameObject</code></td><td>the object this script is attached to</td></tr></tbody></table></div>
+<div class="q q-mcq" id="ss-2-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which is true while the space bar is held down, not just on the first frame?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="ss-2-q1" value="0"><span><code>Input.GetKeyDown(KeyCode.Space)</code></span></label>
+<label class="opt"><input type="radio" name="ss-2-q1" value="1"><span><code>Input.GetKey(KeyCode.Space)</code></span></label>
+<label class="opt"><input type="radio" name="ss-2-q1" value="2"><span><code>KeyCode.Space</code></span></label>
+<label class="opt"><input type="radio" name="ss-2-q1" value="3"><span><code>Instantiate(KeyCode.Space)</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="ss-2-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>Destroy(gameObject, 5f);</code> destroys <select class="blank" id="ss-2-q2-b0" data-answer="[&quot;the object the script is on&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="every object">every object</option><option value="the camera">the camera</option><option value="the object the script is on">the object the script is on</option></select> after <input class="blank" type="text" id="ss-2-q2-b1" data-answer="[&quot;5&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> seconds.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="ss-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1: creating enemies</span><span class="task-count" data-total="10"></span></div><div class="task-body"><div class="fig-single"><figure class="fig" style="max-width:260px"><img src="img/ss/k126-i001.png" alt="Three enemy ships firing red lasers down at the player" loading="lazy"><figcaption>Three enemy ships firing red lasers down at the player</figcaption></figure></div>
+<p>Make enemies that:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>start in the game (three of them);</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>fire once when the game starts;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>move down the screen towards the player;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>are destroyed after enough time to reach the bottom.</span></label><p>Suggestions:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>an Enemy prefab with a Rigidbody2D, a BoxCollider2D and a laser spawn point;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>a new laser prefab, rotated to point down;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>a new script that spawns the enemy's laser when the game starts;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>reuse BaseMovement where you can (a negative <code>moveSpeed</code> moves down).</span></label><p>Extension:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>spawn more enemies after the game has started;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>let enemies fire more than once using a timer (<code>Time.deltaTime</code>).</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="ss-1.html"><small>Previous</small><span>0. Set up your first 2D project</span></a><a class="pn next" href="ss-3.html"><small>Next</small><span>2. Creating collisions</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
