@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer and press space to start · Tank Wars (Paint Wars) · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tank-3" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Tank Wars (Paint Wars)</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Tank Wars (Paint Wars)</summary><ol>
+<li><a href="tank-1.html" data-p="tank-1"><span class="nav-num">2.1</span>Make a tank and level</a></li>
+<li><a href="tank-2.html" data-p="tank-2"><span class="nav-num">2.2</span>Firing a paintball</a></li>
+<li><a href="tank-3.html" data-p="tank-3" class="current" aria-current="page"><span class="nav-num">2.3</span>Timer and press space to start</a></li>
+<li><a href="tank-4.html" data-p="tank-4"><span class="nav-num">2.4</span>Keeping score</a></li>
+<li><a href="tank-5.html" data-p="tank-5"><span class="nav-num">2.5</span>Bounce shot</a></li>
+<li><a href="tank-6.html" data-p="tank-6"><span class="nav-num">2.6</span>A collectible power-up</a></li>
+<li><a href="tank-7.html" data-p="tank-7"><span class="nav-num">P</span>Practice project: Paint Wars!</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Tank Wars (Paint Wars)</div>
+    <span class="ch-num">Chapter <b>2.3</b></span>
+    <h1>Timer and press space to start</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-part-1-a-timer">Part 1: a timer</a></li><li><a href="#s-part-2-controlling-when-the-game-starts">Part 2: controlling when the game starts</a></li><li><a href="#s-part-3-no-moving-or-firing-before-the-game-starts">Part 3: no moving or firing before the game starts</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/14MUYchrVIdyono4_hsjokEe0IK5mL8gy/view?usp=sharing" target="_blank" rel="noopener">Video</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tank/k029-i001.png" alt="The split-screen game with a panel at the top showing a red and blue bar and &quot;Time remaining: 54.89&quot;" loading="lazy"><figcaption>The split-screen game with a panel at the top showing a red and blue bar and "Time remaining: 54.89"</figcaption></figure></div>
+<p>Let's add a countdown timer, so the game finishes after 60 seconds. The players will press the spacebar to start the timer, and before then they can't move or fire.</p></div><details class="sec" id="s-part-1-a-timer"><summary><h2>Part 1: a timer</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Right-click in the Hierarchy and choose <strong>UI &rarr; Panel</strong>: a flat background for the text (the grey box above).</li><li>Right-click the Panel and create a <strong>Text - TextMeshPro</strong> object (click <strong>Import TMP Essentials</strong> if asked).</li><li>Create an empty game object called <strong>GameController</strong>, with a new script called <strong>ControlGame</strong>.</li><li>Re-read <a href="tt-10.html">Tutorial 1.7: Stopwatch</a> and adapt it so that the timer <strong>starts at 60 seconds</strong>, and <strong>counts down</strong>, showing the time left on the screen.</li><li>Change the text's Rect Transform anchor to <strong>Top-Center</strong>.</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-controlling-when-the-game-starts"><summary><h2>Part 2: controlling when the game starts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>In ControlGame:</p>
+<ul><li>Add a boolean variable called <code>hasStarted</code>, set to <code>false</code>.</li><li>In <code>Update</code>, when the spacebar is pressed, change <code>hasStarted</code> to <code>true</code>.</li><li>Put an if statement around the timer code, so the timer only runs when <code>hasStarted</code> is <code>true</code>.</li></ul>
+<p>Have a go yourself first!</p>
+<div class="task" id="tank-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Script for Part 2</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Write the ControlGame script for Parts 1 and 2.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class ControlGame : MonoBehaviour
+{
+    float timeLeft = 60f;
+    public TextMeshProUGUI timerText;
+
+    bool hasStarted = false;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            hasStarted = true;
+        }
+
+        if (hasStarted == true)
+        {
+            timeLeft = timeLeft - Time.deltaTime;
+            timerText.text = &quot;Time remaining: &quot; + timeLeft.ToString(&quot;f2&quot;);
+        }
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+<details class="sec" id="s-part-3-no-moving-or-firing-before-the-game-starts"><summary><h2>Part 3: no moving or firing before the game starts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>We'll <strong>disable</strong> the movement and fire scripts from ControlGame, then <strong>re-enable</strong> them.</p>
+<ul><li>Define these variables in ControlGame. A script is a type, just like Rigidbody or MeshRenderer: the type is the script's name.</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public TankMovement tankMovement1;
+public TankMovement tankMovement2;
+public FirePaintball firePaintball1;
+public FirePaintball firePaintball2;</code></pre></div>
+<ul><li>In <code>Start</code>, write e.g. this, which disables player 1's movement when the game starts:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void Start()
+{
+    tankMovement1.enabled = false;
+}</code></pre></div>
+<p>Now, by yourself:</p>
+<ul><li>Add 3 more lines to <code>Start</code> to disable the other 3 scripts.</li><li>In <code>Update</code>, when the spacebar is pressed, re-enable all 4 scripts.</li><li>When the timer goes below 0, disable all 4 scripts again.</li></ul>
+<div class="task" id="tank-3-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Script for Part 3</span><span class="task-count" data-total="1"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Disable the 4 scripts at the start, enable them on space, and disable them when time runs out.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class ControlGame : MonoBehaviour
+{
+    float timeLeft = 60f;
+    public TextMeshProUGUI timerText;
+
+    bool hasStarted = false;
+
+    public TankMovement tankMovement1;
+    public TankMovement tankMovement2;
+    public FirePaintball firePaintball1;
+    public FirePaintball firePaintball2;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        tankMovement1.enabled = false;
+        tankMovement2.enabled = false;
+        firePaintball1.enabled = false;
+        firePaintball2.enabled = false;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            hasStarted = true;
+            tankMovement1.enabled = true;
+            tankMovement2.enabled = true;
+            firePaintball1.enabled = true;
+            firePaintball2.enabled = true;
+        }
+
+        if (hasStarted == true)
+        {
+            timeLeft = timeLeft - Time.deltaTime;
+            timerText.text = &quot;Time remaining: &quot; + timeLeft.ToString(&quot;f2&quot;);
+        }
+
+        if (timeLeft &lt; 0f)
+        {
+            tankMovement1.enabled = false;
+            tankMovement2.enabled = false;
+            firePaintball1.enabled = false;
+            firePaintball2.enabled = false;
+        }
+    }
+}</code></pre></div></div></details></div>
+<div class="q q-mcq" id="tank-3-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which line switches off the <code>tankMovement2</code> script, so player 2 can't move?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tank-3-q1" value="0"><span><code>Destroy(tankMovement2);</code></span></label>
+<label class="opt"><input type="radio" name="tank-3-q1" value="1"><span><code>tankMovement2.enabled = false;</code></span></label>
+<label class="opt"><input type="radio" name="tank-3-q1" value="2"><span><code>tankMovement2 = null;</code></span></label>
+<label class="opt"><input type="radio" name="tank-3-q1" value="3"><span><code>tankMovement2.SetActive(true);</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="tank-3-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To make a timer count <strong>down</strong>, write <code>timeLeft = timeLeft </code><select class="blank" id="tank-3-q2-b0" data-answer="[&quot;-&quot;, &quot;&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value=""></option><option value="+">+</option><option value="-">-</option></select><code> Time.deltaTime;</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tank-2.html"><small>Previous</small><span>2.2. Firing a paintball</span></a><a class="pn next" href="tank-4.html"><small>Next</small><span>2.4. Keeping score</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

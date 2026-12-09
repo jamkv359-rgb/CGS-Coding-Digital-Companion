@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disappearing tiles · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-8" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8" class="current" aria-current="page"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.5</b></span>
+    <h1>Disappearing tiles</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-5-1-make-a-floor-of-tiles">5.1 Make a floor of tiles</a></li><li><a href="#s-5-2-add-a-script-to-some-tiles">5.2 Add a script to some tiles</a></li><li><a href="#s-5-3-add-the-script-to-other-tiles">5.3 Add the script to other tiles</a></li><li><a href="#s-5-4-use-tags-to-check-what-hit-the-tile">5.4 Use tags to check what hit the tile</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Today's new obstacle: tiles that disappear when you step on them...</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tt/k057-i001.png" alt="A floor of coloured tiles, some missing, with the player standing on it" loading="lazy"><figcaption>A floor of coloured tiles, some missing, with the player standing on it</figcaption></figure></div>
+<p>(<a href="https://drive.google.com/file/d/1YAocPESOhQVVS0oh43369q-mg6A5U7dd/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p></div><details class="sec" id="s-5-1-make-a-floor-of-tiles"><summary><h2>5.1 Make a floor of tiles</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Make a new scene called <strong>Tiles</strong>:</p>
+<ul><li>Drag in the Player and StartingPlatform prefabs.</li><li>Attach the <strong>CameraFollow</strong> script to the Main Camera, and drag in the Player (from the Hierarchy, not the prefab).</li><li>Create a new cube called <strong>Tile</strong>. Resize and move it so the player can walk on it, and give it a colour.</li><li>Duplicate it to make a floor. (Select several tiles and duplicate them as a group: it's faster.)</li></ul>
+</div></details>
+<details class="sec" id="s-5-2-add-a-script-to-some-tiles"><summary><h2>5.2 Add a script to some tiles</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Click the tile right in front of the player.</p>
+<ul><li>Add a new script called <strong>TileBehaviour</strong>, and open it in Visual Studio.</li><li>Under <code>Start</code> and <code>Update</code>, add a new function that only runs when something hits the tile. With autocomplete, just type "OCE" and press Enter:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>private void OnCollisionEnter(Collision collision)
+{
+
+}</code></pre></div>
+<p>(The word <code>private</code> appears when you use autocomplete. Functions and variables are private unless you write <code>public</code>, so the code works the same with or without it.)</p>
+<ul><li>Inside <code>OnCollisionEnter</code>, add:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>Destroy(gameObject, 1f);</code></pre></div>
+<p>Save, press Play and see what happens!</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>void OnCollisionEnter(Collision collision) { }</code></td><td>A function, like <code>Start</code> and <code>Update</code>, that goes below them (not inside). It runs whenever the object <strong>collides with anything</strong>. The <code>collision</code> variable tells us what it hit, so we usually put an if statement inside.</td></tr><tr><td><code>Destroy(object, delay);</code></td><td>Removes an object from the game. <code>gameObject</code> means <em>the object this script is attached to</em>; <code>collision.gameObject</code> is the object it collided with. The optional delay is in seconds, e.g. <code>Destroy(gameObject, 5f);</code></td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-5-3-add-the-script-to-other-tiles"><summary><h2>5.3 Add the script to other tiles</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Select several tiles at once, and drag the <strong>TileBehaviour</strong> script into the Inspector to add it to all of them.</li><li>Ideas: give some tiles a <strong>very short</strong> delay and keep others normal, so there is a hidden "real" path; or give tiles a <strong>medium</strong> delay, so the player can't stand on any tile for too long.</li></ul>
+</div></details>
+<details class="sec" id="s-5-4-use-tags-to-check-what-hit-the-tile"><summary><h2>5.4 Use tags to check what hit the tile</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>At the moment, a tile disappears when <em>anything</em> touches it, even cannonballs. We'll use <strong>tags</strong>: labels for groups of objects (a bit like classes in HTML/CSS).</p>
+<ul><li>Click the Player. In the Inspector, near its name, open the <strong>Tag</strong> dropdown and choose <strong>Player</strong>.</li><li>In the Hierarchy, click the triangle next to the Player and select its <strong>Cube</strong>. This has the player's main collider, so tag it <strong>Player</strong> as well.</li><li>In the TileBehaviour script, put the Destroy line inside an if statement:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>private void OnCollisionEnter(Collision collision)
+{
+    if (collision.gameObject.tag == &quot;Player&quot;)
+    {
+        Destroy(gameObject, 1f);
+    }
+}</code></pre></div>
+<p><code>collision.gameObject</code> is the other object, and <code>.tag</code> checks its tag. Now only the player makes a tile disappear.</p>
+<details class="sub" id="s-bonus-making-new-tags" open><summary><h3>Bonus: making new tags</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<ul><li>Click an object. At the bottom of the Tag dropdown, choose <strong>Add Tag</strong>.</li><li>Click the <strong>+</strong>, and enter the new tag's name, e.g. <em>Enemy</em>.</li></ul>
+<div class="q q-fill" id="tt-8-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Complete the code so a tile is destroyed half a second after the <strong>Player</strong> touches it:<br><code>if (collision.gameObject.</code><input class="blank" type="text" id="tt-8-q1-b0" data-answer="[&quot;=tag&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank"><code> == "Player") { </code><input class="blank" type="text" id="tt-8-q1-b1" data-answer="[&quot;=Destroy&quot;]" style="width:10ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>(gameObject, 0.5f); }</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tt-8-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>In <code>OnCollisionEnter(Collision collision)</code>, what is <code>collision.gameObject</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-8-q2" value="0"><span>The object the script is attached to</span></label>
+<label class="opt"><input type="radio" name="tt-8-q2" value="1"><span>The other object that hit (or was hit by) this object</span></label>
+<label class="opt"><input type="radio" name="tt-8-q2" value="2"><span>The Main Camera</span></label>
+<label class="opt"><input type="radio" name="tt-8-q2" value="3"><span>The player, always</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tt-8-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.5: Falling tiles</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p>Instead of disappearing completely, let's make the tiles drop.</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k046-i001.gif" alt="The player walking across orange tiles, which fall away after being stepped on" loading="lazy"><figcaption>The player walking across orange tiles, which fall away after being stepped on</figcaption></figure></div>
+<p><strong>Part 1: making tiles fall</strong> (in the Tutorial 1.5 scene)</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Select all the tiles. In the Inspector, add a <strong>Rigidbody</strong>, set the mass to 1000, and tick <strong>Is Kinematic</strong>. (Is Kinematic switches off the physics engine for the tile, so it won't fall, but it still has a Rigidbody, so code can switch the physics back on.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Change the TileBehaviour script's <code>OnCollisionEnter</code> to:</span></label><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>private void OnCollisionEnter(Collision collision)
+{
+    if (collision.gameObject.tag == &quot;Player&quot;)
+    {
+        gameObject.GetComponent&lt;Rigidbody&gt;().isKinematic = false;
+    }
+}</code></pre></div>
+<p>(<code>.isKinematic = false</code> is the same as unticking the box in Unity: it switches the physics back on, so the tile falls.)</p>
+<p><strong>Part 2: a "real path" of tiles that don't fall</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Select all the tiles that should <strong>not</strong> fall. Click the 3 dots next to the script in the Inspector and choose <strong>Remove Component</strong>.</span></label><p><strong>Part 3: reset tiles when they fall</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Create a <code>Vector3</code> variable called <code>originalPosition</code> (not public).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>In <code>Start</code>, set <code>originalPosition = transform.position;</code> so each tile remembers where it started.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>In <code>Update</code>, if the tile's y-position is below e.g. -10, set <code>transform.position</code> back to <code>originalPosition</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Also in that if statement, set <code>isKinematic</code> back to <code>true</code> (so it stops falling), and reset the rotation with <code>transform.rotation = Quaternion.identity;</code></span></label></div></div>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-7.html"><small>Previous</small><span>1.4. Moving blocks</span></a><a class="pn next" href="tt-9.html"><small>Next</small><span>1.6. Text on the screen</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounce shot · Tank Wars (Paint Wars) · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tank-5" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Tank Wars (Paint Wars)</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Tank Wars (Paint Wars)</summary><ol>
+<li><a href="tank-1.html" data-p="tank-1"><span class="nav-num">2.1</span>Make a tank and level</a></li>
+<li><a href="tank-2.html" data-p="tank-2"><span class="nav-num">2.2</span>Firing a paintball</a></li>
+<li><a href="tank-3.html" data-p="tank-3"><span class="nav-num">2.3</span>Timer and press space to start</a></li>
+<li><a href="tank-4.html" data-p="tank-4"><span class="nav-num">2.4</span>Keeping score</a></li>
+<li><a href="tank-5.html" data-p="tank-5" class="current" aria-current="page"><span class="nav-num">2.5</span>Bounce shot</a></li>
+<li><a href="tank-6.html" data-p="tank-6"><span class="nav-num">2.6</span>A collectible power-up</a></li>
+<li><a href="tank-7.html" data-p="tank-7"><span class="nav-num">P</span>Practice project: Paint Wars!</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Tank Wars (Paint Wars)</div>
+    <span class="ch-num">Chapter <b>2.5</b></span>
+    <h1>Bounce shot</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-letting-the-paintball-bounce-once">Part 1: letting the paintball bounce once</a></li><li><a href="#s-part-2-a-second-fire-key">Part 2: a second fire key</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/15Q4kioZ7yBkYOCuM91TIw40NUzunbXjU/view?usp=sharing" target="_blank" rel="noopener">Video</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/tank/k031-i001.png" alt="The blue tank firing a paintball that has painted a floor tile and a wall tile blue" loading="lazy"><figcaption>The blue tank firing a paintball that has painted a floor tile and a wall tile blue</figcaption></figure></div>
+<p>Let's change the cannon so that when a paintball hits a tile, instead of disappearing straight away, it bounces off and hits one more object.</p></div><details class="sec" id="s-part-1-letting-the-paintball-bounce-once"><summary><h2>Part 1: letting the paintball bounce once</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>In <strong>PaintTile</strong>, add a new public variable that says whether this paintball is a normal shot or a bounce shot. It's <code>false</code> (off) by default:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public bool isBounceShot = false;</code></pre></div>
+<p>When a bounce shot hits a tile, it should change the tile's colour but <strong>not</strong> destroy the paintball, until it has bounced once. So add a variable to remember whether it has bounced yet:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>bool hasBounced = false;</code></pre></div>
+<p>Update the code inside the if statement that checks the tags:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>// change collider&#x27;s colour and reset its tag
+collision.gameObject.GetComponent&lt;MeshRenderer&gt;().material = newPaint;
+collision.gameObject.tag = newTag;
+
+if (isBounceShot)
+{
+    // on first bounce
+    if (hasBounced == false)
+    {
+        hasBounced = true;
+        gameObject.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.up * 600);
+    }
+    else // on second bounce
+    {
+        Destroy(gameObject);
+    }
+}
+else
+{
+    // normal shot, so destroy paintball straight away
+    Destroy(gameObject);
+}</code></pre></div>
+<p>On the first bounce, we record that the ball has bounced, and push it up to make a nice bounce. On the second hit, it is destroyed.</p>
+</div></details>
+<details class="sec" id="s-part-2-a-second-fire-key"><summary><h2>Part 2: a second fire key</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Now we need a way to fire a bounce shot. For now, give it to the player as a second weapon (always available). In your fire script, copy the code for a normal shot underneath the original, with a new public KeyCode variable for its key:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (Input.GetKeyDown(fireBounceShot))
+{
+    GameObject bouncePaintball = Instantiate(paintballPrefab,
+                                             transform.position,
+                                             transform.rotation);
+
+    // get access to the PaintTile script and change isBounceShot to true
+    bouncePaintball.GetComponent&lt;PaintTile&gt;().isBounceShot = true;
+
+    bouncePaintball.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.forward * 100f);
+}</code></pre></div>
+<p>The extra line (under the comment) gets the new paintball's <strong>PaintTile</strong> script and changes its <code>isBounceShot</code> variable. We can do this because <code>isBounceShot</code> is <strong>public</strong>. So far we've used public variables to make slots in Unity, but <code>public</code> also makes a variable available to <strong>any other script</strong>!</p>
+<p>Set fire keys for both tanks, and test it!</p>
+<div class="q q-mcq" id="tank-5-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why can the fire script change <code>isBounceShot</code> on the new paintball?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tank-5-q1" value="0"><span>Because both scripts are on the same object</span></label>
+<label class="opt"><input type="radio" name="tank-5-q1" value="1"><span>Because <code>isBounceShot</code> is a public variable, so other scripts can access it</span></label>
+<label class="opt"><input type="radio" name="tank-5-q1" value="2"><span>Because it is a bool</span></label>
+<label class="opt"><input type="radio" name="tank-5-q1" value="3"><span>Because the paintball is a prefab</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tank-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2.2: Triple shot</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p>Using what you learned making the bounce shot, add a third weapon: a <strong>triple shot</strong>, which spawns 3 paintballs that spread out to paint 3 tiles. In your fire script:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add another fire key, and an if statement for when it's pressed.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In the if statement, spawn a paintball and push it forward, 3 times (copy the code 3 times).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Before two of the balls are pushed, rotate them: one a little to the left, and one a little to the right, so they spread out. The third goes straight ahead.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>You won't need to change PaintTile.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p>One way to turn a ball before pushing it is <code>transform.Rotate</code>, around the up axis:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (Input.GetKeyDown(fireTripleShot))
+{
+    GameObject middle = Instantiate(paintballPrefab, transform.position, transform.rotation);
+    middle.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.forward * 100f);
+
+    GameObject left = Instantiate(paintballPrefab, transform.position, transform.rotation);
+    left.transform.Rotate(Vector3.up * -15f);
+    left.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.forward * 100f);
+
+    GameObject right = Instantiate(paintballPrefab, transform.position, transform.rotation);
+    right.transform.Rotate(Vector3.up * 15f);
+    right.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.forward * 100f);
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tank-4.html"><small>Previous</small><span>2.4. Keeping score</span></a><a class="pn next" href="tank-6.html"><small>Next</small><span>2.6. A collectible power-up</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

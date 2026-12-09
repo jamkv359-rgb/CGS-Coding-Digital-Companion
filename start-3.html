@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing your game online · Getting Started · Coding</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="start-3" data-course="start">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>CGS Coding<small>Digital Companion</small></span></a>
+  <div class="crumbs"><span>Getting Started</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a></div>
+<div class="nav-course"><div class="nav-course-title">Topic</div><details class="nav-topic" open><summary>Getting Started</summary><ol>
+<li><a href="start-1.html" data-p="start-1">Welcome to the Coding Digital Companion</a></li>
+<li><a href="start-2.html" data-p="start-2">Installing Unity</a></li>
+<li><a href="start-3.html" data-p="start-3" class="current" aria-current="page">Publishing your game online</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Getting Started</div>
+    
+    <h1>Publishing your game online</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-building-the-game">Building the game</a></li><li><a href="#s-hosting-the-game-online">Hosting the game online</a></li><li><a href="#s-troubleshooting-installing-the-webgl-add-on">Troubleshooting: installing the WebGL add-on</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-building-the-game"><summary><h2>Building the game</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>"Building" makes a published version of your game (as opposed to the developer version you see in Unity) that people can play without Unity.</p>
+<ul><li>Select <strong>File &rarr; Build Settings</strong>.</li><li>In the window that appears, choose <strong>WebGL</strong>, then click <strong>Switch Platform</strong>.<ul><li>If <em>Switch Platform</em> is greyed out, see <em>Troubleshooting</em> below.</li></ul></li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/start/k000-i001.png" alt="The Build Settings window with WebGL selected and the Switch Platform button" loading="lazy"><figcaption>The Build Settings window with WebGL selected and the Switch Platform button</figcaption></figure></div>
+<ul><li>When this is ready, click <strong>Add Open Scenes</strong>, then <strong>Player Settings</strong>.<ul><li>When your game has several levels (Scenes), drag in all the Scenes you want to include, and reorder them so the starting Scene is first in the list.</li></ul></li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/start/k000-i003.png" alt="Build Settings with the open scene added to the Scenes in Build list" loading="lazy"><figcaption>Build Settings with the open scene added to the Scenes in Build list</figcaption></figure></div>
+<ul><li>Find the <strong>Publishing Settings</strong> section, and change <strong>Compression Format</strong> to <strong>Disabled</strong>.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/start/k000-i005.png" alt="Player Settings, Publishing Settings, with Compression Format set to Disabled" loading="lazy"><figcaption>Player Settings, Publishing Settings, with Compression Format set to Disabled</figcaption></figure></div>
+<ul><li>Close the Settings window, then click <strong>Build</strong> (not <em>Build and Run</em>).</li><li>Choose a folder to save it in (the Desktop is easy to find).</li></ul>
+<p>Building takes a few minutes, and you can't use Unity while it builds.</p>
+</div></details>
+<details class="sec" id="s-hosting-the-game-online"><summary><h2>Hosting the game online</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>When the build finishes, you have a copy of the game as an <strong>index.html</strong> file and some folders.</p>
+<ul><li>Make a new HTML/CSS/JS project in your web coding environment (such as Repl.it).</li><li>Drag the <strong>index.html</strong> file and the other two folders into the project. This replaces the original index.html.</li><li>Open your site in a new tab: the game should now run!</li></ul>
+</div></details>
+<details class="sec" id="s-troubleshooting-installing-the-webgl-add-on"><summary><h2>Troubleshooting: installing the WebGL add-on</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>If the Build Settings window says <strong>No WebGL module loaded</strong>, click the <strong>Install with Unity Hub</strong> button.</p>
+<ul><li>This takes you to Unity Hub to install the add-on.</li><li>Click <strong>Done</strong>. When it has finished installing, you will be able to click <strong>Switch Platform</strong>.</li></ul>
+<div class="q q-fill" id="start-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Put the steps in order to publish a Unity game: 1. <select class="blank" id="start-3-q1-b0" data-answer="[&quot;File -&gt; Build Settings&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="Click Build">Click Build</option><option value="File -&gt; Build Settings">File -&gt; Build Settings</option><option value="Set Compression Format to Disabled">Set Compression Format to Disabled</option><option value="Switch Platform to WebGL">Switch Platform to WebGL</option></select> 2. <select class="blank" id="start-3-q1-b1" data-answer="[&quot;Switch Platform to WebGL&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="Click Build">Click Build</option><option value="File -&gt; Build Settings">File -&gt; Build Settings</option><option value="Set Compression Format to Disabled">Set Compression Format to Disabled</option><option value="Switch Platform to WebGL">Switch Platform to WebGL</option></select> 3. <select class="blank" id="start-3-q1-b2" data-answer="[&quot;Set Compression Format to Disabled&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="Click Build">Click Build</option><option value="File -&gt; Build Settings">File -&gt; Build Settings</option><option value="Set Compression Format to Disabled">Set Compression Format to Disabled</option><option value="Switch Platform to WebGL">Switch Platform to WebGL</option></select> 4. <select class="blank" id="start-3-q1-b3" data-answer="[&quot;Click Build&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="Click Build">Click Build</option><option value="File -&gt; Build Settings">File -&gt; Build Settings</option><option value="Set Compression Format to Disabled">Set Compression Format to Disabled</option><option value="Switch Platform to WebGL">Switch Platform to WebGL</option></select></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="start-2.html"><small>Previous</small><span>Installing Unity</span></a><span class="pn next disabled"></span></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

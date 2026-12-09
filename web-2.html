@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to CSS · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-2" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2" class="current" aria-current="page"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>2</b></span>
+    <h1>Intro to CSS</h1>
+    <div class="ch-progress" data-total="4"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-do-now-fix-the-html">Do now: fix the HTML</a></li><li><a href="#s-writing-css">Writing CSS</a></li><li><a href="#s-some-common-css-properties">Some common CSS properties</a></li><li><a href="#s-classes">Classes</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-do-now-fix-the-html"><summary><h2>Do now: fix the HTML</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="q q-short" id="web-2-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Find the mistakes</span></div>
+<div class="q-prompt"><p>Copy this HTML and fix all the mistakes (there are 6). Then compare with the model answer.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt; Mr Worsnop&#x27;s Pet Shop &lt;h1&gt;
+&lt;h2&gt; Introduction &lt;/h3&gt;
+&lt;p&gt; Welcome to my pet shop
+&lt;p&gt; You can see pictures of our pets &lt;a ref=&#x27;www.petpics.com&#x27;&gt; here &lt;/p&gt; &lt;/a&gt;</code></pre></div></div>
+<textarea class="short-input" id="web-2-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;&lt;/h1&gt;&quot;, &quot;&lt;/h2&gt;&quot;, &quot;&lt;/p&gt;&quot;, &quot;href&quot;, &quot;close a before p&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt; Mr Worsnop&#x27;s Pet Shop &lt;/h1&gt;
+&lt;h2&gt; Introduction &lt;/h2&gt;
+&lt;p&gt; Welcome to my pet shop &lt;/p&gt;
+&lt;p&gt; You can see pictures of our pets &lt;a href=&#x27;www.petpics.com&#x27;&gt; here &lt;/a&gt; &lt;/p&gt;</code></pre></div>
+<ul><li>The first <code>&lt;h1&gt;</code> needs a closing tag <code>&lt;/h1&gt;</code>.</li><li>The <code>&lt;h2&gt;</code> must close with <code>&lt;/h2&gt;</code>, not <code>&lt;/h3&gt;</code>. (Use <code>h2</code> because you want the next size down, rather than skipping sizes.)</li><li>The first paragraph needs a closing <code>&lt;/p&gt;</code>.</li><li>The link attribute is <code>href</code>, not <code>ref</code>.</li><li>Elements must close in the reverse order they opened: close the <code>&lt;/a&gt;</code> before the <code>&lt;/p&gt;</code>.</li></ul><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+<details class="sec" id="s-writing-css"><summary><h2>Writing CSS</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>CSS changes how the page looks. Here is the CSS that styles the page from the last lesson. Press <strong>Try it</strong> and change some of the values:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>h1 {
+    text-align: center;
+}
+
+h2 {
+    color: blue;
+}
+
+p {
+    font-family: monospace;
+}</code></pre></div>
+<div class="code" data-lang="html"><div class="code-head"><span>Try the CSS with the page</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+h1 {
+    text-align: center;
+}
+h2 {
+    color: blue;
+}
+p {
+    font-family: monospace;
+}
+&lt;/style&gt;
+&lt;h1&gt;This is a level 1 heading&lt;/h1&gt;
+&lt;h2&gt;This is a level 2 heading&lt;/h2&gt;
+&lt;p&gt;This is a paragraph, where we generally put text.&lt;/p&gt;</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Where does the CSS go?</div><p>In Pickcode, CSS goes in its own file, <code>index.css</code>. In the <strong>Try it</strong> boxes on this site, the CSS is put inside a <code>&lt;style&gt;</code> tag at the top of the HTML so you can see everything in one place.</p></aside>
+<details class="sub" id="s-each-css-rule-should-have" open><summary><h3>Each CSS rule should have</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<ul><li>A <strong>selector</strong> (like <code>h1</code>), which says which elements to style.</li><li><strong>Curly braces</strong> <code>{ }</code>.</li><li>Some <strong>property: value</strong> pairs, each ending with a <strong>semicolon</strong> <code>;</code>.</li></ul>
+<aside class="callout callout-warn"><div class="callout-title">color, not colour!</div><p>CSS uses American spelling. <code>colour: blue;</code> doesn't work; it must be <code>color: blue;</code>.</p></aside>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>h1 {
+    color: blue;
+    background-color: yellow;
+    border: 1px solid black;
+}</code></pre></div>
+</div></details>
+</div></details>
+<details class="sec" id="s-some-common-css-properties"><summary><h2>Some common CSS properties</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>There are over 300 CSS properties. Here are some simple ones to start with:</p>
+<ul><li><code>color</code>: the text colour.</li><li><code>background-color</code>: the colour behind the element.</li><li><code>text-align</code>: <code>left</code>, <code>right</code>, <code>center</code> or <code>justify</code>.</li><li><code>font-family</code>: the type of font. The 5 default fonts are <code>serif</code>, <code>sans-serif</code>, <code>monospace</code>, <code>cursive</code> and <code>fantasy</code> (you can add more fonts later).</li><li><code>font-size</code>: we use pixel units, e.g. <code>font-size: 24px;</code></li><li><code>border</code>: sets three things at once, separated by spaces: the <strong>width</strong> (in px), the <strong>type</strong> of border, and the <strong>colour</strong>.</li></ul>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>border: 1px solid black;</code></pre></div>
+<p>Instead of <code>solid</code>, you can also use <code>dashed</code>, <code>double</code>, <code>groove</code>, <code>ridge</code>, <code>inset</code> or <code>outset</code>. You don't need to remember these!</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try the properties</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+body {
+    background-color: lightyellow;
+}
+h1 {
+    color: white;
+    background-color: teal;
+    text-align: center;
+    font-family: cursive;
+    font-size: 40px;
+    border: 4px dashed orange;
+}
+&lt;/style&gt;
+&lt;h1&gt;My first styled page&lt;/h1&gt;
+&lt;p&gt;Change the values above and press Run.&lt;/p&gt;</code></pre></div>
+<div class="task" id="web-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Style your introduction website</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>For the Pickcode you made last lesson, use <code>color</code> and <code>background-color</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Use <code>text-align</code> and <code>font-family</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Use <code>font-size</code> and <code>border</code>.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-classes"><summary><h2>Classes</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A selector can be:</p>
+<ul><li>a <strong>tag</strong>, which styles <em>all</em> elements of that kind (all <code>h1</code> headings, all paragraphs), or</li><li>a <strong>class</strong>, which styles just the elements you choose.</li></ul>
+<p>A class is an attribute, so it goes in the opening tag in HTML. In CSS, a class selector starts with a full stop:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;p class=&quot;special&quot;&gt;&lt;/p&gt;</code></pre></div>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.special {
+    color: red;
+}</code></pre></div>
+<p>When you name classes, use <strong>kebab-case</strong>: all letters lowercase, with a hyphen <code>-</code> between words, e.g. <code>main</code>, <code>red-box</code>, <code>title</code>, <code>upgrade-button</code>.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try classes</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}
+&lt;/style&gt;
+&lt;p&gt;A normal paragraph.&lt;/p&gt;
+&lt;p class=&quot;highlight&quot;&gt;This paragraph has the highlight class.&lt;/p&gt;
+&lt;p&gt;Another normal paragraph.&lt;/p&gt;
+&lt;p class=&quot;highlight&quot;&gt;This one is highlighted too.&lt;/p&gt;</code></pre></div>
+<div class="task" id="web-2-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Classes</span><span class="task-count" data-total="5"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Still using the same Pickcode, add more paragraph elements in the HTML.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add a class called <code>highlight</code> to some of these paragraphs.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Use the class selector in CSS to make special styles for these paragraphs only.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Extension: add an image with <code>&lt;img src="the URL"&gt;</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Extension: look up the <code>border-radius</code> property and try it.</span></label></div></div>
+<div class="q q-mcq" id="web-2-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which CSS rule is written correctly?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="web-2-q2" value="0"><span><code>h1 { colour: red; }</code></span></label>
+<label class="opt"><input type="radio" name="web-2-q2" value="1"><span><code>h1 ( color: red; )</code></span></label>
+<label class="opt"><input type="radio" name="web-2-q2" value="2"><span><code>h1 { color: red; }</code></span></label>
+<label class="opt"><input type="radio" name="web-2-q2" value="3"><span><code>h1 { color = red }</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="web-2-q3" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To style every element with <code>class="red-box"</code>, the CSS selector is <input class="blank" type="text" id="web-2-q3-b0" data-answer="[&quot;=.red-box&quot;]" style="width:11ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="web-2-q4" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which is a good class name written in kebab-case?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="web-2-q4" value="0"><span><code>UpgradeButton</code></span></label>
+<label class="opt"><input type="radio" name="web-2-q4" value="1"><span><code>upgrade_button</code></span></label>
+<label class="opt"><input type="radio" name="web-2-q4" value="2"><span><code>upgrade-button</code></span></label>
+<label class="opt"><input type="radio" name="web-2-q4" value="3"><span><code>upgrade button</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-1.html"><small>Previous</small><span>1. Welcome and intro to HTML</span></a><a class="pn next" href="web-3.html"><small>Next</small><span>3. Lists and colour</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

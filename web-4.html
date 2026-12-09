@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images and divs · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-4" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4" class="current" aria-current="page"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>4</b></span>
+    <h1>Images and divs</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-do-now-fix-the-css">Do now: fix the CSS</a></li><li><a href="#s-images">Images</a></li><li><a href="#s-divs-are-rectangles">Divs are rectangles</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-do-now-fix-the-css"><summary><h2>Do now: fix the CSS</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="q q-short" id="web-4-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Find the mistakes</span></div>
+<div class="q-prompt"><p>Copy this CSS and fix all the mistakes (there are 8). Then compare with the model answer.</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h1&gt; {
+    Text-align: centre;
+    font: serif;
+}
+.p {
+    colour: rgb(0,128,257);</code></pre></div></div>
+<textarea class="short-input" id="web-4-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;h1&quot;, &quot;text-align&quot;, &quot;center&quot;, &quot;font-family&quot;, &quot;p&quot;, &quot;color&quot;, &quot;255&quot;, &quot;}&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>h1 {
+    text-align: center;
+    font-family: serif;
+}
+p {
+    color: rgb(0,128,255);
+}</code></pre></div>
+<ul><li>The selector is <code>h1</code>, not <code>&lt;h1&gt;</code> (no angle brackets in CSS).</li><li>Properties are lowercase: <code>text-align</code>.</li><li><code>center</code>, not <code>centre</code>.</li><li>The property is <code>font-family</code>.</li><li><code>p</code> is a tag selector, so it has no full stop.</li><li><code>color</code>, not <code>colour</code>.</li><li>RGB values only go up to 255.</li><li>The rule needs a closing <code>}</code>.</li></ul><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+<details class="sec" id="s-images"><summary><h2>Images</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>This is how to include an image in HTML:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;img src=&quot;pikachu.png&quot; alt=&quot;A jumping Pikachu&quot;&gt;</code></pre></div>
+<div class="fig-single"><figure class="fig" style="max-width:160px"><img src="img/web/k089-s05_001.png" alt="A cartoon of Pikachu jumping" loading="lazy"><figcaption>A cartoon of Pikachu jumping</figcaption></figure></div>
+<ul><li>The <code>&lt;img&gt;</code> tag <strong>doesn't need a closing tag</strong>.</li><li>Put the image's location in the <code>src</code> attribute.</li><li>Always include an <code>alt</code> attribute that describes the picture. It is read out by screen readers for visually impaired users, and shown if the image doesn't load.</li></ul>
+<p>If an element has lots of attributes, you can press Enter after each one. It looks neater and doesn't break anything:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;img class=&quot;poke-pic&quot;
+     src=&quot;pikachu.png&quot;
+     alt=&quot;A jumping Pikachu&quot;&gt;</code></pre></div>
+<details class="sub" id="s-using-images-in-pickcode" open><summary><h3>Using images in Pickcode</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<ul><li>Download an image and drag it into Pickcode's file area (inside the starter folder), <strong>or</strong></li><li>if you have a link to the image, put the whole URL in the <code>src</code> attribute. It must end in an image type, e.g. <code>.png</code>, <code>.jpg</code> or <code>.gif</code>. (GIFs work just like other images.)</li></ul>
+</div></details>
+<details class="sub" id="s-setting-the-height-and-width" open><summary><h3>Setting the height and width</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>You can set the height and width in CSS. Usually you only set <strong>one</strong> of them, so the image doesn't get stretched.</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>img {
+    height: 200px;
+    width: 300px;
+}</code></pre></div>
+<div class="code" data-lang="html"><div class="code-head"><span>Try images</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.poke-pic {
+    width: 150px;
+}
+&lt;/style&gt;
+&lt;img class=&quot;poke-pic&quot;
+     src=&quot;img/web/k089-s05_001.png&quot;
+     alt=&quot;A jumping Pikachu&quot;&gt;</code></pre></div>
+<div class="task" id="web-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: an image</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add some space between the <code>body</code> and <code>script</code> tags in the HTML.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add an image, and give it a class.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Using that class, change its size in CSS.</span></label></div></div>
+</div></details>
+</div></details>
+<details class="sec" id="s-divs-are-rectangles"><summary><h2>Divs are rectangles</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Websites are made of rectangles! A <code>&lt;div&gt;</code> is a rectangle you can style and put things in, e.g. buttons, a navbar, a sidebar, or an invisible container for other elements.</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/web/k089-s12_007.png" alt="A news website with its rectangular areas (navbar, articles, sidebar) outlined" loading="lazy"><figcaption>A news website with its rectangular areas (navbar, articles, sidebar) outlined</figcaption></figure></div>
+<p>By itself, a div doesn't look like anything. Here is a div with some text inside, and CSS to give it a background colour:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.button {
+    background-color: red;
+    width: 100px;
+}
+&lt;/style&gt;
+&lt;div class=&quot;button&quot;&gt; Click me &lt;/div&gt;</code></pre></div>
+<aside class="callout callout-tip"><div class="callout-title">An empty div is invisible</div><p>If you remove the text, the div is empty, so it has 0 height and disappears, even with a background colour. Give it a <code>height</code> to see it.</p></aside>
+<div class="task" id="web-4-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: divs</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Under the image, make 3 divs.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Each div should have different text.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Give them all the same class, which sets the div's <code>height</code>, <code>width</code> and <code>background-color</code>.</span></label></div></div>
+<div class="q q-mcq" id="web-4-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which tag does <strong>not</strong> need a closing tag?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="web-4-q2" value="0"><span><code>&lt;p&gt;</code></span></label>
+<label class="opt"><input type="radio" name="web-4-q2" value="1"><span><code>&lt;div&gt;</code></span></label>
+<label class="opt"><input type="radio" name="web-4-q2" value="2"><span><code>&lt;img&gt;</code></span></label>
+<label class="opt"><input type="radio" name="web-4-q2" value="3"><span><code>&lt;a&gt;</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="web-4-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why should every image have an <code>alt</code> attribute?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-4-q3" value="0"><span>It sets the image's size.</span></label>
+<label class="opt"><input type="radio" name="web-4-q3" value="1"><span>It describes the image for screen readers, and shows if the image doesn't load.</span></label>
+<label class="opt"><input type="radio" name="web-4-q3" value="2"><span>It makes the image a link.</span></label>
+<label class="opt"><input type="radio" name="web-4-q3" value="3"><span>It is the file name of the image.</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="web-4-t3"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1: Mark up some text</span><span class="task-count" data-total="11"></span></div><div class="task-body"><p>On Pickcode there is a project with a lot of unformatted text in the HTML file: information about Melanie Perkins, the founder of Canva. Add HTML tags to the text, and write CSS to make it display well. You can choose your own colours and fonts.</p>
+<p><strong>HTML</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>The title "Melanie Perkins" should be a heading.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>The 4 sections (Summary, Biography, Anecdotes, References) also need headings.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>The anecdotes should be a bulleted list.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>The references should be a numbered list of links. The URLs should <strong>not</strong> be visible on the page.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Break the other text into paragraphs.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Make the first mention of Melanie Perkins' full name, at the start of the article, bold.</span></label><p><strong>CSS</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Make the page "dark mode": a dark background colour and light text colour for the whole page.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Make the headings a different colour from the normal text.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Centre-align the headings.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>Make the font size of the links larger.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>Use the hex and RGB colour formats at least once each.</span></label><div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/web/k094-i002.png" alt="Example: the marked-up page in dark mode, with centred coloured headings, a bulleted list of anecdotes and a numbered list of references" loading="lazy"><figcaption>Example: the marked-up page in dark mode, with centred coloured headings, a bulleted list of anecdotes and a numbered list of references</figcaption></figure></div></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-3.html"><small>Previous</small><span>3. Lists and colour</span></a><a class="pn next" href="web-5.html"><small>Next</small><span>5. Making images and divs look good</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topple Tower · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-1" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1" class="current" aria-current="page"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>0.0</b></span>
+    <h1>Topple Tower</h1>
+    <div class="ch-progress" data-total="4"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (5 sections)</summary><ol><li><a href="#s-part-1-building-the-level">Part 1: Building the level</a></li><li><a href="#s-notes-using-the-unity-editor">Notes: using the Unity Editor</a></li><li><a href="#s-part-2-writing-code-to-knock-down-the-tower">Part 2: Writing code to knock down the tower</a></li><li><a href="#s-notes-understanding-the-code">Notes: understanding the code</a></li><li><a href="#s-part-3-bonus-reset-the-ball-s-position">Part 3 (bonus): reset the ball's position</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Let's learn the basics of Unity by making a tower of blocks, and then destroying it.</p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/tt/k051-i001.gif" alt="A ball firing into a tall wall of coloured blocks, which collapses (made by Christien Aung, Year 9, 2020)" loading="lazy"><figcaption>A ball firing into a tall wall of coloured blocks, which collapses (made by Christien Aung, Year 9, 2020)</figcaption></figure></div>
+<p><em>Made by Christien Aung, Year 9, 2020.</em></p>
+<aside class="callout callout-note"><div class="callout-title">Before you start</div><p>You need Unity installed: see <a href="start-2.html">Installing Unity</a>. Each tutorial has a video from your teacher (the <em>video</em> links need your school account).</p></aside></div><details class="sec" id="s-part-1-building-the-level"><summary><h2>Part 1: Building the level</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tt/k051-i002.png" alt="A green floor with a wall of red, white and blue blocks standing on it" loading="lazy"><figcaption>A green floor with a wall of red, white and blue blocks standing on it</figcaption></figure></div>
+<p>Instructions (<a href="https://drive.google.com/file/d/1bEnDmpj0EwSJxrELQ8Bxaxo1JJjlDeOd/view?usp=sharing" target="_blank" rel="noopener">video</a>):</p>
+<ul><li>Create a new project in Unity (<strong>Universal 3D URP (Core)</strong>) called <strong>Topple Tower</strong>.</li><li>Make a floor.</li><li>Make a wall to knock over.<ul><li>Each block must have a <strong>Rigidbody</strong> component.</li><li>In the Rigidbody component, set the <strong>Mass</strong> to 0.05 (so they explode nicely).</li></ul></li><li>Add colour (a <strong>Material</strong>) to some objects.</li></ul>
+</div></details>
+<details class="sec" id="s-notes-using-the-unity-editor"><summary><h2>Notes: using the Unity Editor</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<details class="sub" id="s-keyboard-shortcuts" open><summary><h3>Keyboard shortcuts</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>When moving yourself or objects around in a Scene, press <strong>Q, W, E</strong> or <strong>R</strong> to change tool:</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Tool</th></tr></thead><tbody><tr><td><strong>Q</strong></td><td>Move yourself (the view) around</td></tr><tr><td><strong>W</strong></td><td>Move an object</td></tr><tr><td><strong>E</strong></td><td>Rotate an object</td></tr><tr><td><strong>R</strong></td><td>Resize (scale) an object</td></tr></tbody></table></div>
+<p>You can also change an object's position, rotation and size by typing in its <strong>Transform</strong> component.</p>
+<ul><li><strong>Alt+Click</strong> (Opt+Click on Mac) to rotate your view.</li><li><strong>Scroll</strong> (Opt and scroll on Mac) to zoom in or out.</li><li><strong>Double-click an object</strong> in the Hierarchy to zoom in on it.</li><li><strong>Ctrl+D</strong> to duplicate, or <strong>Ctrl+C / Ctrl+V</strong> to copy and paste.</li><li><strong>Shift+Click</strong> to select several objects (in the Hierarchy or the Scene).</li><li><strong>Ctrl+Z</strong> to undo.</li></ul>
+</div></details>
+<details class="sub" id="s-windows" open><summary><h3>Windows</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<div class="fig-single"><figure class="fig" style="max-width:640px"><img src="img/tt/k051-i007.png" alt="The Unity Editor, with the Hierarchy, Scene, Game, Inspector, Project and Console windows" loading="lazy"><figcaption>The Unity Editor, with the Hierarchy, Scene, Game, Inspector, Project and Console windows</figcaption></figure></div>
+<div class="table-wrap"><table><thead><tr><th>Window</th><th>What it is</th></tr></thead><tbody><tr><td><strong>Hierarchy</strong></td><td>A list of the objects in the current game (Scene).</td></tr><tr><td><strong>Scene</strong></td><td>The developer's view of the game.</td></tr><tr><td><strong>Game</strong></td><td>A preview of the player's view of the game.</td></tr><tr><td><strong>Inspector</strong></td><td>The settings for the currently selected Game Object.</td></tr><tr><td><strong>Project (Assets)</strong></td><td>A folder on your computer with the Assets used in the game, such as Materials, Scripts and Prefabs.</td></tr><tr><td><strong>Console</strong></td><td>Where you see error messages, and can print messages to yourself (just like the console in JavaScript).</td></tr></tbody></table></div>
+</div></details>
+</div></details>
+<details class="sec" id="s-part-2-writing-code-to-knock-down-the-tower"><summary><h2>Part 2: Writing code to knock down the tower</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tt/k051-i009.png" alt="A ball smashing through the wall, scattering blocks" loading="lazy"><figcaption>A ball smashing through the wall, scattering blocks</figcaption></figure></div>
+<p>Instructions (<a href="https://drive.google.com/file/d/1FkIr0mhCLufsRxf0vjumb5xxpJujQ5wx/view?usp=sharing" target="_blank" rel="noopener">video</a>):</p>
+<ul><li>Make a sphere (<strong>Ball</strong>) to fire at the wall, and give it a colour and a <strong>Rigidbody</strong> component.</li><li>Add a <strong>script</strong> component to the Ball. (If your script doesn't open in Visual Studio, or the code isn't in different colours, ask your teacher to help fix this before moving on.)</li><li>Make a <strong>public variable</strong> for a Rigidbody. In Unity, drag the Ball's Rigidbody component into the slot.</li><li>In the <code>Start</code> function, write a line to <strong>AddForce</strong> to the Ball.</li><li>Then delete that line, and instead, in the <code>Update</code> function, write an <strong>if statement</strong> that passes when the spacebar is pressed. Inside it, write the line to AddForce to the Ball.</li></ul>
+<p>Your finished script (called <strong>Fire</strong>) looks like this:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Fire : MonoBehaviour
+{
+    public Rigidbody rb;
+
+    void Start()
+    {
+
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(&quot;space&quot;))
+        {
+            rb.AddRelativeForce(Vector3.right * 5000);
+        }
+    }
+}</code></pre></div>
+<aside class="callout callout-warn"><div class="callout-title">If the spacebar doesn't work</div><p>Go to <strong>Edit &rarr; Project Settings &rarr; Player &rarr; Other Settings</strong>, find <strong>Active Input Handling</strong> and change it to <strong>Both</strong>. Apply and save when asked.</p></aside>
+</div></details>
+<details class="sec" id="s-notes-understanding-the-code"><summary><h2>Notes: understanding the code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>using System.Collections;</code> (and the other <code>using</code> lines)</td><td>For now, ignore these 3 lines. If you delete the 3rd line (<code>using UnityEngine;</code>), things may stop working!</td></tr><tr><td><code>public class Fire : MonoBehaviour { }</code></td><td>The main section of the code. The 3rd word (here, <code>Fire</code>) must match the name of your script. If you rename the script, change this too.</td></tr><tr><td><code>void Start() { }</code></td><td>Runs <strong>once</strong>, when the script starts.</td></tr><tr><td><code>void Update() { }</code></td><td>Runs <strong>over and over</strong>, once per frame, after <code>Start</code>.</td></tr><tr><td><code>public Rigidbody rb;</code></td><td>Creates a Rigidbody variable. <code>public</code> makes it a <strong>slot</strong> in Unity, so you can connect game components by dragging the Ball's Rigidbody into it.</td></tr><tr><td><code>if (Input.GetKeyDown("space")) { }</code></td><td>Checks if the player has pressed the spacebar. Change <code>"space"</code> to e.g. <code>"q"</code> or <code>"w"</code> for other keys.</td></tr><tr><td><code>rb.AddRelativeForce(Vector3.right * 5000);</code></td><td>Pushes the object. <code>Vector3.right</code> is the direction: it can be <code>forward</code>, <code>back</code>, <code>up</code>, <code>down</code>, <code>left</code> or <code>right</code>. <code>5000</code> is the amount of force: change it to make the ball slower or faster.</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-part-3-bonus-reset-the-ball-s-position"><summary><h2>Part 3 (bonus): reset the ball's position</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add this inside <code>Update</code> to reset the ball when you press R:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (Input.GetKeyDown(&quot;r&quot;))
+{
+    // Reset position: put the x, y, z of the ball&#x27;s starting position here
+    transform.position = new Vector3(0f, 1f, 0f);
+
+    // Reset speed (velocity) and rotation to 0
+    rb.linearVelocity = new Vector3(0f, 0f, 0f);
+    rb.angularVelocity = new Vector3(0f, 0f, 0f);
+    transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f));
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">velocity or linearVelocity?</div><p>In Unity 6, a Rigidbody's speed is <code>rb.linearVelocity</code>. Older versions of Unity call it <code>rb.velocity</code>.</p></aside>
+<div class="q q-match" id="tt-1-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each Unity window to what it shows.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left">Hierarchy</span><select class="blank" id="tt-1-q1-b0" data-answer="[&quot;a list of the objects in the scene&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a list of the objects in the scene">a list of the objects in the scene</option><option value="a preview of the player&#x27;s view">a preview of the player&#x27;s view</option><option value="error messages and printed messages">error messages and printed messages</option><option value="the developer&#x27;s view of the game">the developer&#x27;s view of the game</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Scene</span><select class="blank" id="tt-1-q1-b1" data-answer="[&quot;the developer&#x27;s view of the game&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a list of the objects in the scene">a list of the objects in the scene</option><option value="a preview of the player&#x27;s view">a preview of the player&#x27;s view</option><option value="error messages and printed messages">error messages and printed messages</option><option value="the developer&#x27;s view of the game">the developer&#x27;s view of the game</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Game</span><select class="blank" id="tt-1-q1-b2" data-answer="[&quot;a preview of the player&#x27;s view&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a list of the objects in the scene">a list of the objects in the scene</option><option value="a preview of the player&#x27;s view">a preview of the player&#x27;s view</option><option value="error messages and printed messages">error messages and printed messages</option><option value="the developer&#x27;s view of the game">the developer&#x27;s view of the game</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Inspector</span><select class="blank" id="tt-1-q1-b3" data-answer="[&quot;the settings of the selected object&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a list of the objects in the scene">a list of the objects in the scene</option><option value="a preview of the player&#x27;s view">a preview of the player&#x27;s view</option><option value="error messages and printed messages">error messages and printed messages</option><option value="the developer&#x27;s view of the game">the developer&#x27;s view of the game</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+<div class="match-row"><span class="match-left">Console</span><select class="blank" id="tt-1-q1-b4" data-answer="[&quot;error messages and printed messages&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a list of the objects in the scene">a list of the objects in the scene</option><option value="a preview of the player&#x27;s view">a preview of the player&#x27;s view</option><option value="error messages and printed messages">error messages and printed messages</option><option value="the developer&#x27;s view of the game">the developer&#x27;s view of the game</option><option value="the settings of the selected object">the settings of the selected object</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tt-1-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What is the difference between <code>Start()</code> and <code>Update()</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-1-q2" value="0"><span><code>Start()</code> runs every frame; <code>Update()</code> runs once.</span></label>
+<label class="opt"><input type="radio" name="tt-1-q2" value="1"><span><code>Start()</code> runs once when the script starts; <code>Update()</code> runs once every frame after that.</span></label>
+<label class="opt"><input type="radio" name="tt-1-q2" value="2"><span>They both run once.</span></label>
+<label class="opt"><input type="radio" name="tt-1-q2" value="3"><span><code>Update()</code> only runs when you press a key.</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tt-1-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why is the Rigidbody variable <code>public</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-1-q3" value="0"><span>So other players can see it</span></label>
+<label class="opt"><input type="radio" name="tt-1-q3" value="1"><span>So it appears as a slot in Unity, and you can drag the Ball's Rigidbody into it</span></label>
+<label class="opt"><input type="radio" name="tt-1-q3" value="2"><span>So the ball becomes heavier</span></label>
+<label class="opt"><input type="radio" name="tt-1-q3" value="3"><span>Public variables run faster</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="tt-1-q4" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To make the ball fire when the player presses <strong>W</strong>, the if statement is <code>if (Input.GetKeyDown(</code><input class="blank" type="text" id="tt-1-q4-b0" data-answer="[&quot;\&quot;w\&quot;&quot;, &quot;&#x27;w&#x27;&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>))</code>. To fire it upwards, change the direction to <code>Vector3.</code><input class="blank" type="text" id="tt-1-q4-b1" data-answer="[&quot;up&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><span class="pn prev disabled"></span><a class="pn next" href="tt-2.html"><small>Next</small><span>0.1. Trails and objects</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text on the screen · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-9" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9" class="current" aria-current="page"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.6</b></span>
+    <h1>Text on the screen</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-text-objects-and-the-canvas">Text objects and the Canvas</a></li><li><a href="#s-updating-text-with-a-script">Updating text with a script</a></li><li><a href="#s-changing-scenes">Changing Scenes</a></li><li><a href="#s-bonus-adding-new-fonts">Bonus: adding new fonts</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>(<a href="https://drive.google.com/file/d/1q_UP2payKB3NSu_QvC1xTTZDlW_cBqP-/view?usp=sharing" target="_blank" rel="noopener">video</a>)<br>Next we add text on the screen that moves with the player: useful for showing health, the score, lives or a timer.</p></div><details class="sec" id="s-text-objects-and-the-canvas"><summary><h2>Text objects and the Canvas</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>In the Hierarchy, right-click and select <strong>UI &rarr; Text - TextMeshPro</strong>. This creates a <strong>Text</strong> object inside a <strong>Canvas</strong>.</li><li>If a pop-up asks you to <strong>Import TMP Essentials</strong>, click it. You don't need TMP Extras: close the window.</li><li>Double-click the <strong>Canvas</strong> in the Hierarchy. There's a huge rectangle with the text inside it. The Canvas is a screen that goes over the player's view. It looks too big and out of place in the Scene view, but check the <strong>Game</strong> view to see the text placed over the player's view.</li><li>Click the Text object, drag it where you want it on the Canvas (e.g. the top left), and rename it <strong>Lives</strong>.</li><li>In the Inspector, the <strong>TextMeshPro - Text (UI)</strong> component has options for the font size, bold, alignment and more.</li><li>In <strong>Rect Transform</strong>, click the cross symbol to set the <strong>anchor</strong>: what the text's position is relative to on different screen sizes. For text in the top-left corner, choose the top-left option.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/tt/k058-i005.png" alt="The Lives text object in the Inspector, with its Rect Transform anchor set to the top left" loading="lazy"><figcaption>The Lives text object in the Inspector, with its Rect Transform anchor set to the top left</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-updating-text-with-a-script"><summary><h2>Updating text with a script</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Create a new empty game object called <strong>GameController</strong>. Games often have an empty object like this, holding the scripts that manage the whole game (timers, score, pausing). It's invisible to the player. Add a new script to it called <strong>UpdateLives</strong>.</p>
+<p>Whenever you use text in a script, you need:</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>using TMPro;</code></td><td><code>using</code> means <em>import code that other people have written</em>. Write this under the other <code>using</code> lines to import the TextMeshPro code.</td></tr><tr><td><code>public TextMeshProUGUI livesText;</code></td><td>A reference to the Text object, as a public variable (a slot). The type of a text object is <code>TextMeshProUGUI</code>.</td></tr><tr><td><code>.text</code></td><td>Use <code>.text</code> to change what the text says.</td></tr><tr><td><code>.ToString()</code></td><td>Converts a number to a string.</td></tr></tbody></table></div>
+<p>Copy in this script:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class UpdateLives : MonoBehaviour
+{
+    public GameObject player;
+
+    int lives = 5;
+    public TextMeshProUGUI livesText;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (player.transform.position.y &lt; -10f)
+        {
+            lives -= 1;
+            livesText.text = &quot;Lives: &quot; + lives.ToString();
+        }
+    }
+}</code></pre></div>
+<ul><li><strong>Line 4</strong> is the <code>using TMPro;</code> statement.</li><li><strong>Lines 8 to 11</strong> create a slot for the player, a variable for the number of lives, and the slot for the text object. In Unity, drag the Text object and the Player into the two slots.</li><li><strong>Line 22</strong> checks if the player has fallen off (y is 10 units below the course, which is at y = 0).</li><li><strong>Lines 24 and 25</strong> take away a life and update the text shown to the player.</li></ul>
+<aside class="callout callout-warn"><div class="callout-title">If the lives don't update</div><p>Go to <strong>Edit &rarr; Project Settings &rarr; Script Execution Order</strong>. Click <strong>+</strong>, choose the <strong>UpdateLives</strong> script, move it <strong>above</strong> <em>Default Time</em>, and click <strong>Apply</strong>. (UpdateLives must check the player's position before the PlayerMovement script resets it.)</p></aside>
+</div></details>
+<details class="sec" id="s-changing-scenes"><summary><h2>Changing Scenes</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Let's take the player to a new Scene when they run out of lives. Whenever a script changes Scenes, you need:</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>using UnityEngine.SceneManagement;</code></td><td>Goes with the other <code>using</code> lines, and imports the code for changing Scenes.</td></tr><tr><td><code>SceneManager.LoadScene("SceneName");</code></td><td>Moves the game to another Scene. Write the Scene's name in quotes. It must be added to the build (below).</td></tr></tbody></table></div>
+<p>You need to tell Unity which Scenes are part of the published game:</p>
+<ul><li>Click <strong>File &rarr; Build Profile</strong> (called <em>Build Settings</em> in older Unity versions).</li><li>Add all the Scenes in your game by dragging them in from the Assets. The Scene that loads first should be at the top of the list.</li></ul>
+<p>For now, add the current Scene and one other Scene. Then add code in <code>Update</code> so that if <code>lives</code> equals 0, the player is taken to the other Scene.</p>
+<div class="task" id="tt-9-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do it yourself: game over</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add <code>using UnityEngine.SceneManagement;</code> to UpdateLives.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add both Scenes to the Build Profile.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>When <code>lives</code> equals 0, load the other Scene.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (lives == 0)
+{
+    SceneManager.LoadScene(&quot;TitleScene&quot;);
+}</code></pre></div></div></details></div>
+</div></details>
+<details class="sec" id="s-bonus-adding-new-fonts"><summary><h2>Bonus: adding new fonts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ol><li><strong>Download a font file</strong> (.ttf or .otf), e.g. from <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>: click a font, then <strong>Download family</strong>.</li><li><strong>Put it in your Assets folder.</strong> Unzip the download. In Unity, create a folder in Assets called <em>Fonts</em>, right-click it and choose <em>Show in Explorer</em> (<em>Reveal in Finder</em> on a Mac), and drag the .ttf or .otf file into it.</li><li><strong>Convert it for TextMeshPro.</strong> Choose <strong>Window &rarr; TextMeshPro &rarr; Font Asset Creator</strong>. Choose your font as the <em>Source Font File</em>, click <strong>Generate Font Atlas</strong>, then <strong>Save</strong> it into the Fonts folder.</li><li>In any TextMeshPro text object, choose your new font as the <strong>Font Asset</strong>.</li></ol>
+<div class="q q-match" id="tt-9-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each piece of code to what it does.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left"><code>using TMPro;</code></span><select class="blank" id="tt-9-q1-b0" data-answer="[&quot;imports the code for TextMeshPro text&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="&quot;Lives: 3&quot;;` = changes what the text says">&quot;Lives: 3&quot;;` = changes what the text says</option><option value="converts a number to a string">converts a number to a string</option><option value="imports the code for TextMeshPro text">imports the code for TextMeshPro text</option><option value="moves the game to another Scene">moves the game to another Scene</option></select></div>
+<div class="match-row"><span class="match-left">`livesText.text</span><select class="blank" id="tt-9-q1-b1" data-answer="[&quot;\&quot;Lives: 3\&quot;;` = changes what the text says&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="&quot;Lives: 3&quot;;` = changes what the text says">&quot;Lives: 3&quot;;` = changes what the text says</option><option value="converts a number to a string">converts a number to a string</option><option value="imports the code for TextMeshPro text">imports the code for TextMeshPro text</option><option value="moves the game to another Scene">moves the game to another Scene</option></select></div>
+<div class="match-row"><span class="match-left"><code>lives.ToString()</code></span><select class="blank" id="tt-9-q1-b2" data-answer="[&quot;converts a number to a string&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="&quot;Lives: 3&quot;;` = changes what the text says">&quot;Lives: 3&quot;;` = changes what the text says</option><option value="converts a number to a string">converts a number to a string</option><option value="imports the code for TextMeshPro text">imports the code for TextMeshPro text</option><option value="moves the game to another Scene">moves the game to another Scene</option></select></div>
+<div class="match-row"><span class="match-left"><code>SceneManager.LoadScene("Level2");</code></span><select class="blank" id="tt-9-q1-b3" data-answer="[&quot;moves the game to another Scene&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="&quot;Lives: 3&quot;;` = changes what the text says">&quot;Lives: 3&quot;;` = changes what the text says</option><option value="converts a number to a string">converts a number to a string</option><option value="imports the code for TextMeshPro text">imports the code for TextMeshPro text</option><option value="moves the game to another Scene">moves the game to another Scene</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tt-9-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p><code>SceneManager.LoadScene("Level2");</code> gives an error that the scene couldn't be loaded. What is the most likely fix?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-9-q2" value="0"><span>Rename the script to Level2</span></label>
+<label class="opt"><input type="radio" name="tt-9-q2" value="1"><span>Add the Level2 scene to the Build Profile (Build Settings)</span></label>
+<label class="opt"><input type="radio" name="tt-9-q2" value="2"><span>Make the variable public</span></label>
+<label class="opt"><input type="radio" name="tt-9-q2" value="3"><span>Add a Rigidbody to the camera</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tt-9-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.6: A title scene</span><span class="task-count" data-total="5"></span></div><div class="task-body"><p>Create a title screen to welcome the player to your game!</p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/tt/k047-i001.png" alt="A title scene: &quot;PUZZLE RUN, press space to start&quot;, with player characters on a platform in front of a wall" loading="lazy"><figcaption>A title scene: "PUZZLE RUN, press space to start", with player characters on a platform in front of a wall</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create a new scene named <strong>TitleScene</strong>, and design it with text and objects (e.g. two text objects, a floor, a background wall, cubes and some players). If you drag in the Player prefab, untick its scripts (like PlayerMovement) in the Inspector.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Position the camera in front of your scene: this is the title screen's view. (No CameraFollow script needed.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Optional: make it more interesting with moving obstacles, such as spinning hammers, moving blocks or falling tiles.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Create an empty game object called <strong>GameController</strong>, with a script called <strong>PickLevel</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Write code so that pressing the spacebar moves to the first level (try it yourself first!). Remember to add the Scenes to the build.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class PickLevel : MonoBehaviour
+{
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(&quot;space&quot;))
+        {
+            SceneManager.LoadScene(&quot;HammerLevel&quot;);
+        }
+    }
+}</code></pre></div></div></details></div>
+<details class="sub" id="s-bonus-buttons-instead-of-keys" open><summary><h3>Bonus: buttons instead of keys</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Unity has buttons you can place on the screen and click to go to different levels.</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tt/k047-i003.png" alt="The Puzzle Run title screen with three buttons: Hammer level, Blocks level and Tile level" loading="lazy"><figcaption>The Puzzle Run title screen with three buttons: Hammer level, Blocks level and Tile level</figcaption></figure></div>
+<ul><li>Add a <strong>Button - TextMeshPro</strong> to your Canvas (right-click: <strong>UI &rarr; Button - TextMeshPro</strong>).</li><li>Move the <strong>PickLevel</strong> script from the GameController onto the <strong>Button</strong>, and change the text inside the button.</li><li>Change PickLevel so the scene changes are in functions you write (use your own function and scene names, and add any new scenes to the build):</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class PickLevel : MonoBehaviour
+{
+    public void GoToHammer()
+    {
+        SceneManager.LoadScene(&quot;HammerLevel&quot;);
+    }
+
+    public void GoToMovingBlocks()
+    {
+        SceneManager.LoadScene(&quot;MovingBlocksLevel&quot;);
+    }
+
+    public void GoToTiles()
+    {
+        SceneManager.LoadScene(&quot;DisappearingTiles&quot;);
+    }
+}</code></pre></div>
+<ul><li>Link the functions to the button: click the Button, find the <strong>Button</strong> component in the Inspector and click <strong>+</strong> under <em>On Click ()</em>. Drag the Button into the <em>None (Object)</em> slot. Then, from the dropdown, choose the <strong>PickLevel</strong> script and one of your <strong>GoTo</strong> functions.</li><li>Duplicate the Button for each level, changing its text and the function it runs.</li></ul>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-8.html"><small>Previous</small><span>1.5. Disappearing tiles</span></a><a class="pn next" href="tt-10.html"><small>Next</small><span>1.7. Stopwatch</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trails and objects · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-2" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2" class="current" aria-current="page"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>0.1</b></span>
+    <h1>Trails and objects</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-trails">Part 1: Trails</a></li><li><a href="#s-part-2-creating-game-objects">Part 2: Creating game objects</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Let's add some new features to the game.</p></div><details class="sec" id="s-part-1-trails"><summary><h2>Part 1: Trails</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>(<a href="https://drive.google.com/file/d/1qm95s7u5yU9_-jKQEoSTPZwxNzh2pBqu/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p>
+<div class="fig-single"><figure class="fig" style="max-width:440px"><img src="img/tt/k052-i001.png" alt="A ball leaving a colourful trail as it flies into the wall" loading="lazy"><figcaption>A ball leaving a colourful trail as it flies into the wall</figcaption></figure></div>
+<p>A <strong>trail</strong> shows where an object has been. Let's add one to the ball:</p>
+<ul><li>Click the Ball in the Hierarchy, and in the Inspector, scroll down to <strong>Add Component</strong> and add a <strong>Trail Renderer</strong>.</li><li>Run your game and see what happens!</li></ul>
+<p>You can customise the trail with its properties in the Inspector:</p>
+<div class="table-wrap"><table><thead><tr><th>To...</th><th>Do this</th></tr></thead><tbody><tr><td><strong>Get started</strong></td><td>Under <strong>Materials</strong>, click the circle symbol, search for <strong>Default-Line</strong> and set it as the material.</td></tr><tr><td><strong>Change the thickness</strong></td><td>In the <strong>Width</strong> section, change the value in the top left (how thick the line is). Right-click the red line to add a key, then move the key to change the thickness over time.</td></tr><tr><td><strong>Set the colour</strong></td><td>Click <strong>Color</strong>. In the window that opens, set the mode to <em>Blend</em> (blends colours) or <em>Fixed</em> (changes between them with no blending). Click under the colour line to add colours, and set them on the colour wheel. Click the markers above the line to set the transparency (alpha).</td></tr><tr><td><strong>Change how long it lasts</strong></td><td>Change <strong>Time</strong>: how many seconds the trail appears for.</td></tr></tbody></table></div>
+<p>To add a trail to all the wall cubes at once, Shift+Click to select them all, then add the component and change the properties together.</p>
+</div></details>
+<details class="sec" id="s-part-2-creating-game-objects"><summary><h2>Part 2: Creating game objects</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>(<a href="https://drive.google.com/file/d/1E0hB1_PVZAEbsm9CHlgzYiFLQM8gCJV2/view?usp=sharing" target="_blank" rel="noopener">video</a>)<br>In Unity, you can create game objects <strong>while the game is running</strong>. Let's make balls spawn from different positions.</p>
+<ul><li>Drag your Ball from the Hierarchy down to the <strong>Assets</strong>. This creates a <strong>prefab</strong> of the Ball: a premade version of an object that we can use in code. You can now delete the Ball from the Hierarchy.</li><li>Right-click in the Hierarchy and click <strong>Create Empty</strong>. Rename it <strong>SpawnPoint</strong>, and move it to where you want balls to spawn from.</li><li>Add a script called <strong>SpawnBall</strong> to the SpawnPoint. It needs:<ul><li>a <strong>public</strong> variable of type <strong>GameObject</strong> called <code>ball</code> (see if you can write this from the notes in Topple Tower);</li><li>in <code>Update</code>, when the space key is pressed, a line that creates a ball:</li></ul></li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>Instantiate(ball, transform.position, transform.rotation);</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Instantiate</code></td><td>Create an object.</td></tr><tr><td><code>ball</code></td><td>The variable we created, which holds a game object (the Ball prefab).</td></tr><tr><td><code>transform.position</code></td><td>The position of the object this script is on.</td></tr><tr><td><code>transform.rotation</code></td><td>The rotation of the object this script is on.</td></tr></tbody></table></div>
+<ul><li>Back in Unity, drag the Ball prefab from Assets into the empty slot for the <code>ball</code> variable.</li><li>Run the game. What happens? What should we change so that only one ball appears, and it fires as soon as it exists? (Hint: think about Unity's functions.)</li><li>Change the original <strong>Fire</strong> script: move <code>rb.AddRelativeForce</code> back into <code>Start</code>, so it runs as soon as the ball is created.</li></ul>
+<p>From here, add more spawn points to fire balls in different directions. You could also make more scripts that fire balls on different keys, e.g. <code>"w"</code> instead of <code>"space"</code>.</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k052-i007.png" alt="Several balls flying from different spawn points into the wall" loading="lazy"><figcaption>Several balls flying from different spawn points into the wall</figcaption></figure></div>
+<div class="task" id="tt-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do it yourself: SpawnBall</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Write the SpawnBall script with a public <code>GameObject ball</code> variable.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In <code>Update</code>, Instantiate a ball when space is pressed.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Drag the Ball prefab into the slot, and move the force into <code>Start</code> in the Fire script.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpawnBall : MonoBehaviour
+{
+    public GameObject ball;
+
+    void Update()
+    {
+        if (Input.GetKeyDown(&quot;space&quot;))
+        {
+            Instantiate(ball, transform.position, transform.rotation);
+        }
+    }
+}</code></pre></div></div></details></div>
+<div class="q q-mcq" id="tt-2-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What is a <strong>prefab</strong>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-2-q1" value="0"><span>A script that moves the camera</span></label>
+<label class="opt"><input type="radio" name="tt-2-q1" value="1"><span>A premade, reusable version of an object, stored in the Assets, which code can create copies of</span></label>
+<label class="opt"><input type="radio" name="tt-2-q1" value="2"><span>A type of material</span></label>
+<label class="opt"><input type="radio" name="tt-2-q1" value="3"><span>The floor of the level</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-1.html"><small>Previous</small><span>0.0. Topple Tower</span></a><a class="pn next" href="tt-3.html"><small>Next</small><span>0.2. Changing the sky</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

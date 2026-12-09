@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A collectible power-up · Tank Wars (Paint Wars) · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tank-6" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Tank Wars (Paint Wars)</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Tank Wars (Paint Wars)</summary><ol>
+<li><a href="tank-1.html" data-p="tank-1"><span class="nav-num">2.1</span>Make a tank and level</a></li>
+<li><a href="tank-2.html" data-p="tank-2"><span class="nav-num">2.2</span>Firing a paintball</a></li>
+<li><a href="tank-3.html" data-p="tank-3"><span class="nav-num">2.3</span>Timer and press space to start</a></li>
+<li><a href="tank-4.html" data-p="tank-4"><span class="nav-num">2.4</span>Keeping score</a></li>
+<li><a href="tank-5.html" data-p="tank-5"><span class="nav-num">2.5</span>Bounce shot</a></li>
+<li><a href="tank-6.html" data-p="tank-6" class="current" aria-current="page"><span class="nav-num">2.6</span>A collectible power-up</a></li>
+<li><a href="tank-7.html" data-p="tank-7"><span class="nav-num">P</span>Practice project: Paint Wars!</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Tank Wars (Paint Wars)</div>
+    <span class="ch-num">Chapter <b>2.6</b></span>
+    <h1>A collectible power-up</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (6 sections)</summary><ol><li><a href="#s-part-1-a-purple-cube">Part 1: a purple cube</a></li><li><a href="#s-part-2-a-script-to-swap-weapons">Part 2: a script to swap weapons</a></li><li><a href="#s-part-3-turning-the-power-up-off-after-10-shots">Part 3: turning the power-up off after 10 shots</a></li><li><a href="#s-bonus-paint-bomb">Bonus: Paint bomb</a></li><li><a href="#s-bonus-pause-the-game">Bonus: Pause the game</a></li><li><a href="#s-bonus-spawn-a-power-up-in-a-random-place">Bonus: Spawn a power-up in a random place</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1eX5yviMlkrYRP-M-IHEY2XlLAuWVdHXm/view" target="_blank" rel="noopener">Video</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tank/k032-i001.png" alt="A rotated purple cube floating above the floor in front of the red tank" loading="lazy"><figcaption>A rotated purple cube floating above the floor in front of the red tank</figcaption></figure></div>
+<p>So far the player can use every weapon all the time, with different keys. It makes more sense to unlock a weapon for a limited time by earning a <strong>power-up</strong>. We'll make a purple cube power-up: if a tank drives into it, its weapon becomes a triple shot for 10 shots, then changes back to normal.</p></div><details class="sec" id="s-part-1-a-purple-cube"><summary><h2>Part 1: a purple cube</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Make a cube, rotate it and give it a bright colour so it looks interesting.</li><li>Make a new <strong>Powerup</strong> tag and give it to the cube.</li><li>Put it right in front of the red tank so it's easy to test (you can move it later).</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-a-script-to-swap-weapons"><summary><h2>Part 2: a script to swap weapons</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Make a new script called <strong>FireWithPowerUp</strong> on a BallSpawnPoint, and untick the old <strong>FirePaintball</strong> script in the Inspector (we turn it off, but can swap back later). In the new script:</p>
+<ul><li>Make public variables for the fire key (one key per tank this time), the paintball prefab, and a bool called <code>isTripleEnabled</code>, <code>false</code> by default.</li><li>In <code>Update</code>, check if the fire key is pressed. Inside, use an if/else: if <code>isTripleEnabled</code> is false, fire a normal shot; otherwise, fire a triple shot.</li></ul>
+<p>Then create a script called <strong>PowerUpCollision</strong> on the <strong>tank</strong>, with an <code>OnCollisionEnter</code> function:</p>
+<ul><li>If the tank collides with an object tagged <strong>Powerup</strong>, set <code>isTripleEnabled</code> in the FireWithPowerUp script to <code>true</code>, and destroy the power-up.</li></ul>
+<p>Fill in the slots in Unity, and test that driving into the power-up turns on the triple shot.</p>
+</div></details>
+<details class="sec" id="s-part-3-turning-the-power-up-off-after-10-shots"><summary><h2>Part 3: turning the power-up off after 10 shots</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>In FireWithPowerUp:</p>
+<ul><li>Add a public int variable called <code>tripleShotsLeft</code>, set to 0.</li><li>Whenever a triple shot is fired, decrease <code>tripleShotsLeft</code> by 1.</li><li>At the top of <code>Update</code>, if <code>tripleShotsLeft</code> is less than or equal to 0, set <code>isTripleEnabled</code> back to <code>false</code>.</li></ul>
+<p>In PowerUpCollision:</p>
+<ul><li>When you set <code>isTripleEnabled</code> to <code>true</code>, also set <code>tripleShotsLeft</code> to 10.</li></ul>
+<div class="task" id="tank-6-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do it yourself: the power-up scripts</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>FireWithPowerUp fires a normal or triple shot depending on <code>isTripleEnabled</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>PowerUpCollision turns on the triple shot (with 10 shots) and destroys the power-up.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>The triple shot turns off after 10 shots.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><p><strong>FireWithPowerUp</strong> (on the BallSpawnPoint):</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class FireWithPowerUp : MonoBehaviour
+{
+    public KeyCode fireKey = KeyCode.C;
+    public GameObject paintballPrefab;
+    public bool isTripleEnabled = false;
+    public int tripleShotsLeft = 0;
+
+    void Update()
+    {
+        if (tripleShotsLeft &lt;= 0)
+        {
+            isTripleEnabled = false;
+        }
+
+        if (Input.GetKeyDown(fireKey))
+        {
+            if (isTripleEnabled == false)
+            {
+                FireOne(0f);
+            }
+            else
+            {
+                FireOne(-15f);
+                FireOne(0f);
+                FireOne(15f);
+                tripleShotsLeft -= 1;
+            }
+        }
+    }
+
+    void FireOne(float angle)
+    {
+        GameObject ball = Instantiate(paintballPrefab, transform.position, transform.rotation);
+        ball.transform.Rotate(Vector3.up * angle);
+        ball.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.forward * 100f);
+    }
+}</code></pre></div>
+<p><strong>PowerUpCollision</strong> (on the tank, with the tank's FireWithPowerUp script dragged into the slot):</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class PowerUpCollision : MonoBehaviour
+{
+    public FireWithPowerUp fireScript;
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == &quot;Powerup&quot;)
+        {
+            fireScript.isTripleEnabled = true;
+            fireScript.tripleShotsLeft = 10;
+            Destroy(collision.gameObject);
+        }
+    }
+}</code></pre></div></div></details></div>
+<div class="task" id="tank-6-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2.3: Reload times</span><span class="task-count" data-total="5"></span></div><div class="task-body"><p>Add a reload time so players can't fire too quickly. You've seen this in <a href="tt-10.html">Tutorial 1.7: Stopwatch</a> and Exercise 1.7. The general recipe for a timer is:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Define a float variable, set to the time you want to wait.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In <code>Update</code>, decrease it by <code>Time.deltaTime</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Use an if statement to check when it goes below zero.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Reset the timer variable when you want it to start again.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>In FireWithPowerUp, give the triple shot a 1-second delay between shots.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-bonus-paint-bomb"><summary><h2>Bonus: Paint bomb</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tank/k020-i001.png" alt="A huge splash of red paint covering a section of the floor and wall in front of the red tank" loading="lazy"><figcaption>A huge splash of red paint covering a section of the floor and wall in front of the red tank</figcaption></figure></div>
+<p>The paint bomb changes the colour of every tile within a certain radius. Boom. (Only give it to a player as a bonus, and/or with a reload time, or it will be overpowered!)</p>
+<p><strong>Part 1: a paint bomb object</strong></p>
+<ul><li>Make a new sphere for the <strong>PaintBomb</strong> (like the paintball, but bigger), with a colour and a Rigidbody. Drag it into Assets to make a prefab, and delete it from the scene.</li><li>Add a new weapon to your fire script for it (like the bounce and triple shots), with a new public slot for the PaintBomb prefab.</li><li>Create a new script called <strong>PaintBombExplode</strong> and attach it to the PaintBomb prefab. (It's a new script rather than a change to PaintTile, because it goes on a different prefab and the code is quite different.)</li></ul>
+<p><strong>Part 2: painting nearby objects</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>Physics.OverlapSphere(position, distance)</code></td><td>Gives a list of all the <strong>Collider</strong> components within a certain distance of a position.</td></tr><tr><td><code>foreach (type item in list) { }</code></td><td>A <strong>foreach loop</strong> goes through a list and runs the code inside once for each item.</td></tr></tbody></table></div>
+<p>Copy this into PaintBombExplode, and change the distance on line 18 from <code>5f</code> to suit your game:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PaintBombExplode : MonoBehaviour
+{
+    public Material newPaint;
+    public string newTag;
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        // check if what the paint bomb hit is paintable
+        if (collision.gameObject.tag == &quot;Paintable&quot; ||
+            collision.gameObject.tag == &quot;Red&quot; ||
+            collision.gameObject.tag == &quot;Blue&quot;)
+        {
+            // get a list [] of all colliders within 5 units of the thing we hit (can change this number)
+            Collider[] nearbyColliders = Physics.OverlapSphere(collision.gameObject.transform.position, 5f);
+
+            // run the code inside { } on each item in the list.
+            // Each time we run this code, the item in the list is the thing called &quot;col&quot;
+            foreach (Collider col in nearbyColliders)
+            {
+                if (col.tag == &quot;Paintable&quot; ||
+                    col.tag == &quot;Red&quot; ||
+                    col.tag == &quot;Blue&quot;)
+                {
+                    // repaint a nearby object if appropriate
+                    col.gameObject.GetComponent&lt;MeshRenderer&gt;().material = newPaint;
+                    col.gameObject.tag = newTag;
+                }
+            }
+
+            // destroy the paint bomb
+            Destroy(gameObject);
+        }
+    }
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-bonus-pause-the-game"><summary><h2>Bonus: Pause the game</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tank/k021-i001.png" alt="The game paused, with &quot;Paused&quot; shown in the panel" loading="lazy"><figcaption>The game paused, with "Paused" shown in the panel</figcaption></figure></div>
+<p>Using what you learned in Tutorial 2.3 about enabling and disabling scripts, change ControlGame so that:</p>
+<ul><li>after the game has started, pressing the spacebar <strong>pauses</strong> the game: the timer and all movement and firing stop;</li><li>pressing the spacebar again carries on the game.</li></ul>
+<p>Tip: write your own function called <strong>TogglePlayerScripts</strong> that turns the 4 scripts on or off, so each switch only takes one line.</p>
+</div></details>
+<details class="sec" id="s-bonus-spawn-a-power-up-in-a-random-place"><summary><h2>Bonus: Spawn a power-up in a random place</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Here is a <strong>SpawnPowerups</strong> script, attached to the GameController, that spawns a new power-up in a random place every 5 seconds:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using UnityEngine;
+
+public class SpawnPowerups : MonoBehaviour
+{
+    public GameObject powerUpPrefab;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        InvokeRepeating(&quot;SpawnRandomPowerup&quot;, 0f, 5f);
+    }
+
+    void SpawnRandomPowerup()
+    {
+        Instantiate(
+            powerUpPrefab,
+            new Vector3(Random.Range(-5f, 5f), 3f, Random.Range(-5f, 5f)),
+            transform.rotation
+        );
+    }
+}</code></pre></div>
+<ul><li>The power-up is a prefab, and <code>InvokeRepeating</code> calls the <code>SpawnRandomPowerup</code> function every 5 seconds.</li><li>The position is <code>new Vector3(x, y, z)</code> instead of <code>transform.position</code>. The y-coordinate is always 3, so the power-up appears at the same height; x and z are random numbers between -5 and 5.</li><li>Change <strong>how often</strong> it spawns (every 5 seconds is probably too often), and <strong>where</strong> (change the values in <code>Random.Range</code>).</li></ul>
+<div class="q q-fill" id="tank-6-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>Random.Range(-5f, 5f)</code> gives a random number between <input class="blank" type="text" id="tank-6-q1-b0" data-answer="[&quot;-5&quot;, &quot;\u22125&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> and <input class="blank" type="text" id="tank-6-q1-b1" data-answer="[&quot;5&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tank-5.html"><small>Previous</small><span>2.5. Bounce shot</span></a><a class="pn next" href="tank-7.html"><small>Next</small><span>P. Practice project: Paint Wars!</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

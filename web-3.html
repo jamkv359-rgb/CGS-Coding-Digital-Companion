@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists and colour · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-3" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3" class="current" aria-current="page"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>3</b></span>
+    <h1>Lists and colour</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-bold-and-italics">Bold and italics</a></li><li><a href="#s-the-body-selector">The body selector</a></li><li><a href="#s-lists">Lists</a></li><li><a href="#s-three-ways-of-writing-colour">Three ways of writing colour</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Today you will learn:</p>
+<ul><li>bold (<code>&lt;strong&gt;</code>) and italics (<code>&lt;em&gt;</code>);</li><li>how to use the <code>body</code> CSS selector to affect the whole page;</li><li>how to make bullet and numbered lists with <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> and <code>&lt;li&gt;</code>;</li><li>how to write colours as RGB and #hex.</li></ul></div><details class="sec" id="s-bold-and-italics"><summary><h2>Bold and italics</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>For <strong>bold</strong>, use <code>&lt;strong&gt;</code>. For <em>italics</em>, use <code>&lt;em&gt;</code> (emphasis).</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;p&gt;This liquid is &lt;strong&gt;highly toxic&lt;/strong&gt; -
+if you drink it, &lt;strong&gt;you may &lt;em&gt;die&lt;/em&gt;&lt;/strong&gt;.&lt;/p&gt;</code></pre></div>
+</div></details>
+<details class="sec" id="s-the-body-selector"><summary><h2>The body selector</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Use a <code>body</code> selector if you want some CSS to apply to the whole page. Write it as the <strong>first</strong> selector in the CSS file, then add other tags and classes after it.</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>body {
+    color: red;
+    background-color: black;
+    font-size: 16px;
+}</code></pre></div>
+<aside class="callout callout-tip"><div class="callout-title">Order matters</div><p>Rules written later in CSS overwrite earlier ones. So put general rules (like <code>body</code>) first, and more specific rules later.</p></aside>
+</div></details>
+<details class="sec" id="s-lists"><summary><h2>Lists</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>There are 2 types of list:</p>
+<ul><li><strong>Unordered lists</strong> (bullet points): <code>&lt;ul&gt;</code></li><li><strong>Ordered lists</strong> (numbered): <code>&lt;ol&gt;</code></li></ul>
+<p>Start and end the list with <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>. Wrap each item in the list in an <code>&lt;li&gt;</code> (list item) tag.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;ul&gt;
+    &lt;li&gt;milk&lt;/li&gt;
+    &lt;li&gt;eggs&lt;/li&gt;
+    &lt;li&gt;bread&lt;/li&gt;
+    &lt;li&gt;hommus&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+    &lt;li&gt;get an A+ in IT&lt;/li&gt;
+    &lt;li&gt;start a company&lt;/li&gt;
+    &lt;li&gt;sell to Google for $100M&lt;/li&gt;
+    &lt;li&gt;come back and teach IT&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div>
+<div class="task" id="web-3-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: lists</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Underneath the interests and hobbies in your Pickcode, make 1 unordered list with at least 3 items.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Make 1 ordered list with at least 3 items.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-three-ways-of-writing-colour"><summary><h2>Three ways of writing colour</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>color: red;
+color: #ff01a7;
+color: rgb(0, 255, 100);</code></pre></div>
+<ul><li>A <strong>word</strong> is simple, but there are only a limited number of named colours.</li><li><strong>RGB</strong> and <strong>#hex</strong> let you choose any colour.</li></ul>
+<details class="sub" id="s-rgb" open><summary><h3>RGB</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>A colour on your screen is made of red, green and blue light. For example, purple is the red and blue lights fully on, with green off. RGB says how much to turn on each light, from <strong>0 to 255</strong>:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>color: rgb(255, 0, 255);</code></pre></div>
+</div></details>
+<details class="sub" id="s-hex" open><summary><h3>#hex</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p><strong>#hex</strong> does the same thing in a different number system. Normally we use decimal, which has 10 symbols (0 to 9). Hexadecimal has 16 symbols (0 to 9, then a to f). Each pair of hex digits is one of the lights:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Red</th><th>Green</th><th>Blue</th></tr></thead><tbody><tr><td>RGB</td><td>7</td><td>255</td><td>182</td></tr><tr><td>#hex</td><td>07</td><td>ff</td><td>b6</td></tr></tbody></table></div>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>color: rgb(7, 255, 182);
+color: #07ffb6;</code></pre></div>
+<p>You don't need to convert between RGB and hex by hand. Just know that each pair of hex digits is one colour, and the letters are bigger than the numbers in that place.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try colours</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.a { background-color: rgb(255, 0, 255); }
+.b { background-color: #07ffb6; }
+.c { background-color: rgb(0, 128, 255); color: white; }
+div { padding: 10px; margin: 6px; }
+&lt;/style&gt;
+&lt;div class=&quot;a&quot;&gt;rgb(255, 0, 255)&lt;/div&gt;
+&lt;div class=&quot;b&quot;&gt;#07ffb6&lt;/div&gt;
+&lt;div class=&quot;c&quot;&gt;rgb(0, 128, 255)&lt;/div&gt;</code></pre></div>
+<div class="q q-fill" id="web-3-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Do now: hex order</span></div>
+<div class="q-prompt"><p>Write these hex values in order from smallest to largest: ff, ef, fe, 1f, 5f, ee, 1a<br><input class="blank" type="text" id="web-3-q1-b0" data-answer="[&quot;1a&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <input class="blank" type="text" id="web-3-q1-b1" data-answer="[&quot;1f&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <input class="blank" type="text" id="web-3-q1-b2" data-answer="[&quot;5f&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <input class="blank" type="text" id="web-3-q1-b3" data-answer="[&quot;ee&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <input class="blank" type="text" id="web-3-q1-b4" data-answer="[&quot;ef&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <input class="blank" type="text" id="web-3-q1-b5" data-answer="[&quot;fe&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">, <input class="blank" type="text" id="web-3-q1-b6" data-answer="[&quot;ff&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="web-3-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What colour is <code>rgb(255, 0, 0)</code>?</p></div>
+<div class="q-options" data-answer="[0]">
+<label class="opt"><input type="radio" name="web-3-q2" value="0"><span>Red</span></label>
+<label class="opt"><input type="radio" name="web-3-q2" value="1"><span>Green</span></label>
+<label class="opt"><input type="radio" name="web-3-q2" value="2"><span>Blue</span></label>
+<label class="opt"><input type="radio" name="web-3-q2" value="3"><span>Black</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="web-3-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What colour is <code>#000000</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-3-q3" value="0"><span>White</span></label>
+<label class="opt"><input type="radio" name="web-3-q3" value="1"><span>Black</span></label>
+<label class="opt"><input type="radio" name="web-3-q3" value="2"><span>Red</span></label>
+<label class="opt"><input type="radio" name="web-3-q3" value="3"><span>Grey</span></label>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>All three lights are off (00), so the colour is black. <code>#ffffff</code> is white.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-2.html"><small>Previous</small><span>2. Intro to CSS</span></a><a class="pn next" href="web-4.html"><small>Next</small><span>4. Images and divs</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

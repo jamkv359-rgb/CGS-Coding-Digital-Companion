@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving blocks · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-7" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7" class="current" aria-current="page"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.4</b></span>
+    <h1>Moving blocks</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (5 sections)</summary><ol><li><a href="#s-part-1-a-new-scene">Part 1: a new Scene</a></li><li><a href="#s-part-2-a-block-and-a-script">Part 2: a block and a script</a></li><li><a href="#s-part-3-resetting-the-block">Part 3: resetting the block</a></li><li><a href="#s-part-4-more-blocks">Part 4: more blocks</a></li><li><a href="#s-notes-understanding-the-code">Notes: understanding the code</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>In this part of the obstacle course, we'll make moving blocks that try to push the player off the platform.</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k056-i001.gif" alt="Green blocks sliding across a white platform as the player crosses" loading="lazy"><figcaption>Green blocks sliding across a white platform as the player crosses</figcaption></figure></div></div><details class="sec" id="s-part-1-a-new-scene"><summary><h2>Part 1: a new Scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Like Tutorial 1.2, make a new Scene with the Player, StartingPlatform and larger platform, and a camera that follows the player.</p>
+</div></details>
+<details class="sec" id="s-part-2-a-block-and-a-script"><summary><h2>Part 2: a block and a script</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>(<a href="https://drive.google.com/file/d/1NKg3CxL32hBnvDvZd7Ua-yVc_FcV11Se/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p>
+<ul><li>Make a cube named <strong>Block</strong>. Resize it to suit the platform and player, move it to the <strong>left-hand side</strong> of the large platform, and add a material.</li><li>Add a script to the Block named <strong>SidePushBlock</strong>, with:<ul><li>a public float variable for the speed of the block, set to <code>0.05f</code> (a slot in Unity: any value put in there overrides the value in the script);</li><li>code in <code>Update</code> that moves the block.</li></ul></li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public float speed = 0.05f;
+
+void Update()
+{
+    transform.Translate(Vector3.right * speed * Time.deltaTime);
+}</code></pre></div>
+<p>Press Play and check everything works!</p>
+</div></details>
+<details class="sec" id="s-part-3-resetting-the-block"><summary><h2>Part 3: resetting the block</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>(<a href="https://drive.google.com/file/d/1RyxjcacZf4y7fQgtC7ZOk35siJnusUgV/view?usp=sharing" target="_blank" rel="noopener">video</a>)<br>At the moment, the block keeps moving forever. Add code to move it back to the start once it passes the end of the platform:</p>
+<ul><li>change the <code>new Vector3</code> to the starting position of your block;</li><li>change the <strong>x value</strong> in the if statement to a position past the <strong>right-hand side</strong> of your platform.</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void Update()
+{
+    transform.Translate(Vector3.right * speed * Time.deltaTime);
+    if (transform.position.x &gt; 10f)
+    {
+        transform.position = new Vector3(-10f, 4f, -8f);
+    }
+}</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">Correction</div><p>The original tutorial checks <code>transform.position.x &lt; -10f</code>. A block moving <strong>right</strong> from the left of the platform never gets below -10, so it would never reset. Since the block moves right, check that x is <strong>greater than</strong> a value past the right-hand side, e.g. <code>transform.position.x &gt; 10f</code>.</p></aside>
+<p>Now let's set the reset position in Unity instead:</p>
+<ul><li>Create a variable for the reset position: <code>public Vector3 resetPosition;</code></li><li>Change the code in the if statement to use it: <code>transform.position = resetPosition;</code></li><li>Now you can set the reset position in the Inspector.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/tt/k056-i007.png" alt="The Side Push Block script in the Inspector, with Speed 0.05 and Reset Position X -10, Y 4, Z -8" loading="lazy"><figcaption>The Side Push Block script in the Inspector, with Speed 0.05 and Reset Position X -10, Y 4, Z -8</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-part-4-more-blocks"><summary><h2>Part 4: more blocks</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Duplicate your block to make two more, and update the reset position of each.</li><li>Place them in interesting positions that make it hard for the player to cross.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k056-i008.png" alt="Three green blocks at different positions on the platform" loading="lazy"><figcaption>Three green blocks at different positions on the platform</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-notes-understanding-the-code"><summary><h2>Notes: understanding the code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>public float speed = 0.05f;</code> <code>public Vector3 resetPosition;</code></td><td>Variables you can change in Unity, because they're <code>public</code>. A <strong>Vector3</strong> is an x, y and z coordinate: here, the position the block resets to.</td></tr><tr><td><code>transform.Translate(Vector3.right * speed * Time.deltaTime);</code></td><td>Moves the object. <code>Vector3.right</code> is the direction, and <code>speed</code> sets the pace. <code>Time.deltaTime</code> keeps the speed the same on computers with different frame rates.</td></tr><tr><td><code>if (transform.position.x &gt; 10f) { transform.position = resetPosition; }</code></td><td><code>transform.position.x</code> is just the block's x coordinate. Once the block passes x = 10, it jumps back to <code>resetPosition</code>.</td></tr></tbody></table></div>
+<div class="q q-mcq" id="tt-7-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why multiply the speed by <code>Time.deltaTime</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-7-q1" value="0"><span>To make the block faster</span></label>
+<label class="opt"><input type="radio" name="tt-7-q1" value="1"><span>So the block moves at the same speed on computers with different frame rates</span></label>
+<label class="opt"><input type="radio" name="tt-7-q1" value="2"><span>To make the block stop after a while</span></label>
+<label class="opt"><input type="radio" name="tt-7-q1" value="3"><span>It's needed for the code to compile</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="tt-7-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>A block moving <strong>up</strong> with <code>transform.Translate(Vector3.up * speed * Time.deltaTime);</code> should be reset when <code>transform.position.</code><select class="blank" id="tt-7-q2-b0" data-answer="[&quot;y&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="x">x</option><option value="y">y</option><option value="z">z</option></select> is greater than some value.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tt-7-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.4: Stepping stones</span><span class="task-count" data-total="6"></span></div><div class="task-body"><p>Build moving platforms for the player to jump between. (Make sure your player's jumping works first: ask your teacher if not.)</p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k045-i001.gif" alt="Platforms rising and resetting, and the player jumping across them" loading="lazy"><figcaption>Platforms rising and resetting, and the player jumping across them</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In the same scene as Tutorial 1.4, make a new cube with a name, material and suitable size.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add a new <strong>UpPushBlock</strong> script. Copy in your SidePushBlock code (but don't change the class name on the <code>public class</code> line!).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Change the direction to <code>Vector3.up</code>, and change the if statement to check the <strong>y</strong> axis at a suitable value.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>In Unity, set the reset position to match the object's position, and change the speed if you like.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Make more cubes, some moving up and some sideways, along a path for the player to jump across.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Bonus: add two more public variables: a <code>float</code> for the value checked in the if statement, and a <code>Vector3</code> for the direction. Use them in <code>Update</code>, then give every block the UpPushBlock script and set each block's value and direction in Unity. (In Unity, write directions as numbers: up (0, 1, 0), down (0, -1, 0), right (1, 0, 0), left (-1, 0, 0), forward (0, 0, 1), back (0, 0, -1).)</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-6.html"><small>Previous</small><span>1.3. Spawning objects</span></a><a class="pn next" href="tt-8.html"><small>Next</small><span>1.5. Disappearing tiles</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

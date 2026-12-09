@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin, spin, spin · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-5" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5" class="current" aria-current="page"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.2</b></span>
+    <h1>Spin, spin, spin</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (5 sections)</summary><ol><li><a href="#s-part-1-making-a-new-scene">Part 1: making a new Scene</a></li><li><a href="#s-part-2-rotating-an-object-with-code">Part 2: rotating an object with code</a></li><li><a href="#s-notes-components">Notes: components</a></li><li><a href="#s-part-3-making-a-hammer">Part 3: making a hammer</a></li><li><a href="#s-part-4-stopping-the-player-phasing-through-objects">Part 4: stopping the player phasing through objects</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Let's make some hammers that spin around and knock into the player.</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tt/k054-i001.png" alt="Spinning hammers on an orange platform" loading="lazy"><figcaption>Spinning hammers on an orange platform</figcaption></figure></div></div><details class="sec" id="s-part-1-making-a-new-scene"><summary><h2>Part 1: making a new Scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Use the same project as last time. We'll make this section in a new level: in Unity, a new <strong>Scene</strong>.</p>
+<p><strong>Make prefabs</strong> (objects you want to use again):</p>
+<ul><li>Drag these objects down into the Assets folder to turn them into prefabs: the <strong>Player</strong> (click <em>Original Prefab</em> if asked), the <strong>StartingPlatform</strong>, and the larger platform the obstacles sit on.</li></ul>
+<p><strong>Make a new Scene:</strong></p>
+<ul><li>Click <strong>File &rarr; New Scene</strong>. If you're given options, choose <strong>Basic (Built-in)</strong>.</li><li>Scenes are like different levels in your game: a title scene, a level select, different levels. Any time a game shows a loading screen, it's probably moving to a new scene.</li><li>Press <strong>Ctrl+S</strong> to save the scene in the Assets folder, with a name like <em>Tut 2 - Spin</em>.</li><li>Drag the Player, StartingPlatform and larger platform prefabs into the <strong>Hierarchy</strong> (this keeps their original positions).</li><li>Drag the <strong>CameraFollow</strong> script onto the Main Camera, and drag the Player into its slot.</li></ul>
+<p>Press Play and check everything works!</p>
+</div></details>
+<details class="sec" id="s-part-2-rotating-an-object-with-code"><summary><h2>Part 2: rotating an object with code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Make a new <strong>Cube</strong>, long and thin.</li><li>Attach a new script to it, called <strong>Rotate</strong>.</li><li>In the <code>Update</code> function, write:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>void Update()
+{
+    transform.Rotate(Vector3.up * 0.2f);
+}</code></pre></div>
+<ul><li><code>.Rotate()</code> works on an object's transform component. Just like <code>.AddRelativeForce()</code>, give it a <strong>direction</strong> multiplied by a number for the speed.</li><li>Change <code>Vector3.up</code> to <code>left</code>, <code>right</code>, <code>down</code>, <code>forward</code> or <code>back</code> to rotate in different directions.</li><li>Decimals in C# end with an <code>f</code>, e.g. <code>0.2f</code>.</li></ul>
+</div></details>
+<details class="sec" id="s-notes-components"><summary><h2>Notes: components</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Every Game Object has a set of <strong>components</strong> that control where it is, what it looks like and whether it uses gravity. Even your scripts are components.</p>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Transform</strong></td><td>Every object has one. It holds the object's <strong>position</strong>, <strong>rotation</strong> and <strong>scale</strong>, each in x, y and z. The y-axis goes up; the x- and z-axes are horizontal.</td></tr><tr><td><strong>Mesh Renderer</strong></td><td>Controls what the object looks like. If you untick it, the object becomes invisible. Materials you drag onto the object appear here.</td></tr><tr><td><strong>Collider</strong></td><td>Controls how the object bumps into other objects. There are different colliders for different shapes, e.g. Box Collider, Capsule Collider.</td></tr><tr><td><strong>Rigidbody</strong></td><td>Lets the object be affected by physics and gravity. Add it with <em>Add Component</em>. You can change how heavy it is, and whether it uses gravity.</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="s-part-3-making-a-hammer"><summary><h2>Part 3: making a hammer</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>You can make more complicated objects by attaching simple shapes together.</p>
+<ul><li>Make a new empty object named <strong>Hammer</strong>: right-click in the Hierarchy and choose <strong>Create Empty</strong>. It's a container for the hammer's pieces.</li><li>Right-click the Hammer in the Hierarchy and click <strong>3D Object &rarr; Cylinder</strong>. The cylinder is indented under the Hammer: the Hammer is the <strong>parent</strong> and the Cylinder is a <strong>child</strong>. Children move whenever their parent moves. (That's how the Player prefab is built: when the Player moves, its eyes and arms move too.)</li><li>Make 2 more cylinders belonging to the Hammer, and arrange them to look like a spinning hammer.</li><li>Drag the <strong>Rotate</strong> script onto the <strong>Hammer</strong> in the Hierarchy (not onto a cylinder).</li><li>Copy as many as you want, to make obstacles for your player!</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k054-i012.png" alt="A hammer made from a long white cylinder and a red head, spinning above the platform" loading="lazy"><figcaption>A hammer made from a long white cylinder and a red head, spinning above the platform</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-part-4-stopping-the-player-phasing-through-objects"><summary><h2>Part 4: stopping the player phasing through objects</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>At the moment, your player may be able to pass through spinning objects. These changes help:</p>
+<ul><li>Add a <strong>Rigidbody</strong> to the spinning object and tick <strong>Is Kinematic</strong>.</li><li>In the spinning object's Rigidbody, set <strong>Collision Detection</strong> to <strong>Continuous Speculative</strong>.</li><li>In the Player's Rigidbody, set <strong>Collision Detection</strong> to <strong>Continuous</strong>.</li><li>Change the code in the <strong>PlayerMovement</strong> script to the version below. You'll probably need to set <strong>Move Speed</strong> to 10 in Unity.</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    bool canJump = true;
+    bool jumpRequested = false; // Tracks if jump was pressed this frame
+    Vector3 direction;
+    Rigidbody rb;
+    public float moveSpeed = 10f; // Increased because we are now using delta time
+    public float jumpForce = 600f;
+    public Vector3 resetPosition = new Vector3(0,3,0);
+
+    void Start()
+    {
+        rb = GetComponent&lt;Rigidbody&gt;();
+    }
+
+    void OnCollisionStay(Collision collision)
+    {
+        canJump = true;
+    }
+
+    // Update is called once per frame. Use this ONLY for gathering Input and simple checks.
+    void Update()
+    {
+        if (transform.position.y &lt; -10f)
+        {
+            transform.position = resetPosition;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        // Gather jump input
+        if (Input.GetKeyDown(KeyCode.Space) &amp;&amp; canJump)
+        {
+            jumpRequested = true;
+            canJump = false;
+        }
+
+        // Gather movement input
+        direction = Vector3.zero;
+        if (Input.GetKey(KeyCode.W)) direction += Vector3.forward;
+        if (Input.GetKey(KeyCode.S)) direction += Vector3.back;
+        if (Input.GetKey(KeyCode.A)) direction += Vector3.left;
+        if (Input.GetKey(KeyCode.D)) direction += Vector3.right;
+
+        // Normalize so diagonal movement isn&#x27;t artificially faster
+        if (direction.magnitude &gt; 1f) direction.Normalize();
+    }
+
+    // FixedUpdate runs in sync with the physics engine. Use this for ALL Rigidbody manipulation.
+    void FixedUpdate()
+    {
+        // Execute Jump
+        if (jumpRequested)
+        {
+            rb.AddForce(Vector3.up * jumpForce);
+            jumpRequested = false;
+        }
+
+        // Execute Movement using velocity instead of MovePosition
+        if (direction != Vector3.zero)
+        {
+            // Apply horizontal speed, but keep the current vertical (Y) speed for gravity
+            rb.linearVelocity = new Vector3(direction.x * moveSpeed, rb.linearVelocity.y, direction.z * moveSpeed);
+            // Rotate the player
+            rb.MoveRotation(Quaternion.LookRotation(direction));
+        }
+        else
+        {
+            // Stop horizontal movement when keys are released, but maintain gravity
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            rb.MoveRotation(Quaternion.LookRotation(Vector3.back));
+        }
+    }
+}</code></pre></div>
+<div class="q q-match" id="tt-5-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each component to what it does.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left">Transform</span><select class="blank" id="tt-5-q1-b0" data-answer="[&quot;position, rotation and scale&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how the object bumps into other objects">how the object bumps into other objects</option><option value="physics and gravity">physics and gravity</option><option value="position, rotation and scale">position, rotation and scale</option><option value="what the object looks like">what the object looks like</option></select></div>
+<div class="match-row"><span class="match-left">Mesh Renderer</span><select class="blank" id="tt-5-q1-b1" data-answer="[&quot;what the object looks like&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how the object bumps into other objects">how the object bumps into other objects</option><option value="physics and gravity">physics and gravity</option><option value="position, rotation and scale">position, rotation and scale</option><option value="what the object looks like">what the object looks like</option></select></div>
+<div class="match-row"><span class="match-left">Collider</span><select class="blank" id="tt-5-q1-b2" data-answer="[&quot;how the object bumps into other objects&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how the object bumps into other objects">how the object bumps into other objects</option><option value="physics and gravity">physics and gravity</option><option value="position, rotation and scale">position, rotation and scale</option><option value="what the object looks like">what the object looks like</option></select></div>
+<div class="match-row"><span class="match-left">Rigidbody</span><select class="blank" id="tt-5-q1-b3" data-answer="[&quot;physics and gravity&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="how the object bumps into other objects">how the object bumps into other objects</option><option value="physics and gravity">physics and gravity</option><option value="position, rotation and scale">position, rotation and scale</option><option value="what the object looks like">what the object looks like</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="tt-5-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>transform.Rotate(Vector3.up * 0.2f);</code> spins the object around its <select class="blank" id="tt-5-q2-b0" data-answer="[&quot;up (y)&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="forward (z)">forward (z)</option><option value="right (x)">right (x)</option><option value="up (y)">up (y)</option></select> axis. Decimals in C# end with the letter <input class="blank" type="text" id="tt-5-q2-b1" data-answer="[&quot;=f&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tt-5-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>A Hammer empty object has three Cylinders inside it in the Hierarchy. Where should the Rotate script go?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-5-q3" value="0"><span>On each Cylinder</span></label>
+<label class="opt"><input type="radio" name="tt-5-q3" value="1"><span>On the Hammer (the parent), so all the children spin together</span></label>
+<label class="opt"><input type="radio" name="tt-5-q3" value="2"><span>On the Main Camera</span></label>
+<label class="opt"><input type="radio" name="tt-5-q3" value="3"><span>On the Player</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tt-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.2: Rotating platforms</span><span class="task-count" data-total="6"></span></div><div class="task-body"><p>Use the same code for another obstacle: ground that spins under the player.</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tt/k043-i001.gif" alt="A large purple cylinder spinning, with green blocks sticking out of it, and the player trying to cross" loading="lazy"><figcaption>A large purple cylinder spinning, with green blocks sticking out of it, and the player trying to cross</figcaption></figure></div><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a new Scene, and copy in the Player and StartingPlatform (with the CameraFollow script).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Instead of the larger platform, make a <strong>large cylinder</strong>. It will spin while the player tries to cross it.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Click the cylinder, click the 3 dots next to <strong>Capsule Collider</strong>, and choose <strong>Remove Component</strong>. Use <strong>Add Component</strong> to add a <strong>Mesh Collider</strong> instead: it matches the cylinder's shape better, so the player can walk on top.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Attach the <strong>Rotate</strong> script.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Add a cube as a <strong>child</strong> of the cylinder (right-click the cylinder in the Hierarchy). Check it moves with the cylinder when you press Play.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Add more cubes, arranged to make it hard for the player to cross.</span></label></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-4.html"><small>Previous</small><span>1.1. Exercise: Trick doors</span></a><a class="pn next" href="tt-6.html"><small>Next</small><span>1.3. Spawning objects</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise: Trick doors · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-4" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4" class="current" aria-current="page"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.1</b></span>
+    <h1>Exercise: Trick doors</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  
+  <article class="chapter">
+<div class="chapter-intro"><p>For the next four weeks, you'll learn more features of Unity, building towards a two-player obstacle course game (a bit like <em>Fall Guys</em>). Start with this short exercise to practise.</p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/tt/k042-i001.png" alt="A player at the start of an obstacle course with a row of coloured doors ahead" loading="lazy"><figcaption>A player at the start of an obstacle course with a row of coloured doors ahead</figcaption></figure></div>
+<div class="task" id="tt-4-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.1: Trick doors</span><span class="task-count" data-total="11"></span></div><div class="task-body"><p><strong>Part 1: importing a player</strong> (<a href="https://drive.google.com/file/d/1Vr5eK7XGrH0dlpOyDbqSKGVzP9yJAna-/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Create a new project called <strong>Puzzle Run</strong> (Universal 3D Core).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Make a floor cube named <strong>StartingPlatform</strong>, resized to X:10 Y:1 Z:5 and positioned at X:0 Y:0 Z:0.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Download the <a href="https://drive.google.com/file/d/19z5Z7HKSdE51gM6qXUHgFjB98zEtqK5O/view?usp=sharing" target="_blank" rel="noopener">Player folder</a> your teacher made. Unzip it, and drag all the files into your Assets window.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Open the folder and drag the <strong>Player</strong> into the <strong>Hierarchy</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Drag the <strong>CameraFollow</strong> script onto the Main Camera. Click the Main Camera, and drag the Player (the one in the Hierarchy) into the script's slot.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Press Play! You can move with WASD, jump with the spacebar, the camera follows you, and if you fall you reset to X:0 Y:3 Z:0. If the jump is too high, lower the Jump Force in the Inspector.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>If the input doesn't work: <strong>Edit &rarr; Project Settings &rarr; Player &rarr; Other Settings</strong>, set <strong>Active Input Handling</strong> to <strong>Both</strong>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Make a Material and drag it onto parts of your player to give them colour.</span></label><p><strong>Part 2: fake and real doors</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Make a larger platform behind your StartingPlatform.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>On it, place some cubes as doors.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="11"><span>Put a <strong>Rigidbody</strong> on some of the doors only. The player can push through these doors, but not the others!</span></label><div class="fig-single"><figure class="fig" style="max-width:440px"><img src="img/tt/k042-i004.png" alt="A larger platform with a row of coloured door blocks" loading="lazy"><figcaption>A larger platform with a row of coloured door blocks</figcaption></figure></div></div></div></div>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-3.html"><small>Previous</small><span>0.2. Changing the sky</span></a><a class="pn next" href="tt-5.html"><small>Next</small><span>1.2. Spin, spin, spin</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

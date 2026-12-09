@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing the sky · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-3" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3" class="current" aria-current="page"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>0.2</b></span>
+    <h1>Changing the sky</h1>
+    
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-making-a-sky-material">Part 1: making a sky material</a></li><li><a href="#s-part-2-setting-up-the-skybox">Part 2: setting up the skybox</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>(<a href="https://drive.google.com/file/d/1s29FmyWuA2VyNKcSRiSUHH14VK-MYmFW/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/tt/k053-i001.png" alt="A level with a sunset-coloured sky" loading="lazy"><figcaption>A level with a sunset-coloured sky</figcaption></figure></div>
+<p>You can add colour or an image to the sky (the <strong>skybox</strong>) to customise your game.</p></div><details class="sec" id="s-part-1-making-a-sky-material"><summary><h2>Part 1: making a sky material</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><strong>A colour (recommended):</strong></p>
+<ul><li>Create a material and change its <strong>Shader</strong> to <strong>Skybox/Procedural</strong>.</li><li>Change the settings, e.g. <strong>Sky Tint</strong> for the colour.</li></ul>
+<p><strong>An image (only recommended if you have a panoramic image):</strong></p>
+<ul><li>Create a material and change its <strong>Shader</strong> to <strong>Skybox/Panoramic</strong>.</li><li>Put your image into the Assets folder, then drag it into the square next to <strong>Spherical (HDR)</strong>.</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-setting-up-the-skybox"><summary><h2>Part 2: setting up the skybox</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Open the <strong>Lighting</strong> tab: <strong>Window &rarr; Rendering &rarr; Lighting</strong> (it appears in the Inspector).</li><li>Click the <strong>Environment</strong> tab, and find the <strong>Skybox Material</strong> slot.</li><li>Drag in the material you created!</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/tt/k053-i006.png" alt="The Lighting window&#x27;s Environment tab, with the Skybox Material slot" loading="lazy"><figcaption>The Lighting window's Environment tab, with the Skybox Material slot</figcaption></figure></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-2.html"><small>Previous</small><span>0.1. Trails and objects</span></a><a class="pn next" href="tt-4.html"><small>Next</small><span>1.1. Exercise: Trick doors</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

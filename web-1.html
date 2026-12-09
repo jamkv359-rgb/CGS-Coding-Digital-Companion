@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome and intro to HTML · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-1" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1" class="current" aria-current="page"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>1</b></span>
+    <h1>Welcome and intro to HTML</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-welcome-to-year-9-coding-spark">Welcome to Year 9 Coding Spark</a></li><li><a href="#s-html-and-css">HTML and CSS</a></li><li><a href="#s-html-tags">HTML tags</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-welcome-to-year-9-coding-spark"><summary><h2>Welcome to Year 9 Coding Spark</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Coding Spark is a one-semester course in two parts:</p>
+<ul><li><strong>Term 1: Web development.</strong> HTML, CSS and JavaScript.</li><li><strong>Term 2: Electronics.</strong> Programming an Arduino (in C++) to control LEDs, buttons, buzzers and LED strips.</li></ul>
+<p>Your semester grade is made up of 3 tests (15% each), projects and the end-of-semester exam. We code websites in <strong>Pickcode</strong>, the class coding environment. Join your Pickcode class with your school Google account.</p>
+</div></details>
+<details class="sec" id="s-html-and-css"><summary><h2>HTML and CSS</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Every website is built from two languages working together:</p>
+<ul><li><strong>HTML provides the website's structure.</strong> It says what is on the page: headings, paragraphs, links, images.</li><li><strong>CSS changes the website's style.</strong> It says how things look: colours, fonts, sizes and layout.</li></ul>
+<p>A new web project has an HTML file (<code>index.html</code>) and a CSS file (<code>index.css</code>). The <code>&lt;link&gt;</code> in the HTML tells the browser which CSS file to use. Here is a first web page. Press <strong>Try it</strong> to edit it and see the result:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;html&gt;
+  &lt;head&gt;
+    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;index.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;This is a level 1 heading&lt;/h1&gt;
+
+    &lt;h2&gt;This is a level 2 heading&lt;/h2&gt;
+
+    &lt;p&gt;This is a paragraph, where we generally put text.
+    Some of the text might have links which have &lt;a href=&quot;https://www.somewebsite.com&quot;&gt;a or &quot;anchor&quot; tags&lt;/a&gt;.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+</div></details>
+<details class="sec" id="s-html-tags"><summary><h2>HTML tags</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>So far we have seen 4 types of HTML tag:</p>
+<div class="table-wrap"><table><thead><tr><th>Tag</th><th>What it is</th></tr></thead><tbody><tr><td><code>&lt;h1&gt;</code></td><td>Heading level 1 (the biggest)</td></tr><tr><td><code>&lt;h2&gt;</code></td><td>Heading level 2. HTML goes all the way down to <code>&lt;h6&gt;</code>.</td></tr><tr><td><code>&lt;p&gt;</code></td><td>Paragraph, for holding text</td></tr><tr><td><code>&lt;a&gt;</code></td><td>Link (or <em>anchor</em>). It can link to another site, or to another part of the page.</td></tr></tbody></table></div>
+<p>There are many more HTML tags, including <code>&lt;img&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>. In Year 9 we use headings, paragraphs, links, images, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, lists and divs.</p>
+<details class="sub" id="s-anatomy-of-an-html-element" open><summary><h3>Anatomy of an HTML element</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/web/k086-s08_005.png" alt="An HTML element: the opening tag &lt;p&gt;, the content &quot;My cat is very grumpy&quot;, and the closing tag &lt;/p&gt;. Together they make the element." loading="lazy"><figcaption>An HTML element: the opening tag &lt;p&gt;, the content "My cat is very grumpy", and the closing tag &lt;/p&gt;. Together they make the element.</figcaption></figure></div>
+<ul><li>The <strong>opening tag</strong> is the name of the element in angle brackets, like <code>&lt;p&gt;</code>.</li><li>The <strong>closing tag</strong> is the same, with a forward slash: <code>&lt;/p&gt;</code>.</li><li>The <strong>content</strong> goes in between. The whole thing is the <strong>element</strong>.</li></ul>
+</div></details>
+<details class="sub" id="s-attributes" open><summary><h3>Attributes</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p><strong>Attributes</strong> contain extra information that you don't want to appear in the actual content. They go inside the opening tag. A link's <code>href</code> attribute says where it goes:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>This &lt;a href=&#x27;https://www.google.com&#x27;&gt;link&lt;/a&gt; goes to Google</code></pre></div>
+<div class="task" id="web-1-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Your introduction website</span><span class="task-count" data-total="5"></span></div><div class="task-body"><p>In Pickcode, make a website about yourself.</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Join your Pickcode class team.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Using <code>h1</code>, <code>h2</code>, <code>h3</code> and <code>p</code> tags, write some short information about who you are.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add what your interests are.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Add why you chose Computing.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Using <code>a</code> tags, include some links to other websites.</span></label></div></div>
+<div class="q q-match" id="web-1-q1" data-type="match">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Matching</span></div>
+<div class="q-prompt"><p>Match each tag to what it makes.</p></div>
+<div class="match-list">
+<div class="match-row"><span class="match-left"><code>&lt;h1&gt;</code></span><select class="blank" id="web-1-q1-b0" data-answer="[&quot;the biggest heading&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a level 2 heading">a level 2 heading</option><option value="a link">a link</option><option value="a paragraph of text">a paragraph of text</option><option value="the biggest heading">the biggest heading</option></select></div>
+<div class="match-row"><span class="match-left"><code>&lt;h2&gt;</code></span><select class="blank" id="web-1-q1-b1" data-answer="[&quot;a level 2 heading&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a level 2 heading">a level 2 heading</option><option value="a link">a link</option><option value="a paragraph of text">a paragraph of text</option><option value="the biggest heading">the biggest heading</option></select></div>
+<div class="match-row"><span class="match-left"><code>&lt;p&gt;</code></span><select class="blank" id="web-1-q1-b2" data-answer="[&quot;a paragraph of text&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a level 2 heading">a level 2 heading</option><option value="a link">a link</option><option value="a paragraph of text">a paragraph of text</option><option value="the biggest heading">the biggest heading</option></select></div>
+<div class="match-row"><span class="match-left"><code>&lt;a&gt;</code></span><select class="blank" id="web-1-q1-b3" data-answer="[&quot;a link&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="a level 2 heading">a level 2 heading</option><option value="a link">a link</option><option value="a paragraph of text">a paragraph of text</option><option value="the biggest heading">the biggest heading</option></select></div>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="web-1-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>In <code>&lt;a href="https://www.google.com"&gt;Google&lt;/a&gt;</code>, the attribute is <input class="blank" type="text" id="web-1-q2-b0" data-answer="[&quot;href&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank">, and the text shown on the page is <input class="blank" type="text" id="web-1-q2-b1" data-answer="[&quot;Google&quot;]" style="width:8ch" autocomplete="off" spellcheck="false" aria-label="blank">.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><span class="pn prev disabled"></span><a class="pn next" href="web-2.html"><small>Next</small><span>2. Intro to CSS</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Fonts and colour gradients · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-7" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7" class="current" aria-current="page"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>7</b></span>
+    <h1>Google Fonts and colour gradients</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-the-parts-of-an-html-document">The parts of an HTML document</a></li><li><a href="#s-adding-google-fonts">Adding Google Fonts</a></li><li><a href="#s-colour-gradients">Colour gradients</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-the-parts-of-an-html-document"><summary><h2>The parts of an HTML document</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>The default HTML in a new Pickcode looks like this:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;index.css&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<ul><li><code>&lt;!DOCTYPE html&gt;</code> tells the browser this is an HTML file. The <code>&lt;html&gt;</code> tag surrounds everything.</li><li>The <code>&lt;head&gt;</code> contains information about the site that doesn't appear on the page. <code>&lt;link&gt;</code> links to external files: here, the CSS file. (A <code>&lt;title&gt;</code> here sets the name on the browser tab.)</li><li>The <code>&lt;body&gt;</code> is where the content goes: your headings, divs and other elements. The last element in the body is always a link to the JavaScript file, which we start using in a few weeks.</li></ul>
+</div></details>
+<details class="sec" id="s-adding-google-fonts"><summary><h2>Adding Google Fonts</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Go to <a href="https://fonts.google.com/" target="_blank" rel="noopener">https://fonts.google.com/</a> and click on a font you like.</li><li>Click <strong>Get font</strong>, then <strong>Get embed code</strong>.</li><li>Copy the <code>&lt;link&gt;</code> text into the HTML <code>&lt;head&gt;</code>.</li><li>Add the <code>font-family</code> CSS where you want the font to apply.</li></ul>
+<p>The CSS rule lists more than one font:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>font-family: &#x27;Roboto&#x27;, sans-serif;</code></pre></div>
+<p>The extra fonts are <strong>fallback fonts</strong>: what the computer uses if it can't download the font from Google.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try a Google Font</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;head&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Bungee&amp;family=Roboto&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  &lt;style&gt;
+    h1 { font-family: &#x27;Bungee&#x27;, cursive; }
+    p { font-family: &#x27;Roboto&#x27;, sans-serif; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;A Google Font heading&lt;/h1&gt;
+  &lt;p&gt;And a paragraph in Roboto.&lt;/p&gt;
+&lt;/body&gt;</code></pre></div>
+<div class="task" id="web-7-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: fonts</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In your Pickcode, make a heading, and add a font from Google for it.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add a paragraph, and set a second Google font for it.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-colour-gradients"><summary><h2>Colour gradients</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>A gradient blends from one colour to others:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.my-class {
+    background: linear-gradient(to bottom right, red, yellow, blue);
+}</code></pre></div>
+<ul><li>First, a <strong>direction</strong>, e.g. <code>to left</code>, <code>to top right</code>.</li><li>Then at least <strong>two colours</strong>, separated by commas.</li><li>Use <code>background</code>, not <code>background-color</code>, for gradients. (Gradients only work for backgrounds, not for text colour.)</li></ul>
+<p>To make a gradient fill the whole page, set the body's height to the full height of the window (the <em>viewport</em>):</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>body {
+    height: 100vh;
+    background: linear-gradient(blue, pink);
+}</code></pre></div>
+<p>Add a percentage after a colour to choose where the colours change. With two colours, the halfway point is normally 50%:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.color-hint {
+    background: linear-gradient(blue, 10%, pink);
+}
+.simple-linear {
+    background: linear-gradient(blue, pink);
+}</code></pre></div>
+<div class="code" data-lang="html"><div class="code-head"><span>Try gradients</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+body {
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(to bottom right, red, yellow, blue);
+}
+h1 {
+    background: linear-gradient(to right, purple, 20%, orange);
+    color: white;
+    padding: 10px;
+}
+&lt;/style&gt;
+&lt;h1&gt;Gradients!&lt;/h1&gt;</code></pre></div>
+<div class="task" id="web-7-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: gradients</span><span class="task-count" data-total="2"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Set the background of your heading to a gradient.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Set the background of the whole page to a gradient, with a height of <code>100vh</code> and a % value between colours.</span></label></div></div>
+<div class="q q-mcq" id="web-7-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which CSS makes a gradient background?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-7-q1" value="0"><span><code>background-color: linear-gradient(red, blue);</code></span></label>
+<label class="opt"><input type="radio" name="web-7-q1" value="1"><span><code>background: linear-gradient(red, blue);</code></span></label>
+<label class="opt"><input type="radio" name="web-7-q1" value="2"><span><code>color: linear-gradient(red, blue);</code></span></label>
+<label class="opt"><input type="radio" name="web-7-q1" value="3"><span><code>gradient: red blue;</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="web-7-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>In <code>font-family: 'Roboto', sans-serif;</code>, <code>sans-serif</code> is a <select class="blank" id="web-7-q2-b0" data-answer="[&quot;fallback font&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="fallback font">fallback font</option><option value="font size">font size</option><option value="Google font">Google font</option></select>, used if the computer can't download Roboto.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="web-7-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which part of an HTML document holds information that doesn't appear on the page, like links to CSS files?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-7-q3" value="0"><span><code>&lt;body&gt;</code></span></label>
+<label class="opt"><input type="radio" name="web-7-q3" value="1"><span><code>&lt;head&gt;</code></span></label>
+<label class="opt"><input type="radio" name="web-7-q3" value="2"><span><code>&lt;footer&gt;</code></span></label>
+<label class="opt"><input type="radio" name="web-7-q3" value="3"><span><code>&lt;script&gt;</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-6.html"><small>Previous</small><span>6. Using flexbox for layout</span></a><a class="pn next" href="web-8.html"><small>Next</small><span>8. :hover and :active</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

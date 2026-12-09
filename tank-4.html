@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping score · Tank Wars (Paint Wars) · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tank-4" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Tank Wars (Paint Wars)</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Tank Wars (Paint Wars)</summary><ol>
+<li><a href="tank-1.html" data-p="tank-1"><span class="nav-num">2.1</span>Make a tank and level</a></li>
+<li><a href="tank-2.html" data-p="tank-2"><span class="nav-num">2.2</span>Firing a paintball</a></li>
+<li><a href="tank-3.html" data-p="tank-3"><span class="nav-num">2.3</span>Timer and press space to start</a></li>
+<li><a href="tank-4.html" data-p="tank-4" class="current" aria-current="page"><span class="nav-num">2.4</span>Keeping score</a></li>
+<li><a href="tank-5.html" data-p="tank-5"><span class="nav-num">2.5</span>Bounce shot</a></li>
+<li><a href="tank-6.html" data-p="tank-6"><span class="nav-num">2.6</span>A collectible power-up</a></li>
+<li><a href="tank-7.html" data-p="tank-7"><span class="nav-num">P</span>Practice project: Paint Wars!</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Tank Wars (Paint Wars)</div>
+    <span class="ch-num">Chapter <b>2.4</b></span>
+    <h1>Keeping score</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-part-1-text-objects-for-the-score">Part 1: text objects for the score</a></li><li><a href="#s-part-2-code-to-count-the-red-objects">Part 2: code to count the red objects</a></li><li><a href="#s-part-3-fixing-the-painttile-script">Part 3: fixing the PaintTile script</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1PmlO0n-oLtydqR22nrbUQeJEJFHeyYGK/view?usp=sharing" target="_blank" rel="noopener">Video</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tank/k030-i001.png" alt="The panel showing a red 0, a dash and a blue 0, with &quot;Press Space to start&quot; underneath" loading="lazy"><figcaption>The panel showing a red 0, a dash and a blue 0, with "Press Space to start" underneath</figcaption></figure></div>
+<p>Let's count how many things are red and blue, so we can see who's winning.</p></div><details class="sec" id="s-part-1-text-objects-for-the-score"><summary><h2>Part 1: text objects for the score</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Add 3 more text objects to the Panel: one for the red number, one for the "-", and one for the blue number. Separate objects let you give each its own colour, and control the spacing and alignment.</li><li>Make the left (red) number <strong>right-aligned</strong> in the Inspector, so a big number like 123 won't overlap the "-".</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-code-to-count-the-red-objects"><summary><h2>Part 2: code to count the red objects</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>If you haven't already, make <strong>Red</strong> and <strong>Blue</strong> tags, and set the <code>newTag</code> slot on the two paintball prefabs to <strong>Red</strong> and <strong>Blue</strong>. (The paintball prefabs and tanks should <strong>not</strong> have the Red or Blue tags.)</p>
+<p>In ControlGame:</p>
+<ul><li>Make two public variables for the two score texts (the "-" never changes):</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public TextMeshProUGUI scoreTextRed;
+public TextMeshProUGUI scoreTextBlue;</code></pre></div>
+<ul><li>Where the timer runs (the part that runs once the game has started), add the last line here:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (hasStarted == true)
+{
+    timeLeft = timeLeft - Time.deltaTime;
+    timerText.text = &quot;Time remaining: &quot; + timeLeft.ToString(&quot;f2&quot;);
+
+    scoreTextRed.text = GameObject.FindGameObjectsWithTag(&quot;Red&quot;).Length.ToString();
+}</code></pre></div>
+<p>This finds a list of all the objects tagged <strong>Red</strong>, counts them, converts the number to a string, and shows it as Red's score.</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>GameObject.FindGameObjectsWithTag("tag")</code></td><td>Gives a list of all the game objects with that tag.</td></tr><tr><td><code>list.Length</code></td><td>How many items there are in a list.</td></tr></tbody></table></div>
+<ul><li>Write another line so the score updates for <strong>Blue</strong> too.</li></ul>
+</div></details>
+<details class="sec" id="s-part-3-fixing-the-painttile-script"><summary><h2>Part 3: fixing the PaintTile script</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>You may notice a bug: tiles can't be repainted once they've been painted. In PaintTile, find this line:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>if (collision.gameObject.tag == &quot;Paintable&quot;)</code></pre></div>
+<p>It only paints objects tagged <strong>Paintable</strong>, but painting changes the tag to <strong>Red</strong> or <strong>Blue</strong>, so a painted tile can't be painted again.</p>
+<div class="q q-mcq" id="tank-4-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fix the bug</span></div>
+<div class="q-prompt"><p>Change only this line, using <code>||</code> (or), so it paints objects tagged Paintable, Red <strong>or</strong> Blue. Which version is correct?</p></div>
+<div class="q-options" data-answer="[2]">
+<label class="opt"><input type="radio" name="tank-4-q1" value="0"><span><code>if (collision.gameObject.tag == "Paintable" &amp;&amp; "Red" &amp;&amp; "Blue")</code></span></label>
+<label class="opt"><input type="radio" name="tank-4-q1" value="1"><span><code>if (collision.gameObject.tag == "Paintable" || "Red" || "Blue")</code></span></label>
+<label class="opt"><input type="radio" name="tank-4-q1" value="2"><span><code>if (collision.gameObject.tag == "Paintable" || collision.gameObject.tag == "Red" || collision.gameObject.tag == "Blue")</code></span></label>
+<label class="opt"><input type="radio" name="tank-4-q1" value="3"><span><code>if (collision.gameObject.tag == "Paintable" &amp;&amp; collision.gameObject.tag == "Red" &amp;&amp; collision.gameObject.tag == "Blue")</code></span></label>
+</div>
+<div class="q-exp" hidden><div class="model-title">Explanation</div><p>Each part of the condition must be a full comparison. <code>&amp;&amp;</code> (and) would need the tag to be all three at once, which is impossible.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tank-4-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What does <code>GameObject.FindGameObjectsWithTag("Blue").Length</code> give?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tank-4-q2" value="0"><span>The colour blue</span></label>
+<label class="opt"><input type="radio" name="tank-4-q2" value="1"><span>The number of objects tagged Blue</span></label>
+<label class="opt"><input type="radio" name="tank-4-q2" value="2"><span>The first object tagged Blue</span></label>
+<label class="opt"><input type="radio" name="tank-4-q2" value="3"><span>true if any object is tagged Blue</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tank-3.html"><small>Previous</small><span>2.3. Timer and press space to start</span></a><a class="pn next" href="tank-5.html"><small>Next</small><span>2.5. Bounce shot</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

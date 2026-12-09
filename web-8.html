@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>:hover and :active · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-8" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8" class="current" aria-current="page"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>8</b></span>
+    <h1>:hover and :active</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-changing-styles-when-you-hover">Changing styles when you hover</a></li><li><a href="#s-changing-styles-when-you-click">Changing styles when you click</a></li><li><a href="#s-extension-transition">Extension: transition</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-changing-styles-when-you-hover"><summary><h2>Changing styles when you hover</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>To change an element's style when the user's mouse is over it, add <code>:hover</code> to the end of the selector. Write the normal styles first, then a second set for when the mouse hovers:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>h1 {
+    color: blue;
+}
+
+h1:hover {
+    color: green;
+    font-family: fantasy;
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-changing-styles-when-you-click"><summary><h2>Changing styles when you click</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><code>:active</code> works the same way, but applies while the user is clicking (holding the mouse button down):</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.tile {
+    width: 100px;
+    height: 50px;
+    background-color: indianred;
+    color: white;
+}
+
+.tile:active {
+    background-color: rebeccapurple;
+}</code></pre></div>
+<p>In CSS, the order should be: <strong>standard</strong>, then <strong>hover</strong>, then <strong>active</strong>.</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try hover and active</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.tile {
+    width: 120px;
+    height: 50px;
+    background-color: indianred;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.tile:hover {
+    background-color: orange;
+}
+.tile:active {
+    background-color: rebeccapurple;
+}
+&lt;/style&gt;
+&lt;div class=&quot;tile&quot;&gt;Hover, then click&lt;/div&gt;</code></pre></div>
+</div></details>
+<details class="sec" id="s-extension-transition"><summary><h2>Extension: transition</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>If you add a <code>transition</code> to <code>:hover</code> or <code>:active</code>, some properties (like colours and sizes) change gradually to their new value. This makes the background colour take 2 seconds to change:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.slow-tile:active {
+    background-color: green;
+    transition: background-color 2s;
+}</code></pre></div>
+<p>For more than one property, separate them with commas:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>transition: font-size 2s, width 2s, color 2s;</code></pre></div>
+<div class="q q-mcq" id="web-8-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which selector styles a button only while the mouse is over it?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-8-q1" value="0"><span><code>.button:active</code></span></label>
+<label class="opt"><input type="radio" name="web-8-q1" value="1"><span><code>.button:hover</code></span></label>
+<label class="opt"><input type="radio" name="web-8-q1" value="2"><span><code>.button:click</code></span></label>
+<label class="opt"><input type="radio" name="web-8-q1" value="3"><span><code>.button-hover</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="web-8-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>:active</code> applies while the user is <select class="blank" id="web-8-q2-b0" data-answer="[&quot;clicking on&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="clicking on">clicking on</option><option value="hovering over">hovering over</option><option value="scrolling past">scrolling past</option></select> the element. In CSS, write the standard style first, then <select class="blank" id="web-8-q2-b1" data-answer="[&quot;:hover&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value=":active">:active</option><option value=":hover">:hover</option></select>, then <select class="blank" id="web-8-q2-b2" data-answer="[&quot;:active&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value=":active">:active</option><option value=":hover">:hover</option></select>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="web-8-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 4: Museum of buttons (Parts 1 to 4)</span><span class="task-count" data-total="8"></span></div><div class="task-body"><p>Make some fun and weird-looking buttons, to practise flexbox, colour gradients, <code>:hover</code> and <code>:active</code>.</p>
+<p><strong>Part 1: three sets of buttons</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Copy the layout in the example: a heading, then three rows of buttons, each with a heading. This is like the Gallery of GIFs, but use <code>div</code> elements for the buttons instead of images.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Give each button the class <code>button</code> and the text "Click me". Call the class of the div that holds each row <code>button-row</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Choose your own fonts and colours.</span></label><p><strong>Part 2: centre the text in the buttons with flexbox</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span><code>text-align</code> only moves text left and right. To centre it vertically too, make each <strong>button</strong> a flex container: set <code>display: flex</code> on <code>.button</code>, with <code>justify-content</code> and <code>align-items</code> set to centre the text. (That's two levels of flexbox: the button row, and each button.)</span></label><p><strong>Part 3: border-radius, with two classes</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Give each button in the first row an extra class (e.g. <code>br-1</code>, <code>br-2</code>, ...), keeping its <code>button</code> class.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Change the colours and <code>border-radius</code> of each in different ways. You can use 1 value (all corners) or 4 values (each corner), in px or %.</span></label><p><strong>Part 4: colour gradients</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Give each button in the second row an extra class, and a different colour gradient: different colours, directions and numbers of colours.</span></label><p><strong>Part 5: hover states</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Give each button in the third row a different <code>:hover</code> (and <code>:active</code>) style.</span></label><p>For example, the third button in the first row has this CSS:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.br-3 {
+    border-radius: 10px 20px 80% 0;
+    background-color: green;
+    color: whitesmoke;
+}</code></pre></div>
+<p>And the HTML for the first row is:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;h2&gt; Different border radiuses &lt;/h2&gt;
+&lt;div class=&quot;button-row&quot;&gt;
+    &lt;div class=&quot;button br-1&quot;&gt;Click me&lt;/div&gt;
+    &lt;div class=&quot;button br-2&quot;&gt;Click me&lt;/div&gt;
+    &lt;div class=&quot;button br-3&quot;&gt;Click me&lt;/div&gt;
+    &lt;div class=&quot;button br-4&quot;&gt;Click me&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="fig-single"><figure class="fig" style="max-width:440px"><img src="img/web/k097-i001.png" alt="Example: the Museum of buttons, with rows of buttons with different border radiuses, colour gradients and hover states" loading="lazy"><figcaption>Example: the Museum of buttons, with rows of buttons with different border radiuses, colour gradients and hover states</figcaption></figure></div></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-7.html"><small>Previous</small><span>7. Google Fonts and colour gradients</span></a><a class="pn next" href="web-9.html"><small>Next</small><span>W1. Worksheet 1: HTML and CSS recap</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

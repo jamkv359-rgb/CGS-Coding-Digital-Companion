@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using flexbox for layout · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-6" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6" class="current" aria-current="page"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>6</b></span>
+    <h1>Using flexbox for layout</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (4 sections)</summary><ol><li><a href="#s-do-now">Do now</a></li><li><a href="#s-what-is-flexbox">What is flexbox?</a></li><li><a href="#s-turning-flexbox-on">Turning flexbox on</a></li><li><a href="#s-spacing-and-centring-items">Spacing and centring items</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-do-now"><summary><h2>Do now</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="q q-short" id="web-6-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">A primary div</span></div>
+<div class="q-prompt"><p>Write a CSS selector for a class called <code>primary</code>, which makes the text inside it display on the right, at 20px, in pink, with a height, width and border-radius of your choice. Then write HTML for a div with text inside that uses the class.</p></div>
+<textarea class="short-input" id="web-6-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;.primary&quot;, &quot;text-align: right&quot;, &quot;font-size: 20px&quot;, &quot;color: pink&quot;, &quot;class=\&quot;primary\&quot;&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;div class=&quot;primary&quot;&gt;
+    text here
+&lt;/div&gt;</code></pre></div>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.primary {
+    text-align: right;
+    font-size: 20px;
+    color: pink;
+    height: 100px;
+    width: 100px;
+    border-radius: 20%;
+}</code></pre></div><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+<details class="sec" id="s-what-is-flexbox"><summary><h2>What is flexbox?</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><strong>Flexbox</strong> (the Flexible Box Layout module) is a way of arranging items in rows or columns. With it you can:</p>
+<ul><li>make divs go next to each other;</li><li>centre divs, images and text, horizontally and vertically;</li><li>make the space between items stretch to fit the screen size.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:520px"><img src="img/web/k091-s05_002.png" alt="Without flexbox, the pictures stack in a column; with flexbox, they sit side by side in a row" loading="lazy"><figcaption>Without flexbox, the pictures stack in a column; with flexbox, they sit side by side in a row</figcaption></figure></div>
+<p>A flexbox always has:</p>
+<ul><li>a <strong>flex container</strong>: the parent <code>&lt;div&gt;</code>, and</li><li><strong>flex items</strong>: the elements inside the container.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/web/k091-s07_003.png" alt="A flex container holding three flex items in a row" loading="lazy"><figcaption>A flex container holding three flex items in a row</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-turning-flexbox-on"><summary><h2>Turning flexbox on</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Put the things you want to arrange inside another div (the <strong>container</strong>), and give the container a class.</li><li>On the container's class, write <code>display: flex;</code></li></ul>
+<div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;div class=&quot;flex-container&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.flex-container {
+    display: flex;
+}</code></pre></div>
+<aside class="callout callout-warn"><div class="callout-title">Only the container!</div><p>Write <code>display: flex;</code> on the <strong>container</strong>, not on the items inside it.</p></aside>
+</div></details>
+<details class="sec" id="s-spacing-and-centring-items"><summary><h2>Spacing and centring items</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Also in the CSS for the <strong>container</strong>:</p>
+<ul><li><code>justify-content</code> sets the space <strong>left to right</strong>, e.g. <code>center</code> or <code>space-around</code> (other values include <code>space-between</code> and <code>space-evenly</code>).</li><li><code>align-items</code> sets the space <strong>up and down</strong>, e.g. <code>center</code>. For this to work, the container's height must be bigger than the items'.</li></ul>
+<div class="code" data-lang="html"><div class="code-head"><span>Try flexbox</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 200px;
+    background-color: blue;
+}
+.item {
+    background-color: orange;
+    padding: 10px;
+}
+&lt;/style&gt;
+&lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;item&quot;&gt;Hello&lt;/div&gt;
+    &lt;div class=&quot;item&quot;&gt;Goodbye!&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<p>Change <code>space-around</code> to <code>center</code>, <code>space-between</code> or <code>space-evenly</code>, and press Run. Make the window narrower to see the spacing stretch.</p>
+<div class="task" id="web-6-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: two divs with flexbox</span><span class="task-count" data-total="4"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make two divs with text inside them, and set their <code>background-color</code> and <code>height</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Put them in a container div with a class. Set its <code>background-color</code> and <code>height</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Set <code>display: flex</code> on the container to turn flexbox on.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Set <code>justify-content</code> and <code>align-items</code> on the container.</span></label></div></div>
+<div class="q q-mcq" id="web-6-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Where should you write <code>display: flex;</code>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-6-q2" value="0"><span>On every item you want to move</span></label>
+<label class="opt"><input type="radio" name="web-6-q2" value="1"><span>On the container div that holds the items</span></label>
+<label class="opt"><input type="radio" name="web-6-q2" value="2"><span>On the <code>body</code> only</span></label>
+<label class="opt"><input type="radio" name="web-6-q2" value="3"><span>On the <code>h1</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="web-6-q3" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To centre items left to right, use <select class="blank" id="web-6-q3-b0" data-answer="[&quot;justify-content&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="align-items">align-items</option><option value="justify-content">justify-content</option></select>: center; to centre them up and down, use <select class="blank" id="web-6-q3-b1" data-answer="[&quot;align-items&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="align-items">align-items</option><option value="justify-content">justify-content</option></select>: center;</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="web-6-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 3: Gallery of GIFs</span><span class="task-count" data-total="10"></span></div><div class="task-body"><p>Practise using flexbox to set out two rows of GIFs with headings.</p>
+<p><strong>Stage 1: the first row of GIFs</strong> (in the Exercise 3 Pickcode)</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In HTML, make a <code>h1</code> heading and a <code>h2</code> heading.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Under the <code>h2</code>, make a div with the class <code>gif-row</code>. This is the flexbox container that holds the GIFs.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add 3 <code>img</code> elements in this div, each with the class <code>gif-item</code>, a downloaded .gif file (search e.g. <a href="https://tenor.com/" target="_blank" rel="noopener">https://tenor.com/</a>) and alt text (a full English description).</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>In CSS, set <code>.gif-row</code> to <code>display: flex</code>, and set <code>justify-content</code> so the items are centred and spaced out.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Give <code>.gif-item</code> a width and height, so all the GIFs are the same size.</span></label><p><strong>Stage 2: make everything look nice</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Set colours and fonts for the headings, and centre them.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>Set a background colour for the whole site.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>Give the container div a background colour and a height, and centre the GIFs vertically inside it.</span></label><p><strong>Stage 3: make each GIF a clickable link</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Put an <code>a</code> tag around each <code>img</code>, e.g. <code>&lt;a href=""&gt; &lt;img ...&gt; &lt;/a&gt;</code>, with a relevant URL.</span></label><p><strong>Stage 4: another row</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>Add another row of GIFs on your own. Good luck!</span></label><div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/web/k096-i001.png" alt="Example: &quot;Top GIFs of 2020&quot; with two green rows of three GIFs, headed #winning and #sad" loading="lazy"><figcaption>Example: "Top GIFs of 2020" with two green rows of three GIFs, headed #winning and #sad</figcaption></figure></div></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-5.html"><small>Previous</small><span>5. Making images and divs look good</span></a><a class="pn next" href="web-7.html"><small>Next</small><span>7. Google Fonts and colour gradients</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

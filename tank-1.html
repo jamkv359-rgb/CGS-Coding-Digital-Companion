@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a tank and level · Tank Wars (Paint Wars) · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tank-1" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Tank Wars (Paint Wars)</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Tank Wars (Paint Wars)</summary><ol>
+<li><a href="tank-1.html" data-p="tank-1" class="current" aria-current="page"><span class="nav-num">2.1</span>Make a tank and level</a></li>
+<li><a href="tank-2.html" data-p="tank-2"><span class="nav-num">2.2</span>Firing a paintball</a></li>
+<li><a href="tank-3.html" data-p="tank-3"><span class="nav-num">2.3</span>Timer and press space to start</a></li>
+<li><a href="tank-4.html" data-p="tank-4"><span class="nav-num">2.4</span>Keeping score</a></li>
+<li><a href="tank-5.html" data-p="tank-5"><span class="nav-num">2.5</span>Bounce shot</a></li>
+<li><a href="tank-6.html" data-p="tank-6"><span class="nav-num">2.6</span>A collectible power-up</a></li>
+<li><a href="tank-7.html" data-p="tank-7"><span class="nav-num">P</span>Practice project: Paint Wars!</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Tank Wars (Paint Wars)</div>
+    <span class="ch-num">Chapter <b>2.1</b></span>
+    <h1>Make a tank and level</h1>
+    <div class="ch-progress" data-total="3"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-part-1-a-simple-level">Part 1: a simple level</a></li><li><a href="#s-part-2-make-a-tank">Part 2: make a tank</a></li><li><a href="#s-part-3-a-script-to-move-the-tank">Part 3: a script to move the tank</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/1zBF5dUkkYc3ol8H4WA4OLAkDR5FaUcPh/view?usp=sharing" target="_blank" rel="noopener">Video: Make a tank and level</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:600px"><img src="img/tank/k027-i001.png" alt="Two tanks in split screen on a checkered floor partly painted red and blue, with a timer at the top" loading="lazy"><figcaption>Two tanks in split screen on a checkered floor partly painted red and blue, with a timer at the top</figcaption></figure></div>
+<p>Over the next few weeks we'll build a <strong>2-player game</strong>: drive around and shoot paintballs to repaint the level. When the timer runs out, the player with the most of the level in their colour wins!</p>
+<p>The full game has 2 tanks on a multi-level arena, with collectible bonus weapons and other power-ups. For now, let's get one tank working on a flat level, with one simple paintball weapon.</p></div><details class="sec" id="s-part-1-a-simple-level"><summary><h2>Part 1: a simple level</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Make a <strong>new 3D Unity project</strong> called <strong>Tank Wars</strong>.</li><li>Make the floor out of lots of small cubes (<strong>tiles</strong>), so each tile's colour can change separately when a paintball hits it. Make at least 200 tiles, and if you like, surround the floor with wall tiles.</li><li>Switch on the <strong>Grid Snapping</strong> tool (in the Scene view's toolbar) when positioning tiles. Then dragging tiles only lets you place them at whole-number positions, so they line up easily.</li></ul>
+</div></details>
+<details class="sec" id="s-part-2-make-a-tank"><summary><h2>Part 2: make a tank</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>In Puzzle Run, you were given a player and a script. This time you make them yourself.</p>
+<div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/tank/k027-i005.png" alt="A dark grey tank with tracks and a red turret and barrel" loading="lazy"><figcaption>A dark grey tank with tracks and a red turret and barrel</figcaption></figure></div>
+<ul><li>Create an empty game object called <strong>Tank</strong>. Right-click it to create more objects inside it for the tank's body, wheels and turret.</li><li>Remember:<ul><li>the main object at the centre of the tank should be at X:0 Y:0 Z:0 (relative to the Tank empty object);</li><li>never change the Scale or Rotation of the empty object.</li></ul></li><li>Drag the <strong>Main Camera</strong> inside the Tank, and move and rotate it to get a nice view from behind the tank. Instead of a CameraFollow script, the camera is attached to the tank, so it moves with it. (If the tank rolled over, the camera would spin too, but that's fine for this game.)</li><li>Put a <strong>Rigidbody</strong> on the Tank. So it doesn't tip over, open <strong>Constraints</strong> in the Rigidbody and tick <strong>Freeze Rotation</strong> for <strong>X</strong> and <strong>Z</strong>.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:300px"><img src="img/tank/k027-i007.png" alt="The Rigidbody component with Freeze Rotation ticked for X and Z" loading="lazy"><figcaption>The Rigidbody component with Freeze Rotation ticked for X and Z</figcaption></figure></div>
+<ul><li>Make another empty game object inside the Tank called <strong>BallSpawnPoint</strong>, at the end of the turret. This is where paintballs will be spawned.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/tank/k027-i009.png" alt="The BallSpawnPoint at the tip of the tank&#x27;s barrel" loading="lazy"><figcaption>The BallSpawnPoint at the tip of the tank's barrel</figcaption></figure></div>
+<p>Be creative!</p>
+</div></details>
+<details class="sec" id="s-part-3-a-script-to-move-the-tank"><summary><h2>Part 3: a script to move the tank</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Add a new script called <strong>TankMovement</strong>, and copy in this code:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TankMovement : MonoBehaviour
+{
+    public KeyCode forward = KeyCode.W;
+    public KeyCode back = KeyCode.S;
+    public KeyCode turnLeft = KeyCode.A;
+    public KeyCode turnRight = KeyCode.D;
+
+    float moveSpeed = 20f;
+    float turnSpeed = 3f;
+
+    void Start()
+    {
+
+    }
+
+    void Update()
+    {
+        if (Input.GetKey(forward))
+        {
+            transform.Translate(Vector3.forward * moveSpeed * Time.deltaTime);
+        }
+        if (Input.GetKey(back))
+        {
+            transform.Translate(Vector3.back * moveSpeed * Time.deltaTime);
+        }
+        if (Input.GetKey(turnLeft))
+        {
+            transform.Rotate(Vector3.up * -1f * turnSpeed);
+        }
+        if (Input.GetKey(turnRight))
+        {
+            transform.Rotate(Vector3.up * turnSpeed);
+        }
+    }
+}</code></pre></div>
+<p>This script does some new things compared with Puzzle Run:</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>Input.GetKey</code> vs <code>Input.GetKeyDown</code></td><td><code>GetKeyDown</code> works only on the first frame when you tap a key, and ignores holding it down. <code>GetKey</code> works <strong>every frame</strong> while the key is held.</td></tr><tr><td><code>* Time.deltaTime</code></td><td>The time between frames. Movement code runs once per frame, so if the game lags (fewer frames per second), it would move less per second. Multiplying by <code>Time.deltaTime</code> fixes this.</td></tr><tr><td><code>transform.Rotate()</code> for left and right</td><td>Instead of sliding left and right, the tank turns.</td></tr><tr><td><code>public KeyCode forward = KeyCode.W;</code></td><td>The keys are public variables, so each tank can have different keys set in the Inspector, using the same script.</td></tr></tbody></table></div>
+<div class="q q-mcq" id="tank-1-q1" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which input check should you use for driving forward while a key is <strong>held down</strong>?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tank-1-q1" value="0"><span><code>Input.GetKeyDown(forward)</code></span></label>
+<label class="opt"><input type="radio" name="tank-1-q1" value="1"><span><code>Input.GetKey(forward)</code></span></label>
+<label class="opt"><input type="radio" name="tank-1-q1" value="2"><span><code>Input.GetKeyUp(forward)</code></span></label>
+<label class="opt"><input type="radio" name="tank-1-q1" value="3"><span><code>Input.anyKey</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-fill" id="tank-1-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To stop the tank tipping over, in its Rigidbody, tick <strong>Freeze Rotation</strong> for the <select class="blank" id="tank-1-q2-b0" data-answer="[&quot;X and Z&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="X and Y">X and Y</option><option value="X and Z">X and Z</option><option value="Y and Z">Y and Z</option></select> axes, so it can still turn around the <select class="blank" id="tank-1-q2-b1" data-answer="[&quot;Y&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select> axis.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tank-1-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why make the keys <code>public KeyCode</code> variables?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tank-1-q3" value="0"><span>So the game runs faster</span></label>
+<label class="opt"><input type="radio" name="tank-1-q3" value="1"><span>So both tanks can use the same script, with different keys set in the Inspector</span></label>
+<label class="opt"><input type="radio" name="tank-1-q3" value="2"><span>KeyCodes must always be public</span></label>
+<label class="opt"><input type="radio" name="tank-1-q3" value="3"><span>So the camera can read them</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-11.html"><small>Previous · Topple Tower &amp; Puzzle Run</small><span>P. Practice project: Puzzle Run</span></a><a class="pn next" href="tank-2.html"><small>Next</small><span>2.2. Firing a paintball</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

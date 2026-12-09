@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spawning objects · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-6" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6" class="current" aria-current="page"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.3</b></span>
+    <h1>Spawning objects</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-part-1-a-new-scene">Part 1: a new Scene</a></li><li><a href="#s-part-2-a-spawn-point-and-a-ball">Part 2: a spawn point and a ball</a></li><li><a href="#s-notes-understanding-the-code">Notes: understanding the code</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>Let's get some cannonballs spawning and trying to hit us as we walk forward.</p></div><details class="sec" id="s-part-1-a-new-scene"><summary><h2>Part 1: a new Scene</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Like Tutorial 1.2, make a new Scene with the Player, StartingPlatform and larger platform, and a camera that follows the player.</p>
+</div></details>
+<details class="sec" id="s-part-2-a-spawn-point-and-a-ball"><summary><h2>Part 2: a spawn point and a ball</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>(<a href="https://drive.google.com/file/d/18CD_FOmZ4hX7baUsPlyYL6Z5PnyFSyqy/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p>
+<ul><li>Make an empty game object named <strong>SpawnPoint</strong>, and move it to where you want the balls to spawn.</li><li>Make a sphere named <strong>Cannonball</strong>. Give it a Rigidbody and a material. Turn it into a <strong>prefab</strong> by dragging it into the Assets, then delete it from the Hierarchy.</li><li>Add a script to the SpawnPoint, and copy in this code:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpawnCannonballs : MonoBehaviour
+{
+    public GameObject cannonballPrefab;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        InvokeRepeating(&quot;SpawnOneBall&quot;, 0f, 0.3f);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    void SpawnOneBall()
+    {
+        GameObject newCannonball = Instantiate(cannonballPrefab, transform.position, transform.rotation);
+    }
+}</code></pre></div>
+<ul><li>Drag the Cannonball prefab into the <code>cannonballPrefab</code> slot.</li></ul>
+</div></details>
+<details class="sec" id="s-notes-understanding-the-code"><summary><h2>Notes: understanding the code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>public GameObject cannonballPrefab;</code></td><td>A GameObject variable. <code>public</code> makes it a slot in Unity, so you can drag the ball prefab into it.</td></tr><tr><td><code>Instantiate(cannonballPrefab, transform.position, transform.rotation)</code></td><td>Creates a new copy of an object at a position and rotation. Usually we use <code>transform.position</code> and <code>transform.rotation</code>: the position and rotation of the object the script is on.</td></tr><tr><td><code>InvokeRepeating("SpawnOneBall", 0f, 0.3f);</code></td><td>Repeats a function over and over. The function's name goes <strong>in quotes</strong>. The first number is how long to wait before starting; the second is how often to repeat it (in seconds). Decimals in C# end in <code>f</code>.</td></tr></tbody></table></div>
+<div class="q q-fill" id="tt-6-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p><code>InvokeRepeating("Fire", 2f, 0.5f);</code> waits <input class="blank" type="text" id="tt-6-q1-b0" data-answer="[&quot;2&quot;]" style="width:4ch" autocomplete="off" spellcheck="false" aria-label="blank"> seconds, then runs the <code>Fire</code> function every <input class="blank" type="text" id="tt-6-q1-b1" data-answer="[&quot;0.5&quot;]" style="width:5ch" autocomplete="off" spellcheck="false" aria-label="blank"> seconds.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tt-6-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Which line creates a copy of the <code>cannonballPrefab</code> at the spawn point's position?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tt-6-q2" value="0"><span><code>Destroy(cannonballPrefab);</code></span></label>
+<label class="opt"><input type="radio" name="tt-6-q2" value="1"><span><code>Instantiate(cannonballPrefab, transform.position, transform.rotation);</code></span></label>
+<label class="opt"><input type="radio" name="tt-6-q2" value="2"><span><code>cannonballPrefab.position = transform.position;</code></span></label>
+<label class="opt"><input type="radio" name="tt-6-q2" value="3"><span><code>new cannonballPrefab();</code></span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tt-6-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.3: A cannon</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p>Give the player a cannon to get through obstacles. In the same scene as Tutorial 1.3:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Make a new sphere with a name, material and Rigidbody. Turn it into a prefab, and delete it from the scene.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Add a new script to the Player called <strong>PlayerCannon</strong>, with a public variable for the sphere prefab.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Remembering Topple Tower, write code in <code>Update</code> to detect when the <strong>X</strong> key is pressed.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Inside that if statement, add this code (it assumes your sphere variable is called <code>shot</code>):</span></label><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>GameObject newShot = Instantiate(shot, transform.position + Vector3.forward, transform.rotation);
+Rigidbody rb = newShot.GetComponent&lt;Rigidbody&gt;();
+
+rb.AddRelativeForce(Vector3.forward * 100f);</code></pre></div>
+<p><strong>Understanding the code</strong></p>
+<ul><li><code>newShot.GetComponent&lt;Rigidbody&gt;()</code> gets a component from a GameObject. Before, we dragged the Rigidbody into a slot, but we can't do that here, because the ball doesn't exist until the game makes it. So we get it in code.</li><li><code>transform.position + Vector3.forward</code> spawns the ball 1 unit in front of the player. If it spawned inside the player, it couldn't move forward properly.</li></ul></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-5.html"><small>Previous</small><span>1.2. Spin, spin, spin</span></a><a class="pn next" href="tt-7.html"><small>Next</small><span>1.4. Moving blocks</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

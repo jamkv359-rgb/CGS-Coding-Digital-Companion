@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making images and divs look good · HTML &amp; CSS · Year 9 · Semester 1</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="web-5" data-course="icsp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icsp.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 1 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>HTML &amp; CSS</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icsp.html">Year 9 · Semester 1</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 1</div><details class="nav-topic" open><summary>HTML &amp; CSS</summary><ol>
+<li><a href="web-1.html" data-p="web-1"><span class="nav-num">1</span>Welcome and intro to HTML</a></li>
+<li><a href="web-2.html" data-p="web-2"><span class="nav-num">2</span>Intro to CSS</a></li>
+<li><a href="web-3.html" data-p="web-3"><span class="nav-num">3</span>Lists and colour</a></li>
+<li><a href="web-4.html" data-p="web-4"><span class="nav-num">4</span>Images and divs</a></li>
+<li><a href="web-5.html" data-p="web-5" class="current" aria-current="page"><span class="nav-num">5</span>Making images and divs look good</a></li>
+<li><a href="web-6.html" data-p="web-6"><span class="nav-num">6</span>Using flexbox for layout</a></li>
+<li><a href="web-7.html" data-p="web-7"><span class="nav-num">7</span>Google Fonts and colour gradients</a></li>
+<li><a href="web-8.html" data-p="web-8"><span class="nav-num">8</span>:hover and :active</a></li>
+<li><a href="web-9.html" data-p="web-9"><span class="nav-num">W1</span>Worksheet 1: HTML and CSS recap</a></li>
+<li><a href="web-10.html" data-p="web-10"><span class="nav-num">PP</span>Practice project: Landing page</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">HTML &amp; CSS</div>
+    <span class="ch-num">Chapter <b>5</b></span>
+    <h1>Making images and divs look good</h1>
+    <div class="ch-progress" data-total="4"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (5 sections)</summary><ol><li><a href="#s-do-now">Do now</a></li><li><a href="#s-margin-and-padding">Margin and padding</a></li><li><a href="#s-border-radius-makes-corners-round">Border-radius makes corners round</a></li><li><a href="#s-an-element-can-have-more-than-one-class">An element can have more than one class</a></li><li><a href="#s-extension-drop-shadows">Extension: drop shadows</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<details class="sec" id="s-do-now"><summary><h2>Do now</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="q q-short" id="web-5-q1" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Write the HTML</span></div>
+<div class="q-prompt"><p>On paper (or in the box), write HTML to make:</p>
+<ul><li>a numbered list of 2 items;</li><li>a link to <a href="https://hackertyper.net/" target="_blank" rel="noopener">https://hackertyper.net/</a>;</li><li>an image with a source of <code>cute-dog.gif</code> and a good <code>alt</code> attribute.</li></ul></div>
+<textarea class="short-input" id="web-5-q1-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;&lt;ol&gt;&quot;, &quot;&lt;li&gt;&quot;, &quot;href&quot;, &quot;src&quot;, &quot;alt&quot;]"><div class="model-title">Model answer</div><div class="code" data-lang="html"><div class="code-head"><span>HTML</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;ol&gt;
+    &lt;li&gt; item 1 &lt;/li&gt;
+    &lt;li&gt; item 2 &lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;a href=&quot;https://hackertyper.net/&quot;&gt; Click here &lt;/a&gt;
+
+&lt;img src=&quot;cute-dog.gif&quot; alt=&quot;a picture of a cute dog&quot;&gt;</code></pre></div><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<p>Today you will learn about margin and padding, border-radius, using more than one class, and (extension) drop shadows.</p>
+</div></details>
+<details class="sec" id="s-margin-and-padding"><summary><h2>Margin and padding</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li><strong>Margin</strong> is space <strong>outside</strong> an element: use it to put space between items.</li><li><strong>Padding</strong> is space <strong>inside</strong> an element, between its edge and its content.</li></ul>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>.button {
+    margin: 20px;
+}
+.button {
+    padding: 15px;
+}</code></pre></div>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/web/k090-s07_005.png" alt="The box model: content in the middle, padding around it, then the border, then the margin outside" loading="lazy"><figcaption>The box model: content in the middle, padding around it, then the border, then the margin outside</figcaption></figure></div>
+<aside class="callout callout-note"><div class="callout-title">Padding makes things bigger</div><p><code>height</code> and <code>width</code> set the size of the content. Padding and borders are added on top, so adding padding (or a border) makes the div bigger on screen.</p></aside>
+<p>You can set the vertical and horizontal values separately:</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>margin: 5px;        /* 1 value: all 4 sides */
+margin: 5px 20px;   /* 2 values: top and bottom, then left and right */</code></pre></div>
+</div></details>
+<details class="sec" id="s-border-radius-makes-corners-round"><summary><h2>Border-radius makes corners round</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Try <code>border-radius: 5px;</code>, <code>border-radius: 20%;</code> and <code>border-radius: 50%;</code>. A <code>border-radius</code> of 50% on a square image or div makes it a circle.</p>
+<div class="fig-single"><figure class="fig" style="max-width:420px"><img src="img/web/k090-s09_006.png" alt="Three rectangles with increasing border-radius: slightly rounded, very rounded, and an oval" loading="lazy"><figcaption>Three rectangles with increasing border-radius: slightly rounded, very rounded, and an oval</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-an-element-can-have-more-than-one-class"><summary><h2>An element can have more than one class</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>What if we want 3 divs that are all the same size, but have different background colours? An element can have <strong>more than one class</strong>, separated by a space. Put the shared styles in one class, and the differences in others:</p>
+<div class="code" data-lang="html"><div class="code-head"><span>Try multiple classes</span><span class="code-btns"><button type="button" class="code-run">Try it</button><button type="button" class="code-copy">Copy</button></span></div><pre><code>&lt;style&gt;
+.box {
+    width: 100px;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 2px;
+    text-align: center;
+}
+.red-box {
+    background-color: red;
+}
+.green-box {
+    background-color: lime;
+}
+.blue-box {
+    background-color: blue;
+}
+&lt;/style&gt;
+&lt;div class=&quot;box red-box&quot;&gt;R&lt;/div&gt;
+&lt;div class=&quot;box green-box&quot;&gt;G&lt;/div&gt;
+&lt;div class=&quot;box blue-box&quot;&gt;B&lt;/div&gt;</code></pre></div>
+<div class="task" id="web-5-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Do now: three boxes</span><span class="task-count" data-total="3"></span></div><div class="task-body"><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Copy the code above to create the three divs.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Change some of the values to see how it changes.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add some different properties you have learnt, like <code>border</code>.</span></label></div></div>
+</div></details>
+<details class="sec" id="s-extension-drop-shadows"><summary><h2>Extension: drop shadows</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>You can put a shadow behind images and divs. It works best with PNG images that have a transparent background.</p>
+<div class="code" data-lang="css"><div class="code-head"><span>CSS</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>filter: drop-shadow(30px 10px 4px black);</code></pre></div>
+<p>The 4 values (separated by spaces, not commas) are: the offset left/right, the offset up/down, how much blur (0px is a crisp edge), and the shadow colour.</p>
+<div class="q q-fill" id="web-5-q2" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Space <strong>outside</strong> an element is called <select class="blank" id="web-5-q2-b0" data-answer="[&quot;margin&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="border">border</option><option value="margin">margin</option><option value="padding">padding</option></select>; space <strong>inside</strong> it is called <select class="blank" id="web-5-q2-b1" data-answer="[&quot;padding&quot;]" aria-label="choose answer"><option value="">&#8230;</option><option value="border">border</option><option value="margin">margin</option><option value="padding">padding</option></select>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="web-5-q3" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>What does <code>border-radius: 50%;</code> do to a square div?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="web-5-q3" value="0"><span>Makes it half the size</span></label>
+<label class="opt"><input type="radio" name="web-5-q3" value="1"><span>Makes it a circle</span></label>
+<label class="opt"><input type="radio" name="web-5-q3" value="2"><span>Gives it a dotted border</span></label>
+<label class="opt"><input type="radio" name="web-5-q3" value="3"><span>Nothing</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-short" id="web-5-q4" data-type="short">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Short answer</span></div>
+<div class="q-prompt"><p><code>&lt;div class="box red-box"&gt;</code> has two classes. Why is it useful to give an element more than one class?</p></div>
+<textarea class="short-input" id="web-5-q4-t" rows="3" placeholder="Type your answer here, then compare it with the model answer."></textarea>
+<div class="model" hidden data-keywords="[&quot;shared styles&quot;, &quot;avoid repeating&quot;]"><div class="model-title">Model answer</div><p>You can put the styles that are the same for several elements in one shared class (like <code>.box</code>), and only the differences in another class (like <code>.red-box</code>). This avoids repeating the same code.</p><div class="kw-result"></div><div class="self-mark"><span>How did you go?</span><button type="button" data-m="got">Got it</button><button type="button" data-m="part">Partly</button><button type="button" data-m="miss">Not yet</button></div></div>
+<div class="q-actions"><button type="button" class="btn-check">Compare with model answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="web-5-t2"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2: Picture frames</span><span class="task-count" data-total="10"></span></div><div class="task-body"><p>Make a site with 4 pictures and labels, and use borders in CSS to make frames around the pictures. Open the Exercise 2 Pickcode in your class team.</p>
+<p><strong>Make a heading for the website</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>In HTML, add a <code>h1</code> element.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>In CSS, add a <code>body</code> selector and change the background colour of the whole site.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add a <code>h1</code> selector and change things like <code>color</code>, <code>font-family</code> and <code>text-align</code>.</span></label><p><strong>Add your first image</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Add an <code>img</code> element with a picture you have downloaded and uploaded to Pickcode. Set the <code>src</code> and <code>alt</code> attributes.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>Give it a class called <code>picture</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>In CSS, style <code>.picture</code>: e.g. <code>height</code> or <code>width</code>, <code>margin</code>, <code>border-radius</code>, <code>border</code>.</span></label><p><strong>Add your first label</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>The labels are a <code>div</code> with text inside. Add one with the class <code>picture-label</code>.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="8"><span>In CSS, style <code>.picture-label</code>: e.g. <code>height</code> and <code>width</code>, <code>margin</code>, <code>padding</code>, <code>color</code>, <code>background-color</code>, <code>text-align</code>, <code>font-size</code>, <code>font-family</code>, <code>border</code>.</span></label><p><strong>Add your next 3 images and labels</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="9"><span>Add 3 more images and 3 more label divs. Give all the labels the same class.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="10"><span>Give each image two classes: <code>picture</code> for everything they share (e.g. margin, width), and a class of its own for what is unique (e.g. border, border-radius).</span></label><div class="fig-single"><figure class="fig" style="max-width:380px"><img src="img/web/k095-i001.png" alt="Example: a &quot;My best friends&quot; page with framed photos and red labels underneath" loading="lazy"><figcaption>Example: a "My best friends" page with framed photos and red labels underneath</figcaption></figure></div></div></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="web-4.html"><small>Previous</small><span>4. Images and divs</span></a><a class="pn next" href="web-6.html"><small>Next</small><span>6. Using flexbox for layout</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

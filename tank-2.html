@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firing a paintball · Tank Wars (Paint Wars) · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tank-2" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Tank Wars (Paint Wars)</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Tank Wars (Paint Wars)</summary><ol>
+<li><a href="tank-1.html" data-p="tank-1"><span class="nav-num">2.1</span>Make a tank and level</a></li>
+<li><a href="tank-2.html" data-p="tank-2" class="current" aria-current="page"><span class="nav-num">2.2</span>Firing a paintball</a></li>
+<li><a href="tank-3.html" data-p="tank-3"><span class="nav-num">2.3</span>Timer and press space to start</a></li>
+<li><a href="tank-4.html" data-p="tank-4"><span class="nav-num">2.4</span>Keeping score</a></li>
+<li><a href="tank-5.html" data-p="tank-5"><span class="nav-num">2.5</span>Bounce shot</a></li>
+<li><a href="tank-6.html" data-p="tank-6"><span class="nav-num">2.6</span>A collectible power-up</a></li>
+<li><a href="tank-7.html" data-p="tank-7"><span class="nav-num">P</span>Practice project: Paint Wars!</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Tank Wars (Paint Wars)</div>
+    <span class="ch-num">Chapter <b>2.2</b></span>
+    <h1>Firing a paintball</h1>
+    <div class="ch-progress" data-total="2"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (2 sections)</summary><ol><li><a href="#s-part-1-firing-balls">Part 1: firing balls</a></li><li><a href="#s-part-2-changing-a-tile-s-colour">Part 2: changing a tile's colour</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p><a href="https://drive.google.com/file/d/14xuCUxGSl7Y3nkwpyhO20LOUxvE1jITc/view" target="_blank" rel="noopener">Video</a></p>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tank/k028-i001.png" alt="The tank on a checkered floor with some tiles painted red" loading="lazy"><figcaption>The tank on a checkered floor with some tiles painted red</figcaption></figure></div></div><details class="sec" id="s-part-1-firing-balls"><summary><h2>Part 1: firing balls</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p><strong>If you're feeling confident</strong>, make the cannon yourself: spawn (Instantiate) balls at the BallSpawnPoint, and make the fire key a public KeyCode variable.</p>
+<p><strong>For step-by-step help:</strong></p>
+<ul><li>Make a sphere named <strong>Paintball</strong>. Give it a colour and a Rigidbody, then drag it into the Assets folder to make a prefab.</li><li>Add a new script to the <strong>BallSpawnPoint</strong> called <strong>FirePaintball</strong>, copy in this code, and try to understand how it works:</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class FirePaintball : MonoBehaviour
+{
+    public KeyCode mainWeapon = KeyCode.C;
+    public GameObject paintballPrefab;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(mainWeapon))
+        {
+            GameObject newPaintball = Instantiate(paintballPrefab, transform.position, transform.rotation);
+            newPaintball.GetComponent&lt;Rigidbody&gt;().AddRelativeForce(Vector3.forward * 100f);
+        }
+    }
+}</code></pre></div>
+</div></details>
+<details class="sec" id="s-part-2-changing-a-tile-s-colour"><summary><h2>Part 2: changing a tile's colour</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>Next, add a script to the balls so that when they hit a tile, the tile changes colour.</p>
+<details class="sub" id="s-tagging-things-that-can-be-painted" open><summary><h3>Tagging things that can be painted</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<ul><li>Make a new tag called <strong>Paintable</strong> (see <em>Bonus: making new tags</em> in <a href="tt-8.html">Tutorial 1.5</a>). Also make two more tags: <strong>Red</strong> and <strong>Blue</strong>.</li><li>Select all your tiles and walls, and give them the <strong>Paintable</strong> tag.</li></ul>
+</div></details>
+<details class="sub" id="s-adding-a-script-to-the-paintball" open><summary><h3>Adding a script to the Paintball</h3><span class="chev" aria-hidden="true"></span></summary><div class="sub-body">
+<p>Add a new script to the <strong>Paintball prefab</strong> called <strong>PaintTile</strong>, and copy in this code:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PaintTile : MonoBehaviour
+{
+    public Material newPaint;
+    public string newTag;
+
+    void Start()
+    {
+
+    }
+
+    void Update()
+    {
+
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == &quot;Paintable&quot;)
+        {
+            collision.gameObject.GetComponent&lt;MeshRenderer&gt;().material = newPaint;
+            collision.gameObject.tag = newTag;
+        }
+    }
+}</code></pre></div>
+<ul><li>The script has two public variables (slots):<ul><li>a <strong>Material</strong> called <code>newPaint</code>: drag a red material into it;</li><li>a <strong>string</strong> called <code>newTag</code>: type <strong>Red</strong>. We'll use this tag later for scoring, to count how many tiles are red or blue.</li></ul></li><li><code>OnCollisionEnter</code> runs when the paintball hits something. It checks whether the object's tag is <strong>Paintable</strong> (not everything should change colour, e.g. the other tank). If it is, it changes the object's material and tag.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>collision.gameObject</code></td><td>The object the paintball hit.</td></tr><tr><td><code>.GetComponent&lt;MeshRenderer&gt;()</code></td><td>Gets the <strong>MeshRenderer</strong>, which controls what an object looks like, including its material.</td></tr><tr><td><code>.material</code></td><td>Gets or changes the material on a MeshRenderer.</td></tr></tbody></table></div>
+<div class="q q-fill" id="tank-2-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>Complete the line that paints the object the ball hit: <code>collision.gameObject.GetComponent&lt;</code><input class="blank" type="text" id="tank-2-q1-b0" data-answer="[&quot;=MeshRenderer&quot;]" style="width:15ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>&gt;().</code><input class="blank" type="text" id="tank-2-q1-b1" data-answer="[&quot;=material&quot;]" style="width:11ch" autocomplete="off" spellcheck="false" aria-label="blank"><code> = newPaint;</code></p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="q q-mcq" id="tank-2-q2" data-type="mcq">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Multiple choice</span></div>
+<div class="q-prompt"><p>Why does PaintTile check <code>if (collision.gameObject.tag == "Paintable")</code> before painting?</p></div>
+<div class="q-options" data-answer="[1]">
+<label class="opt"><input type="radio" name="tank-2-q2" value="0"><span>To make the paintball bounce</span></label>
+<label class="opt"><input type="radio" name="tank-2-q2" value="1"><span>So only the tiles and walls change colour, not other things like the tanks</span></label>
+<label class="opt"><input type="radio" name="tank-2-q2" value="2"><span>Because tags make the game faster</span></label>
+<label class="opt"><input type="radio" name="tank-2-q2" value="3"><span>So the paintball is destroyed</span></label>
+</div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tank-2-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 2.1: A second tank</span><span class="task-count" data-total="4"></span></div><div class="task-body"><p>(<a href="https://drive.google.com/file/d/1cW5tGR_4CLtxCztYHaoaNkQL-ARVR_eg/view?usp=sharing" target="_blank" rel="noopener">video</a>)</p>
+<div class="fig-single"><figure class="fig" style="max-width:560px"><img src="img/tank/k023-i001.png" alt="Two tanks, red and blue, side by side in split screen" loading="lazy"><figcaption>Two tanks, red and blue, side by side in split screen</figcaption></figure></div>
+<p>Add a second tank to your game, with:</p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>a <strong>split-screen</strong> view;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>separate controls for each player, including firing different coloured paintballs that paint the ground different colours;</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>a new <strong>Blue</strong> material, and a new paintball prefab in blue.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Use the <strong>same</strong> scripts for both tanks: one TankMovement script, one FirePaintball script, one PaintTile script (not two of each). Use the public variables to set different keys, prefabs and materials for each tank and paintball.</span></label></div></div>
+<aside class="callout callout-tip"><div class="callout-title">How to make a split screen</div><p>Each tank has its own camera inside it. Select a camera, and in its <strong>Camera</strong> component find <strong>Viewport Rect</strong>. Set the first tank's camera to X 0, Y 0, W 0.5, H 1 (the left half of the screen), and the second tank's camera to X 0.5, Y 0, W 0.5, H 1 (the right half). Remove the <strong>Audio Listener</strong> component from one of the cameras, since a scene should only have one. (This tip was added for this site; your teacher's 2-player mode notes have more detail.)</p></aside>
+</div></details>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tank-1.html"><small>Previous</small><span>2.1. Make a tank and level</span></a><a class="pn next" href="tank-3.html"><small>Next</small><span>2.3. Timer and press space to start</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

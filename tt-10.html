@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopwatch · Topple Tower &amp; Puzzle Run · Year 9 · Semester 2</title>
+<link rel="stylesheet" href="assets/style.css" id="css-legacy">
+<link rel="stylesheet" href="assets/gallery.css" id="css-gallery">
+<script src="assets/theme.js"></script>
+<script src="assets/profiles.js"></script>
+</head>
+<body class="chapter-page" data-page="tt-10" data-course="icig">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="nav-toggle" type="button" aria-label="Open chapter menu" aria-expanded="false"><span></span></button>
+  <a class="brand" href="icig.html"><span class="brand-mark">9</span><span>Year 9 Coding<small>Semester 2 &middot; Digital Companion</small></span></a>
+  <div class="crumbs"><span>Topple Tower &amp; Puzzle Run</span></div>
+  <a class="theme-link" href="playground.html">Playground</a>
+  <a class="theme-link" href="about.html">About</a>
+  <a class="theme-link" href="index.html#themes" title="Change theme">Theme</a>
+</header>
+<div class="layout">
+<aside class="sidebar"><nav class="site-nav" aria-label="Chapters">
+<div class="nav-homes"><a class="nav-home" href="index.html">Home</a><a class="nav-home" href="icig.html">Year 9 · Semester 2</a></div>
+<div class="nav-course"><div class="nav-course-title">Yr 9 Sem 2</div><details class="nav-topic" open><summary>Topple Tower &amp; Puzzle Run</summary><ol>
+<li><a href="tt-1.html" data-p="tt-1"><span class="nav-num">0.0</span>Topple Tower</a></li>
+<li><a href="tt-2.html" data-p="tt-2"><span class="nav-num">0.1</span>Trails and objects</a></li>
+<li><a href="tt-3.html" data-p="tt-3"><span class="nav-num">0.2</span>Changing the sky</a></li>
+<li><a href="tt-4.html" data-p="tt-4"><span class="nav-num">1.1</span>Exercise: Trick doors</a></li>
+<li><a href="tt-5.html" data-p="tt-5"><span class="nav-num">1.2</span>Spin, spin, spin</a></li>
+<li><a href="tt-6.html" data-p="tt-6"><span class="nav-num">1.3</span>Spawning objects</a></li>
+<li><a href="tt-7.html" data-p="tt-7"><span class="nav-num">1.4</span>Moving blocks</a></li>
+<li><a href="tt-8.html" data-p="tt-8"><span class="nav-num">1.5</span>Disappearing tiles</a></li>
+<li><a href="tt-9.html" data-p="tt-9"><span class="nav-num">1.6</span>Text on the screen</a></li>
+<li><a href="tt-10.html" data-p="tt-10" class="current" aria-current="page"><span class="nav-num">1.7</span>Stopwatch</a></li>
+<li><a href="tt-11.html" data-p="tt-11"><span class="nav-num">P</span>Practice project: Puzzle Run</a></li>
+</ol></details></div>
+</nav></aside>
+<div class="scrim" hidden></div>
+<main id="main" class="content">
+  <div class="chapter-head">
+    <div class="ch-topic">Topple Tower &amp; Puzzle Run</div>
+    <span class="ch-num">Chapter <b>1.7</b></span>
+    <h1>Stopwatch</h1>
+    <div class="ch-progress" data-total="1"><span class="ch-progress-text"></span><button type="button" class="btn-reset-all">Reset answers</button></div>
+    <div class="ch-status" hidden></div>
+  </div>
+  <div class="toc-bar"><details class="toc"><summary>In this chapter (3 sections)</summary><ol><li><a href="#s-adding-a-new-text-object">Adding a new text object</a></li><li><a href="#s-updating-the-updatelives-script">Updating the UpdateLives script</a></li><li><a href="#s-understanding-the-code">Understanding the code</a></li></ol></details><div class="toc-actions"><button type="button" class="btn-expand">Expand all</button><button type="button" class="btn-collapse">Collapse all</button></div></div>
+  <article class="chapter">
+<div class="chapter-intro"><p>(<a href="https://drive.google.com/file/d/1jXLRMKGMKvpy7E5F224_fH2gNPy9w1NE/view?usp=sharing" target="_blank" rel="noopener">video</a>)<br>This week we look at <strong>timers</strong>. We'll make a stopwatch that counts how long the player takes to finish a level. (It could easily become a countdown, where the player must finish in a set time.)</p></div><details class="sec" id="s-adding-a-new-text-object"><summary><h2>Adding a new text object</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<ul><li>Go back to the Scene where you made the Lives text (probably the Tile scene).</li><li>Add a new <strong>Text - TextMeshPro</strong> to the Canvas and rename it <strong>Timer</strong>.</li><li>Change its text, position and anchor (e.g. the top right, since Lives is in the top left). Resize the text box with the small white squares on its yellow outline.</li></ul>
+<div class="fig-single"><figure class="fig" style="max-width:480px"><img src="img/tt/k059-i002.png" alt="The game view with &quot;Lives: 5&quot; in the top left and &quot;Timer: 0.00&quot; in the top right" loading="lazy"><figcaption>The game view with "Lives: 5" in the top left and "Timer: 0.00" in the top right</figcaption></figure></div>
+</div></details>
+<details class="sec" id="s-updating-the-updatelives-script"><summary><h2>Updating the UpdateLives script</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<p>UpdateLives already has <code>using TMPro;</code>. Add two variables:</p>
+<ul><li>a float variable called <code>timer</code>, with the value <code>0f</code>;</li><li>a public TextMeshPro variable called <code>timerText</code> (look at <code>livesText</code> for an example).</li></ul>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>float timer = 0f;
+public TextMeshProUGUI timerText;</code></pre></div>
+<p>In <code>Update</code>, above your if statements, add:</p>
+<div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>timer = timer + Time.deltaTime;
+timerText.text = &quot;Timer: &quot; + timer.ToString(&quot;f2&quot;);</code></pre></div>
+<p>Back in Unity, drag the <strong>Timer</strong> text object into the <code>timerText</code> slot. Press Play and check the timer works!</p>
+</div></details>
+<details class="sec" id="s-understanding-the-code"><summary><h2>Understanding the code</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody><tr><td><code>Time.deltaTime</code></td><td>How much time has passed since the last frame. Adding it every frame counts up in seconds.</td></tr><tr><td><code>.ToString("f2")</code></td><td>Converts the float to a string, rounded to <strong>2 decimal places</strong>.</td></tr></tbody></table></div>
+<div class="q q-fill" id="tt-10-q1" data-type="fill">
+<div class="q-head"><span class="q-badge">Practice</span><span class="q-label">Fill in the blanks</span></div>
+<div class="q-prompt"><p>To show a timer rounded to 1 decimal place, write <code>timer.ToString(</code><input class="blank" type="text" id="tt-10-q1-b0" data-answer="[&quot;\&quot;f1\&quot;&quot;]" style="width:6ch" autocomplete="off" spellcheck="false" aria-label="blank"><code>)</code>.</p></div>
+<div class="q-actions"><button type="button" class="btn-check">Check answer</button><button type="button" class="btn-reset" title="Clear this question">Reset</button><span class="q-feedback" role="status" aria-live="polite"></span></div>
+</div>
+<div class="task" id="tt-10-t1"><div class="task-head"><span class="task-badge">Exercise</span><span class="task-title">Exercise 1.7: Reload times for cannons</span><span class="task-count" data-total="7"></span></div><div class="task-body"><p>Use what you just learned to give the player's cannon a reload time.</p>
+<div class="fig-single"><figure class="fig" style="max-width:400px"><img src="img/tt/k048-i001.png" alt="The player firing a cannonball across green tiles" loading="lazy"><figcaption>The player firing a cannonball across green tiles</figcaption></figure></div>
+<p><strong>Set up the cannon</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="1"><span>Add your <strong>FireCannon</strong> (PlayerCannon) script to the Player, and drag the Cannonball prefab into the <code>shot</code> slot.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="2"><span>Press Play and make sure firing works. If needed, change the key (don't use Space: that's jump) or the direction and force (<code>Vector3.forward * 100f</code>).</span></label><p><strong>Reload code</strong></p><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="3"><span>Add a variable that holds the reload timer.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="4"><span>Only create a cannonball if the reload timer is less than or equal to zero. (Use <code>&amp;&amp;</code> when two conditions must both be true.)</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="5"><span>When a cannonball is fired, reset the timer.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="6"><span>Every frame, reduce the reload timer.</span></label><label class="task-step" style="margin-left:0.0em"><input type="checkbox" data-step="7"><span>When it works, the player can only fire every 2 seconds.</span></label></div><details class="task-sol"><summary>Show a possible solution</summary><div class="task-sol-body"><div class="code" data-lang="cs"><div class="code-head"><span>C#</span><span class="code-btns"><button type="button" class="code-copy">Copy</button></span></div><pre><code>public GameObject shot;
+float reloadTimer = 0f;
+
+void Update()
+{
+    reloadTimer = reloadTimer - Time.deltaTime;
+
+    if (Input.GetKeyDown(&quot;x&quot;) &amp;&amp; reloadTimer &lt;= 0f)
+    {
+        GameObject newShot = Instantiate(shot, transform.position + Vector3.forward, transform.rotation);
+        Rigidbody rb = newShot.GetComponent&lt;Rigidbody&gt;();
+        rb.AddRelativeForce(Vector3.forward * 100f);
+        reloadTimer = 2f;
+    }
+}</code></pre></div></div></details></div>
+</div></details>
+  </article>
+  <nav class="prevnext" aria-label="Previous and next chapter"><a class="pn prev" href="tt-9.html"><small>Previous</small><span>1.6. Text on the screen</span></a><a class="pn next" href="tt-11.html"><small>Next</small><span>P. Practice project: Puzzle Run</span></a></nav>
+  <footer class="site-foot"><span>&copy; 2026 Camberwell Grammar School. All rights reserved.</span><span>Website by James Vo</span><a href="about.html">About &amp; credits</a></footer>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
